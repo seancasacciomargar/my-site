@@ -156,6 +156,12 @@ input:focus,select:focus{outline:none;border-color:var(--brass)}
 .reno-item .nm{font-weight:600}
 .reno-item .det{font-size:.76rem;color:var(--paper-dim);margin-top:2px}
 .reno-item .impact{font-family:var(--mono);color:var(--sage);font-size:.9rem;text-align:right;white-space:nowrap;line-height:1.25}
+.idea-box{border:1px dashed var(--brass);border-radius:11px;padding:16px;margin-top:4px;background:var(--brass-soft)}
+.idea-box .nm{font-family:var(--display);font-size:1.15rem}
+.idea-box .det{font-size:.82rem;color:var(--paper-dim);margin-top:4px}
+.idea-box textarea{width:100%;margin-top:10px;background:var(--ink);border:1px solid var(--line);border-radius:9px;padding:12px 14px;color:var(--paper);font-family:var(--body);font-size:.95rem;resize:vertical}
+.idea-box textarea:focus{outline:none;border-color:var(--brass)}
+.idea-box .row2{gap:8px}
 .reno-size{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 10px;padding:10px 14px;border:1px dashed var(--brass);border-radius:11px;font-size:.8rem;color:var(--paper-dim)}
 .reno-size button{background:var(--ink);border:1px solid var(--line);color:var(--paper);border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:.82rem;cursor:pointer;min-width:52px}
 .reno-size button.on{background:var(--brass);color:var(--ink);border-color:var(--brass)}
@@ -273,6 +279,8 @@ body{padding-bottom:84px}
   #reno .stat .sub{display:none}
   #reno .stat:nth-child(n+3){display:none}
   .m-hide{display:none}
+  .idea-box .row2{grid-template-columns:1fr}
+  .idea-box textarea,.lead-box textarea{font-size:16px}
   .reno-item{padding:12px;gap:10px}
   .reno-item .l{gap:11px}
   .reno-item .nm{font-size:.93rem;line-height:1.25}
@@ -538,7 +546,7 @@ body{padding-bottom:84px}
 
   <div class="statgrid" style="margin-top:22px">
     <div class="stat"><div class="v">14,997</div><div class="k">Closed Long Island sales analyzed</div><div class="sub">SINGLE-FAMILY &middot; NOV 2024&ndash;NOV 2026</div></div>
-    <div class="stat"><div class="v">22</div><div class="k">Projects you can price</div><div class="sub">INSIDE &middot; OUTSIDE &middot; ADDITIONS</div></div>
+    <div class="stat"><div class="v">23</div><div class="k">Projects you can price</div><div class="sub">INSIDE &middot; OUTSIDE &middot; ADDITIONS</div></div>
     <div class="stat"><div class="v">Sold</div><div class="k">Prices, not asking prices</div><div class="sub">WHAT BUYERS ACTUALLY PAID</div></div>
     <div class="stat"><div class="v">Your home</div><div class="k">By address or by town</div><div class="sub">7 REGIONS MEASURED SEPARATELY</div></div>
   </div>
@@ -570,6 +578,19 @@ body{padding-bottom:84px}
 
       <div class="reno-step"><b>3</b>Pick the work</div>
       <div id="renoItems"></div>
+      <div class="idea-box" id="ideaBox">
+        <div class="nm">Have a specialty project in mind?</div>
+        <div class="det">Type your idea here and talk it through with our team. Anything goes: a putting green, a pool house, a home theater, a sauna.</div>
+        <textarea id="i_idea" rows="3" maxlength="1200" placeholder="Describe what you're picturing&hellip;" onfocus="ideaStart()"></textarea>
+        <div class="row2" style="margin-top:8px">
+          <input id="i_name" autocomplete="name" placeholder="Your name" onfocus="ideaStart()">
+          <input id="i_contact" autocomplete="tel" placeholder="Phone or email" onfocus="ideaStart()">
+        </div>
+        <div class="hp"><input id="i_web" tabindex="-1" autocomplete="off" placeholder="Website"></div>
+        <button class="btn" id="i_send" style="width:100%;margin-top:10px" onclick="ideaSend()">Send my idea to Sean</button>
+        <div id="i_out" class="det" style="margin-top:8px"></div>
+      </div>
+      <div class="reno-foot"><span class="src s">LI sales data</span>measured in my study of 14,997 Long Island sales: best estimate up to the top of the measured range (* = Long Island-wide figure). <span class="src">NY metro avg</span><span class="src">Industry avg</span><span class="src">National data</span>published figures, shown as a share of a typical Long Island home.</div>
       <div class="field" style="margin-top:16px;max-width:320px"><label for="r_cost">Your project cost estimate ($) &mdash; optional</label><input id="r_cost" type="number" inputmode="numeric" placeholder="Leave blank and I'll price it" oninput="renoCalc()"></div>
     </div>
     <div class="valbox" id="r_box">
@@ -597,11 +618,11 @@ body{padding-bottom:84px}
   <div class="card" style="margin-top:26px">
     <div class="mono">Why these numbers are different</div>
     <p style="color:var(--paper-dim);font-size:.92rem;margin-top:10px">For kitchens, baths, siding, roofs, windows and floors, I pulled every closed single-family sale on Long Island over two years and compared homes whose listings described a specific update against similar homes in the same town and quarter whose listings described none. Same size, lot, beds, baths, age, style, basement, garage and waterfront. What's left is the price difference buyers paid for the update itself. Two things stood out: a fixer sells for roughly a fifth less than the same home fully updated, and updates don't simply stack. A home with a new kitchen usually has other work done too, so when you pick several updates the biggest counts in full, the rest count at half, and together they top out at what a fully updated home brings.</p>
-    <p style="color:var(--paper-dim);font-size:.92rem;margin-top:10px">Listing remarks can't measure everything. For projects that add something new to the house &mdash; a finished basement, another bathroom, a Trex deck, a patio, a new entry &mdash; I use the published New York-market figures from the 2025 Cost vs. Value Report, and national Realtor and industry surveys for paint and landscaping. Those are dollar figures for a typical project, so they're shown as a share of a typical Long Island home and counted on top of the updates. An addition is priced by the square foot, so you choose the size. The specialty projects at the bottom, like an outdoor bar or a golf simulator, use Zillow's national research on what homes sold for when the listing mentioned the feature. Each line is tagged so you always know which number is my data and which is a published average.</p>
+    <p style="color:var(--paper-dim);font-size:.92rem;margin-top:10px">Listing remarks can't measure everything. For projects that add something new to the house &mdash; a finished basement, another bathroom, a Trex deck, a patio, a new entry &mdash; I use the published New York-market figures from the 2025 Cost vs. Value Report, and national Realtor and industry surveys for paint and landscaping. Those are dollar figures for a typical project, so they're shown as a share of a typical Long Island home and counted on top of the updates. An addition is priced by the square foot, so you choose the size. The specialty projects at the bottom, like an outdoor bar, a golf simulator or an outdoor shower, use Zillow's national research on what homes sold for when the listing mentioned the feature. Each line is tagged so you always know which number is my data and which is a published average.</p>
     <p style="color:var(--paper-dim);font-size:.92rem;margin-top:10px">Then I price the work as the builder. That's the part no other agent can give you: what it's worth <em>and</em> what it costs, from one person.</p>
   </div>
   <div class="disclaimer">
-    Sources: (1) Sean Casaccio's analysis of OneKey&reg; MLS closed single-family sales, Nov 1, 2024 &ndash; Nov 4, 2026 (14,997 sales after removing new construction, homes without square footage, sales under $150K and price-per-square-foot outliers). Where a region had too few sales to measure an update, the Long Island-wide figure is used and marked *. Floors could be measured on their own only in Suffolk Central; elsewhere the range runs from the national Realtor survey figure up to the Suffolk Central result. (2) &copy; 2025 Zonda Media, a Delaware Corporation. Complete data from the 2025 Cost vs. Value Report can be downloaded free at www.costvsvalue.com; New York, NY market figures are used, converted to a share of a typical $850,000 Long Island sale. The portico line uses that report's front-entry upgrade figure, and additions use its primary-suite figures per square foot ($107&ndash;$145). (3) National Association of REALTORS&reg; Remodeling Impact Reports (2022 and 2023 Outdoor Features) and published industry surveys for flooring, patio, landscaping and paint. (4) Zillow Research, 2026 home features that sell for more (homes listed in 2025, national) for the golf simulator, and with NAR's outdoor kitchen figure for the outdoor bar; no one publishes a bar-only number. Specialty projects require all approvals and permits. Information deemed reliable but not guaranteed. Estimates show the typical association between a project and sale price, not proof that any single project will add that amount. Address values are automated estimates. Not an appraisal and not a guarantee of sale price. Results vary with finish level, scope and market timing. For numbers on your home, book a consult &mdash; I'll walk the property and price the work.
+    Sources: (1) Sean Casaccio's analysis of OneKey&reg; MLS closed single-family sales, Nov 1, 2024 &ndash; Nov 4, 2026 (14,997 sales after removing new construction, homes without square footage, sales under $150K and price-per-square-foot outliers). Where a region had too few sales to measure an update, the Long Island-wide figure is used and marked *. Floors could be measured on their own only in Suffolk Central; elsewhere the range runs from the national Realtor survey figure up to the Suffolk Central result. (2) &copy; 2025 Zonda Media, a Delaware Corporation. Complete data from the 2025 Cost vs. Value Report can be downloaded free at www.costvsvalue.com; New York, NY market figures are used, converted to a share of a typical $850,000 Long Island sale. The portico line uses that report's front-entry upgrade figure, and additions use its primary-suite figures per square foot ($107&ndash;$145). (3) National Association of REALTORS&reg; Remodeling Impact Reports (2022 and 2023 Outdoor Features) and published industry surveys for flooring, patio, landscaping and paint. (4) Zillow Research, 2026 home features that sell for more (homes listed in 2025, national) for the golf simulator and outdoor shower, and with NAR's outdoor kitchen figure for the outdoor bar; no one publishes a bar-only number. Specialty projects require all approvals and permits. Information deemed reliable but not guaranteed. Estimates show the typical association between a project and sale price, not proof that any single project will add that amount. Address values are automated estimates. Not an appraisal and not a guarantee of sale price. Results vary with finish level, scope and market timing. For numbers on your home, book a consult &mdash; I'll walk the property and price the work.
   </div>
 </section>
 </div>
@@ -1225,7 +1246,7 @@ const RENO_REGIONS = {
 //   nar = National Association of REALTORS Remodeling Impact Reports (national).
 //   est = published industry surveys (interior paint ~107% of cost back; exterior about cost back).
 //   nat = national listing data: Zillow's 2026 "features that sell" research (2M+ homes listed in 2025):
-//         golf simulator +2.7%, outdoor kitchen +4.4%. The outdoor bar runs from NAR's outdoor
+//         golf simulator +2.7%, outdoor shower +4.3%, outdoor kitchen +4.4%. The outdoor bar runs from NAR's outdoor
 //         kitchen figure ($15,000) up to Zillow's.
 // "Build an addition" is priced by size: the report's New York primary-suite additions work out to
 // $145 per added sq ft (384 sq ft, mid-range) and $107 (640 sq ft, upscale).
@@ -1258,7 +1279,8 @@ const RENOS = [
   {key:"hvac",    grp:"add", src:"cv",    nm:"Central air / heat pump",   det:"Replaces an older heating and cooling system", p:dol(15359)},
   {key:"gen",     grp:"add", src:"cv",    nm:"Whole-house generator",     det:"Standby backup power", p:dol(12980)},
   {key:"bar",     grp:"spec",src:"nat",   nm:"Outdoor bar area",          det:"Built-in bar, counter and grill station", p:[15000/RENO_REF,.044]},
-  {key:"golf",    grp:"spec",src:"nat",   nm:"Outdoor golf simulator",    det:"Covered hitting bay, impact screen, launch monitor", p:[.027,.027]}
+  {key:"golf",    grp:"spec",src:"nat",   nm:"Outdoor golf simulator",    det:"Covered hitting bay, impact screen, launch monitor", p:[.027,.027]},
+  {key:"shower",  grp:"spec",src:"nat",   nm:"Outdoor shower",            det:"Enclosed, with hot and cold water", p:[.043,.043]}
 ];
 RENOS.forEach(r=>r.sel=false);
 const RENO_BY={}; RENOS.forEach(r=>RENO_BY[r.key]=r);
@@ -1368,8 +1390,6 @@ function renderReno(){
       (k==='spec'?'<div class="reno-foot" style="margin:-2px 0 10px">The fun ones. These figures are national: what homes sold for when the listing mentioned the feature. Custom builds vary a lot, so treat them as a guide. All approvals and permits required.</div>':'')+
       RENOS.filter(r=>r.grp===k).map(r=>renoRow(r.key,r.nm,r.det,r.sel,false)).join('');
   });
-  h+='<div class="reno-foot"><span class="src s">LI sales data</span>measured in my study of 14,997 Long Island sales: best estimate up to the top of the measured range (* = Long Island-wide figure). '+
-     '<span class="src">NY metro avg</span><span class="src">Industry avg</span><span class="src">National data</span>published figures, shown as a share of a typical Long Island home.</div>';
   rEl('renoItems').innerHTML=h;
 }
 function toggleReno(key){
@@ -1511,6 +1531,35 @@ function renoFromHome(){
   const va=document.getElementById('v_addr'), ra=rEl('r_addr');
   const typed=va?(va.value||'').trim():'';
   if(!h && typed && !ra.value){ ra.value=typed; renoMode('addr'); }
+}
+/* ---- specialty idea box: emails the idea to Sean through the same lead function ---- */
+let IDEA_T0=0;
+function ideaStart(){ if(!IDEA_T0) IDEA_T0=Date.now(); }
+async function ideaSend(){
+  const v=id=>rEl(id).value.trim(), out=rEl('i_out'), btn=rEl('i_send');
+  const idea=v('i_idea'), name=v('i_name'), c=v('i_contact');
+  out.style.color='var(--rust)';
+  if(idea.length<5){ out.textContent='Tell me a little about the project first.'; rEl('i_idea').focus(); return; }
+  if(!name){ out.textContent='Add your name so I know who to get back to.'; rEl('i_name').focus(); return; }
+  const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c), isPhone=c.replace(/\D/g,'').length>=10;
+  if(!isEmail && !isPhone){ out.textContent='Add a phone number or email so I can reach you.'; rEl('i_contact').focus(); return; }
+  btn.disabled=true; btn.textContent='Sending...';
+  const addr=RENO_MODE==='addr'?v('r_addr'):'', town=(rEl('r_town').value.split('|')[1])||'';
+  const also=renoPicked().map(r=>r.nm).join(', ');
+  let src=''; try{ src=sessionStorage.getItem('lead_src')||''; }catch(e){}
+  try{
+    const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      type:'construction', name:name, phone:isEmail?'':c, email:isEmail?c:'', address:addr,
+      message:'SPECIALTY PROJECT IDEA: '+idea+(also?'\n\nAlso picked in the calculator: '+also:'')+(!addr&&town&&town!=='Other'?'\nTown: '+town:''),
+      website:v('i_web'), t:Date.now()-(IDEA_T0||Date.now()), source:src, page:'reno (specialty idea box)'})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok){
+      try{ window.va&&window.va('event',{name:'specialty_idea'}); }catch(e){}
+      rEl('i_idea').value='';
+      out.style.color='var(--sage)'; out.textContent='Got it, thank you. I\'ll get back to you about your idea. If it\'s urgent, call or text (631) 316-7922.';
+    } else out.textContent=d.error||'Something went wrong. Please call or text (631) 316-7922.';
+  }catch(e){ out.textContent='Something went wrong. Please call or text (631) 316-7922.'; }
+  btn.disabled=false; btn.textContent='Send my idea to Sean';
 }
 async function renoLookup(){
   const addr=rEl('r_addr').value.trim(), out=rEl('r_addrOut'), btn=rEl('r_lookBtn');
