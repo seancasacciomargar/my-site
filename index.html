@@ -301,6 +301,19 @@ body{padding-bottom:84px}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Google Analytics (Google tag) for seancasaccio.com -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N2KPX7D6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // One place to record a visitor action (button taps, lookups, leads).
+  // Never pass names, addresses, phone numbers or emails here.
+  function track(name, params){
+    try{ gtag('event', name, params||{}); }catch(e){}
+    try{ window.va && window.va('event',{name:name}); }catch(e){}
+  }
+</script>
 </head>
 <body>
 
@@ -784,7 +797,7 @@ body{padding-bottom:84px}
       <div class="mono" style="font-size:.58rem;margin-top:6px;text-align:center">Scan to open<br>on your phone</div>
     </div>
     <div style="font-size:.74rem;max-width:46ch">
-      Sean Casaccio, Licensed Real Estate Salesperson with Margar Realty, 330 Motor Parkway, Hauppauge, NY 11788. All home value estimates and renovation projections shown on this site are automated illustrations for general information only and are not appraisals, formal valuations, or offers to buy or sell. Equal Housing Opportunity.
+      Sean Casaccio, Licensed Real Estate Salesperson with Margar Realty, 330 Motor Parkway, Hauppauge, NY 11788. All home value estimates and renovation projections shown on this site are automated illustrations for general information only and are not appraisals, formal valuations, or offers to buy or sell. This site uses Google Analytics and Vercel Analytics to count visits and see which pages are used. Equal Housing Opportunity.
     </div>
   </div>
 </footer>
@@ -997,7 +1010,7 @@ function routeFromPath(noPush){
 /* ================= SCHEDULING ================= */
 // Paste the Calendly link between the quotes and the "Book a call" buttons appear across the site.
 const CALENDLY_URL = "https://calendly.com/seancasaccio-margarrealty/30min";
-function bookCall(){ try{ window.va&&window.va('event',{name:'book_call'}); }catch(e){} window.open(CALENDLY_URL,'_blank','noopener'); }
+function bookCall(){ track('book_call'); window.open(CALENDLY_URL,'_blank','noopener'); }
 if(CALENDLY_URL) document.querySelectorAll('.cal-btn').forEach(b=>b.style.display='');
 /* ================= LEAD FORM ================= */
 let LEAD_OPENED=0;
@@ -1010,7 +1023,7 @@ function openLead(type,note){
   setTimeout(()=>document.getElementById('l_name').focus(),50);
 }
 function closeLead(){ document.getElementById('leadModal').classList.remove('open'); }
-function leadTap(kind){ try{ window.va&&window.va('event',{name:'contact_'+kind}); }catch(e){} }
+function leadTap(kind){ track('contact_'+kind); }
 async function submitLead(e){
   e.preventDefault();
   const out=document.getElementById('l_out'), btn=document.getElementById('l_send');
@@ -1024,6 +1037,7 @@ async function submitLead(e){
       website:v('l_web'),t:Date.now()-LEAD_OPENED,source:src,page:(document.querySelector('.page.active')||{}).id||''})});
     const d=await r.json().catch(()=>({}));
     if(r.ok){
+      track('generate_lead',{lead_type:v('l_type')||'other'});
       document.getElementById('leadForm').reset();
       out.innerHTML='<span style="color:var(--sage)">Got it, thank you. I\'ll be in touch soon. If it\'s urgent, call or text (631) 316-7922.</span>';
     } else { out.textContent=d.error||'Something went wrong. Please call or text (631) 316-7922.'; }
@@ -1155,6 +1169,7 @@ async function estimate(){
           LAST_AVM={address:addr, ...d};
           homeSave({addr:addr, value:d.price, live:true, subject:d.subject||null});
           const aa=document.getElementById('a_addr'); if(aa && !aa.value) aa.value=addr;
+          track('home_value_lookup',{method:'live'});
           showVal(d.price, d.priceRangeLow||d.price*0.95, d.priceRangeHigh||d.price*1.05, 90, true);
           return;
         }
@@ -1173,6 +1188,7 @@ async function estimate(){
   val *= (year>2000?1.05:year>1980?1:0.95);
   let conf=72; if(sqft&&bed&&bath) conf+=10; if(year) conf+=6; conf=Math.min(conf,92);
   homeSave({addr:addr, value:val, live:false, subject:{zip:(document.getElementById('v_zip').value||'').trim()}});
+  track('home_value_lookup',{method:'quick'});
   showVal(val, val*0.93, val*1.07, conf, false);
 }
 
@@ -1394,6 +1410,7 @@ function renderReno(){
 }
 function toggleReno(key){
   RENO_BY[key].sel=!RENO_BY[key].sel;
+  if(RENO_BY[key].sel) track('reno_pick',{project:key});
   renderReno(); renoCalc();
 }
 const CONSULT_EMAIL = "seancasaccio@margarrealty.com";
@@ -1554,7 +1571,7 @@ async function ideaSend(){
       website:v('i_web'), t:Date.now()-(IDEA_T0||Date.now()), source:src, page:'reno (specialty idea box)'})});
     const d=await r.json().catch(()=>({}));
     if(r.ok){
-      try{ window.va&&window.va('event',{name:'specialty_idea'}); }catch(e){}
+      track('generate_lead',{lead_type:'specialty_idea'});
       rEl('i_idea').value='';
       out.style.color='var(--sage)'; out.textContent='Got it, thank you. I\'ll get back to you about your idea. If it\'s urgent, call or text (631) 316-7922.';
     } else out.textContent=d.error||'Something went wrong. Please call or text (631) 316-7922.';
@@ -1583,7 +1600,7 @@ async function renoLookup(){
         LAST_AVM={address:addr, ...d};
         const va=document.getElementById('v_addr'); if(va && !va.value) va.value=addr;
         const aa=document.getElementById('a_addr'); if(aa && !aa.value) aa.value=addr;
-        try{ window.va&&window.va('event',{name:'reno_lookup'}); }catch(e){}
+        track('reno_lookup');
         renoApplyHome(HOME); btn.disabled=false; return;
       }
     }
