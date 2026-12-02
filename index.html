@@ -156,7 +156,9 @@ input:focus,select:focus{outline:none;border-color:var(--brass)}
 .reno-item .nm{font-weight:600}
 .reno-item .det{font-size:.76rem;color:var(--paper-dim);margin-top:2px}
 .reno-item .impact{font-family:var(--mono);color:var(--sage);font-size:.9rem;text-align:right;white-space:nowrap;line-height:1.25}
-.reno-item .impact small{display:block;font-size:.66rem;color:var(--paper-dim);margin-top:2px}
+.reno-size{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 10px;padding:10px 14px;border:1px dashed var(--brass);border-radius:11px;font-size:.8rem;color:var(--paper-dim)}
+.reno-size button{background:var(--ink);border:1px solid var(--line);color:var(--paper);border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:.82rem;cursor:pointer;min-width:52px}
+.reno-size button.on{background:var(--brass);color:var(--ink);border-color:var(--brass)}
 .reno-item .l{display:flex;align-items:center;gap:14px;min-width:0}
 .reno-item.locked{cursor:default}
 .reno-group{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:20px 0 10px;display:flex;align-items:center;gap:10px}
@@ -536,7 +538,7 @@ body{padding-bottom:84px}
 
   <div class="statgrid" style="margin-top:22px">
     <div class="stat"><div class="v">14,997</div><div class="k">Closed Long Island sales analyzed</div><div class="sub">SINGLE-FAMILY &middot; NOV 2024&ndash;NOV 2026</div></div>
-    <div class="stat"><div class="v">20</div><div class="k">Projects you can price</div><div class="sub">INSIDE &middot; OUTSIDE &middot; ADDITIONS</div></div>
+    <div class="stat"><div class="v">22</div><div class="k">Projects you can price</div><div class="sub">INSIDE &middot; OUTSIDE &middot; ADDITIONS</div></div>
     <div class="stat"><div class="v">Sold</div><div class="k">Prices, not asking prices</div><div class="sub">WHAT BUYERS ACTUALLY PAID</div></div>
     <div class="stat"><div class="v">Your home</div><div class="k">By address or by town</div><div class="sub">7 REGIONS MEASURED SEPARATELY</div></div>
   </div>
@@ -595,11 +597,11 @@ body{padding-bottom:84px}
   <div class="card" style="margin-top:26px">
     <div class="mono">Why these numbers are different</div>
     <p style="color:var(--paper-dim);font-size:.92rem;margin-top:10px">For kitchens, baths, siding, roofs, windows and floors, I pulled every closed single-family sale on Long Island over two years and compared homes whose listings described a specific update against similar homes in the same town and quarter whose listings described none. Same size, lot, beds, baths, age, style, basement, garage and waterfront. What's left is the price difference buyers paid for the update itself. Two things stood out: a fixer sells for roughly a fifth less than the same home fully updated, and updates don't simply stack. A home with a new kitchen usually has other work done too, so when you pick several updates the biggest counts in full, the rest count at half, and together they top out at what a fully updated home brings.</p>
-    <p style="color:var(--paper-dim);font-size:.92rem;margin-top:10px">Listing remarks can't measure everything. For projects that add something new to the house &mdash; a finished basement, another bathroom, a Trex deck, a patio, a new entry &mdash; I use the published New York-market figures from the 2025 Cost vs. Value Report, and national Realtor and industry surveys for paint and landscaping. Those are dollar figures for a typical project, so they're scaled to your home's value and counted on top of the updates. Each line is tagged so you always know which number is my data and which is a published average.</p>
+    <p style="color:var(--paper-dim);font-size:.92rem;margin-top:10px">Listing remarks can't measure everything. For projects that add something new to the house &mdash; a finished basement, another bathroom, a Trex deck, a patio, a new entry &mdash; I use the published New York-market figures from the 2025 Cost vs. Value Report, and national Realtor and industry surveys for paint and landscaping. Those are dollar figures for a typical project, so they're shown as a share of a typical Long Island home and counted on top of the updates. An addition is priced by the square foot, so you choose the size. The specialty projects at the bottom, like an outdoor bar or a golf simulator, use Zillow's national research on what homes sold for when the listing mentioned the feature. Each line is tagged so you always know which number is my data and which is a published average.</p>
     <p style="color:var(--paper-dim);font-size:.92rem;margin-top:10px">Then I price the work as the builder. That's the part no other agent can give you: what it's worth <em>and</em> what it costs, from one person.</p>
   </div>
   <div class="disclaimer">
-    Sources: (1) Sean Casaccio's analysis of OneKey&reg; MLS closed single-family sales, Nov 1, 2024 &ndash; Nov 4, 2026 (14,997 sales after removing new construction, homes without square footage, sales under $150K and price-per-square-foot outliers). Where a region had too few sales to measure an update, the Long Island-wide figure is used and marked *. Floors could be measured on their own only in Suffolk Central; elsewhere the range runs from the national Realtor survey figure up to the Suffolk Central result. (2) &copy; 2025 Zonda Media, a Delaware Corporation. Complete data from the 2025 Cost vs. Value Report can be downloaded free at www.costvsvalue.com; New York, NY market figures are used, converted to a share of a typical $850,000 Long Island sale. The portico line uses that report's front-entry upgrade figure. (3) National Association of REALTORS&reg; Remodeling Impact Reports (2022 and 2023 Outdoor Features) and published industry surveys for flooring, patio, landscaping and paint. Information deemed reliable but not guaranteed. Estimates show the typical association between a project and sale price, not proof that any single project will add that amount. Address values are automated estimates. Not an appraisal and not a guarantee of sale price. Results vary with finish level, scope and market timing. For numbers on your home, book a consult &mdash; I'll walk the property and price the work.
+    Sources: (1) Sean Casaccio's analysis of OneKey&reg; MLS closed single-family sales, Nov 1, 2024 &ndash; Nov 4, 2026 (14,997 sales after removing new construction, homes without square footage, sales under $150K and price-per-square-foot outliers). Where a region had too few sales to measure an update, the Long Island-wide figure is used and marked *. Floors could be measured on their own only in Suffolk Central; elsewhere the range runs from the national Realtor survey figure up to the Suffolk Central result. (2) &copy; 2025 Zonda Media, a Delaware Corporation. Complete data from the 2025 Cost vs. Value Report can be downloaded free at www.costvsvalue.com; New York, NY market figures are used, converted to a share of a typical $850,000 Long Island sale. The portico line uses that report's front-entry upgrade figure, and additions use its primary-suite figures per square foot ($107&ndash;$145). (3) National Association of REALTORS&reg; Remodeling Impact Reports (2022 and 2023 Outdoor Features) and published industry surveys for flooring, patio, landscaping and paint. (4) Zillow Research, 2026 home features that sell for more (homes listed in 2025, national) for the golf simulator, and with NAR's outdoor kitchen figure for the outdoor bar; no one publishes a bar-only number. Specialty projects require all approvals and permits. Information deemed reliable but not guaranteed. Estimates show the typical association between a project and sale price, not proof that any single project will add that amount. Address values are automated estimates. Not an appraisal and not a guarantee of sale price. Results vary with finish level, scope and market timing. For numbers on your home, book a consult &mdash; I'll walk the property and price the work.
   </div>
 </section>
 </div>
@@ -1222,6 +1224,11 @@ const RENO_REGIONS = {
 //   cv  = 2025 Cost vs. Value Report, New York, NY market, "resale value" column.
 //   nar = National Association of REALTORS Remodeling Impact Reports (national).
 //   est = published industry surveys (interior paint ~107% of cost back; exterior about cost back).
+//   nat = national listing data: Zillow's 2026 "features that sell" research (2M+ homes listed in 2025):
+//         golf simulator +2.7%, outdoor kitchen +4.4%. The outdoor bar runs from NAR's outdoor
+//         kitchen figure ($15,000) up to Zillow's.
+// "Build an addition" is priced by size: the report's New York primary-suite additions work out to
+// $145 per added sq ft (384 sq ft, mid-range) and $107 (640 sq ft, upscale).
 const RENO_REF=850000;
 const dol=(lo,hi)=>[lo/RENO_REF,(hi||lo)/RENO_REF];
 // Floors could be measured alone only in Suffolk Central (+1.9%). Elsewhere: NAR 2022
@@ -1247,14 +1254,16 @@ const RENOS = [
   {key:"bathAdd", grp:"add", src:"cv",    nm:"Add a bathroom",            det:"A new full bath, mid-range to upscale", p:dol(36958,43835)},
   {key:"deck",    grp:"add", src:"cv",    nm:"New Trex deck",             det:"Composite decking with railings", p:dol(24621,27587)},
   {key:"patio",   grp:"add", src:"cv",    nm:"Outdoor patio",             det:"Paver patio up to a full outdoor living space", p:dol(10000,22268)},
-  {key:"suite",   grp:"add", src:"cv",    nm:"Primary suite addition",    det:"New bedroom, bath and closet", p:dol(55676,68338)},
+  {key:"addition",grp:"add", src:"cv",    nm:"Build an addition",         det:"Bedroom suite, family room or extension", size:{val:400,opts:[200,400,600,800],lo:107,hi:145}},
   {key:"hvac",    grp:"add", src:"cv",    nm:"Central air / heat pump",   det:"Replaces an older heating and cooling system", p:dol(15359)},
-  {key:"gen",     grp:"add", src:"cv",    nm:"Whole-house generator",     det:"Standby backup power", p:dol(12980)}
+  {key:"gen",     grp:"add", src:"cv",    nm:"Whole-house generator",     det:"Standby backup power", p:dol(12980)},
+  {key:"bar",     grp:"spec",src:"nat",   nm:"Outdoor bar area",          det:"Built-in bar, counter and grill station", p:[15000/RENO_REF,.044]},
+  {key:"golf",    grp:"spec",src:"nat",   nm:"Outdoor golf simulator",    det:"Covered hitting bay, impact screen, launch monitor", p:[.027,.027]}
 ];
 RENOS.forEach(r=>r.sel=false);
 const RENO_BY={}; RENOS.forEach(r=>RENO_BY[r.key]=r);
-const RENO_GROUPS=[["in","Inside the house"],["ex","Outside &amp; curb appeal"],["add","Add space, outdoor living &amp; systems"]];
-const RENO_SRC={study:['s','LI sales data'],cv:['','NY metro avg'],nar:['','Industry avg'],est:['','Industry avg'],mix:['','Industry avg &ndash; LI data']};
+const RENO_GROUPS=[["in","Inside the house"],["ex","Outside &amp; curb appeal"],["add","Add space, outdoor living &amp; systems"],["spec","Specialty projects"]];
+const RENO_SRC={study:['s','LI sales data'],cv:['','NY metro avg'],nar:['','Industry avg'],est:['','Industry avg'],mix:['','Industry avg &ndash; LI data'],nat:['','National data']};
 // ZIP codes for the towns the study measured (plus same-named neighbors), for address lookups.
 const RENO_ZIPS={
   11731:'sns|East Northport',11768:'sns|Northport',11743:'sns|Huntington',11746:'sns|Huntington',11787:'sns|Smithtown',11780:'sns|St. James',11790:'sns|Stony Brook',11733:'sns|Setauket',11766:'sns|Mount Sinai',
@@ -1307,10 +1316,9 @@ function renoTown(){
 }
 function renoLabel(){
   const g=RENO_REGIONS[RENO_REGION];
-  rEl('r_regionLbl').innerHTML='SALES DATA: '+g.nm.toUpperCase()+(g.typ?' &middot; TYPICAL SALE '+fmt(g.typ):'')+
-    (+rEl('r_base').value?'':'<br><span style="color:var(--paper-dim)">DOLLARS SHOWN FOR A TYPICAL HOME &mdash; ENTER YOUR VALUE ABOVE</span>');
+  rEl('r_regionLbl').innerHTML='SALES DATA: '+g.nm.toUpperCase()+(g.typ?' &middot; TYPICAL SALE '+fmt(g.typ):'');
 }
-function renoBaseEdited(){ renoLabel(); renderReno(); renoCalc(); }
+function renoBaseEdited(){ renoCalc(); }
 function renoCond(f){
   RENO_FIXER=!!f;
   rEl('r_c0').classList.toggle('on',!f);
@@ -1323,6 +1331,7 @@ function renoPct(key){
   if(key==='full') return [g.fixer,g.fixer];
   const r=RENO_BY[key];
   if(r.src==='study'){ const v=g[key]; if(v) return [v[0],v[2]]; return key==='floors'?RENO_FLOORS_ELSE:[0,0]; }
+  if(r.size) return [r.size.val*r.size.lo/RENO_REF, r.size.val*r.size.hi/RENO_REF];
   return r.p;
 }
 function renoSrc(key){
@@ -1330,19 +1339,22 @@ function renoSrc(key){
   return RENO_SRC[key==='full'?'study':RENO_BY[key].src];
 }
 function renoRow(key,nm,det,sel,locked){
-  const g=RENO_REGIONS[RENO_REGION], base=renoBase(), p=renoPct(key);
-  const v=(key!=='full' && RENO_BY[key].src==='study')?g[key]:null;
+  const g=RENO_REGIONS[RENO_REGION], p=renoPct(key), r=RENO_BY[key];
+  const v=(r && r.src==='study')?g[key]:null;
   const star=(v&&v[1])?'*':'';
   const ranged=p[1]>p[0]+0.0004;
   const sc=renoSrc(key);
-  return `<div class="reno-item ${sel?'sel':''} ${locked?'locked':''}" ${locked?'':`onclick="toggleReno('${key}')" role="checkbox" aria-checked="${sel?'true':'false'}" tabindex="0" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleReno('${key}');}"`}>
+  let h=`<div class="reno-item ${sel?'sel':''} ${locked?'locked':''}" ${locked?'':`onclick="toggleReno('${key}')" role="checkbox" aria-checked="${sel?'true':'false'}" tabindex="0" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleReno('${key}');}"`}>
       <div class="l">
         <div class="box-check">✓</div>
-        <div><div class="nm">${nm}</div><div class="det">${det} <span class="src ${sc[0]}">${sc[1]}</span></div></div>
+        <div><div class="nm">${nm}</div><div class="det">${det}${r&&r.size?' &middot; '+r.size.val+' sq ft':''} <span class="src ${sc[0]}">${sc[1]}</span></div></div>
       </div>
-      <div class="impact">+${fmtS(base*p[0])}${ranged?'<span style="color:var(--brass-2)"> &ndash; '+fmtS(base*p[1])+'</span>':''}<small>${pct1(p[0])}${ranged?' &ndash; '+pct1(p[1]):''}%${star}</small></div>
+      <div class="impact">+${pct1(p[0])}%${ranged?'<span style="color:var(--brass-2)"> &ndash; '+pct1(p[1])+'%</span>':''}${star}</div>
     </div>`;
+  if(r && r.size && sel) h+=`<div class="reno-size"><span>How big?</span>${r.size.opts.map(o=>`<button class="${o===r.size.val?'on':''}" onclick="renoSize('${key}',${o})">${o}</button>`).join('')}<span>sq ft</span></div>`;
+  return h;
 }
+function renoSize(key,v){ RENO_BY[key].size.val=v; renderReno(); renoCalc(); }
 function renderReno(){
   let h='';
   if(RENO_FIXER){
@@ -1351,12 +1363,13 @@ function renderReno(){
       '<div class="reno-foot">A fixer is priced against the same home fully updated, so the individual updates are already inside this number. Anything below adds something new and counts on top.</div>';
   }
   RENO_GROUPS.forEach(([k,label])=>{
-    if(RENO_FIXER && k!=='add') return;
-    h+='<div class="reno-group">'+(RENO_FIXER?'Then add on top':label)+'</div>'+
+    if(RENO_FIXER && (k==='in'||k==='ex')) return;
+    h+='<div class="reno-group">'+((RENO_FIXER&&k==='add')?'Then add on top':label)+'</div>'+
+      (k==='spec'?'<div class="reno-foot" style="margin:-2px 0 10px">The fun ones. These figures are national: what homes sold for when the listing mentioned the feature. Custom builds vary a lot, so treat them as a guide. All approvals and permits required.</div>':'')+
       RENOS.filter(r=>r.grp===k).map(r=>renoRow(r.key,r.nm,r.det,r.sel,false)).join('');
   });
   h+='<div class="reno-foot"><span class="src s">LI sales data</span>measured in my study of 14,997 Long Island sales: best estimate up to the top of the measured range (* = Long Island-wide figure). '+
-     '<span class="src">NY metro avg</span><span class="src">Industry avg</span>published figures for a typical project, scaled to your home&rsquo;s value.</div>';
+     '<span class="src">NY metro avg</span><span class="src">Industry avg</span><span class="src">National data</span>published figures, shown as a share of a typical Long Island home.</div>';
   rEl('renoItems').innerHTML=h;
 }
 function toggleReno(key){
@@ -1366,11 +1379,11 @@ function toggleReno(key){
 const CONSULT_EMAIL = "seancasaccio@margarrealty.com";
 // what counts right now: [{key,nm}]
 function renoPicked(){
-  const sel=RENOS.filter(r=>r.sel&&(!RENO_FIXER||r.grp==='add'));
+  const sel=RENOS.filter(r=>r.sel&&(!RENO_FIXER||r.grp==='add'||r.grp==='spec'));
   return RENO_FIXER?[{key:'full',nm:'Full renovation'},...sel]:sel;
 }
 function consult(){
-  const picked=renoPicked().map(r=>r.nm).join(', ')||'not chosen yet';
+  const picked=renoPicked().map(r=>r.nm+(r.size?' ('+r.size.val+' sq ft)':'')).join(', ')||'not chosen yet';
   const town=(rEl('r_town').value.split('|')[1])||'';
   const addr=RENO_MODE==='addr'?rEl('r_addr').value.trim():'';
   const base=rEl('r_base').value||'';
@@ -1380,7 +1393,8 @@ function consult(){
 function renoLift(){
   const g=RENO_REGIONS[RENO_REGION];
   const sel=RENOS.filter(r=>r.sel);
-  const A=RENO_FIXER?[]:sel.filter(r=>r.grp!=='add'), B=sel.filter(r=>r.grp==='add');
+  const isAdd=r=>r.grp==='add'||r.grp==='spec';
+  const A=RENO_FIXER?[]:sel.filter(r=>!isAdd(r)), B=sel.filter(isAdd);
   let capped=false;
   // Updates overlap (a home with a new kitchen often has other work done), so the biggest
   // update counts in full and each other at half, and together they top out at what a fully
@@ -1423,7 +1437,7 @@ function renoCalc(){
     rEl('r_range').textContent='Estimated lift: +'+fmt(base*L.lo)+(ranged?' up to +'+fmt(base*L.hi):'');
     rEl('r_roi').textContent='+'+pct1(L.lo)+'%'+(ranged?' to +'+pct1(L.hi)+'%':'')+' · '+L.n+(L.n===1?' project':' projects');
     rEl('r_stV').textContent=ranged?(fmtS(loV)+' – '+fmtS(hiV)):fmtS(loV);
-    rEl('r_stG').innerHTML='+'+fmtS(base*L.lo)+(ranged?' – '+fmtS(base*L.hi):'')+'<br>see details &darr;';
+    rEl('r_stG').innerHTML='+'+pct1(L.lo)+'%'+(ranged?' – '+pct1(L.hi)+'%':'')+'<br>see details &darr;';
     if(cost){
       const a=base*L.lo-cost, b=base*L.hi-cost;
       const f=x=>(x>=0?'+':'-')+fmt(Math.abs(x));
