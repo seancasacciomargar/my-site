@@ -39,11 +39,26 @@ export default async function handler(req, res) {
     // address looked up again (by anyone) costs no RentCast request.
     res.setHeader("Cache-Control", "s-maxage=2592000, stale-while-revalidate=86400");
 
+    // Basic facts about the home itself, when RentCast has them, so the page can
+    // show the visitor their own house and pick the right local sales data.
+    const s = data.subjectProperty || {};
+    const subject = {
+      address: s.formattedAddress || null,
+      city: s.city || null,
+      zip: s.zipCode || null,
+      county: s.county || null,
+      beds: s.bedrooms ?? null,
+      baths: s.bathrooms ?? null,
+      sqft: s.squareFootage ?? null,
+      year: s.yearBuilt ?? null,
+    };
+
     // Send back only what the page needs.
     return res.status(200).json({
       price: data.price,
       priceRangeLow: data.priceRangeLow,
       priceRangeHigh: data.priceRangeHigh,
+      subject,
       comparables: data.comparables || [],
     });
   } catch (err) {
