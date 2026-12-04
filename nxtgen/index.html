@@ -101,7 +101,8 @@ button,input,textarea,select{font:inherit;color:inherit}
   .intro .lede{font-size:1rem}
   .drawing svg{max-height:none}
   .scrollcue{display:none}
-  .ping{right:2%;top:2%;max-width:210px;padding:9px 10px}
+  .ping{right:2%;top:-62px;max-width:210px;padding:9px 10px}
+  .signin{white-space:nowrap}
   .step p{font-size:1rem;margin-top:8px}
   .step .how{margin-top:10px;font-size:.92rem}
   .intro .lede{margin-top:10px}
@@ -263,6 +264,7 @@ footer a{color:var(--ink)}
   .rail,.scrollcue{display:none}
   *{transition:none!important;animation:none!important}
 }
+@media(max-width:399px){.signin .xs{display:none}}
 </style>
 </head>
 <body>
@@ -278,7 +280,7 @@ footer a{color:var(--ink)}
     <a href="#portal">Client portal</a>
     <a href="#work">Recent work</a>
     <a href="#start">Contact</a>
-    <a class="signin" href="https://portal.nxt-gencontracting.com/login">Sign in to my project</a>
+    <a class="signin" href="https://portal.nxt-gencontracting.com/login" aria-label="Sign in to my project">Sign in<span class="xs"> to my project</span></a>
   </nav>
 </header>
 
