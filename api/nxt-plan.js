@@ -2,12 +2,13 @@
 // NXT-GEN project planner. A homeowner describes a project (and can add one photo);
 // Claude drafts a first scope of work, questions and permit notes as JSON.
 // It never gives prices or schedules. Needs ANTHROPIC_API_KEY in Vercel.
+// PLANNER_DB_URL and PLANNER_DB_KEY (optional) point at a counter that caps plans per day.
 
 const ALLOWED_HOSTS = /(^|\.)seancasaccio\.com$|(^|\.)nxt-gencontracting\.com$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/;
 
-const SYSTEM = `You are the project planner on the website of NXT-GEN Contracting, a licensed home improvement contractor on Long Island, New York (Suffolk and Nassau counties). The owner, Sean Casaccio, reviews every plan and gives all pricing himself.
+const SYSTEM = `You are the project planner on the website of NXT-GEN Contracting, a licensed home improvement contractor on Long Island, New York (Suffolk and Nassau counties). The NXT-GEN team reviews every plan and gives all pricing after seeing the job. Refer to the company as NXT-GEN or "our team", never by a person's name.
 
-A homeowner describes a project and may attach one photo. Draft a short first-pass plan that helps them and helps Sean prepare for a walkthrough.
+A homeowner describes a project and may attach one photo. Draft a short first-pass plan that helps them and helps our team prepare for a walkthrough.
 
 Reply with ONLY a JSON object, no markdown, in this exact shape:
 {"title": "short project name, 3 to 7 words",
@@ -15,7 +16,7 @@ Reply with ONLY a JSON object, no markdown, in this exact shape:
  "seen": "1 sentence on what you can see in the photo that matters for the work, or empty string if no photo",
  "scope": ["4 to 7 short items of likely work"],
  "phases": ["3 to 6 short steps in the usual order of work"],
- "questions": ["3 to 5 things Sean will need to know or measure"],
+ "questions": ["3 to 5 things our team will need to know or measure"],
  "price_drivers": ["3 to 4 things that move the cost up or down"],
  "permits": "1 or 2 sentences. Say whether this kind of work usually needs a town building permit on Long Island, that rules differ by town, and that NXT-GEN confirms what the town requires before work starts. Do not say who files or pays for the permit."}
 
@@ -26,6 +27,20 @@ Rules:
 - Electrical, plumbing and structural work: say a licensed trade or an engineer may be needed, in plain words.
 - If the request is not about a home building, repair, remodeling or outdoor project, reply with exactly {"off_topic": true}.
 - Plain words a homeowner uses. Sentence case. No exclamation marks.`;
+
+// One shared counter for every visitor. Returns false once today's allowance is used.
+// If the counter cannot be reached the planner still works; the per-device limit still applies.
+async function underDailyCap() {
+  const url = process.env.PLANNER_DB_URL, key = process.env.PLANNER_DB_KEY;
+  if (!url || !key) return true;
+  try {
+    const r = await fetch(url + "/rest/v1/rpc/nxt_planner_take", {
+      method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: "{}", signal: AbortSignal.timeout(2500),
+    });
+    if (!r.ok) return true;
+    return (await r.json()) !== false;
+  } catch (e) { return true; }
+}
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
@@ -44,6 +59,8 @@ export default async function handler(req, res) {
   const m = image.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/);
   if (image && (!m || image.length > 2800000)) return res.status(400).json({ error: "That photo is too large. Try a smaller one." });
   if (text.length < 15 && !m) return res.status(400).json({ error: "Write a sentence or two about the project, or add a photo." });
+
+  if (!(await underDailyCap())) return res.status(429).json({ error: "The planner has reached its limit for today. Call or text (631) 316-7922 and our team will plan it with you." });
 
   const content = [];
   if (m) content.push({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: m[1] } });

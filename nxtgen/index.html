@@ -265,6 +265,32 @@ footer a{color:var(--ink)}
   *{transition:none!important;animation:none!important}
 }
 @media(max-width:399px){.signin .xs{display:none}}
+.part img.tall{aspect-ratio:4/5;object-position:50% 50%}
+.concept{display:grid;grid-template-columns:7fr 5fr;gap:clamp(18px,3vw,44px);align-items:center;margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.4vw,26px)}
+.cmp{position:relative;aspect-ratio:1024/764;border-radius:12px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:#222}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp-top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .tag{position:absolute;top:12px;padding:5px 10px;border-radius:14px;background:rgba(10,12,15,.72);color:#fff;font-size:.8rem;font-weight:600;pointer-events:none}
+.cmp .tag.l{left:12px} .cmp .tag.r{right:12px}
+.cmp .cmp-bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.cmp .cmp-bar b{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--gold-solid);border:2px solid #fff;box-shadow:0 6px 18px -6px rgba(0,0,0,.7)}
+.cmp .cmp-bar b::before,.cmp .cmp-bar b::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-5px;border:solid #16191D;border-width:0 0 2.5px 2.5px}
+.cmp .cmp-bar b::before{left:11px;transform:rotate(45deg)} .cmp .cmp-bar b::after{right:11px;transform:rotate(-135deg)}
+.cmp:has(input:focus-visible){outline:3px solid var(--gold-solid);outline-offset:3px}
+.follow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.follow p{color:var(--muted);margin-right:6px}
+.follow .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-right:8px;flex:none}
+.follow .btn span{color:var(--muted);font-weight:500;margin-left:6px}
+.modal{position:fixed;inset:0;z-index:95;background:#0B0D10;display:none;flex-direction:column}
+.modal.on{display:flex}
+.modal .mbar{display:flex;align-items:center;gap:14px;padding:10px 14px;color:#E9EDF1;border-bottom:1px solid #2A303A;font-size:.95rem}
+.modal .mbar b{margin-right:auto;font-variation-settings:var(--wide);font-weight:800}
+.modal .mbar a{color:#C9D1DB}
+.modal .mbar button{min-height:42px;padding:0 16px;border-radius:10px;border:1.5px solid #E9EDF1;background:none;color:#E9EDF1;font-weight:700;cursor:pointer}
+.modal iframe{flex:1;width:100%;border:0;background:#0B0D10}
+.pulse{animation:pulse 1.2s ease-in-out 4}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--gold-solid) 45%,transparent)}}
+@media(max-width:900px){.concept{grid-template-columns:1fr}.follow .btn{flex:1 1 100%;justify-content:flex-start}.modal .mbar a{display:none}}
 </style>
 </head>
 <body>
@@ -332,7 +358,7 @@ footer a{color:var(--ink)}
     <div class="bench">
       <div class="planner">
         <h3>Describe it, or show us the room</h3>
-        <p class="lede" style="font-size:1rem;margin-top:8px">Tell us what you want done in your own words and add a photo if you have one. Our planner drafts a first scope of work, the questions we would ask, and what to expect with permits. Sean reviews every plan before any price is given.</p>
+        <p class="lede" style="font-size:1rem;margin-top:8px">Tell us what you want done in your own words and add a photo if you have one. Our planner drafts a first scope of work, the questions we would ask, and what to expect with permits. Our team reviews every plan before any price is given.</p>
         <label for="p_text" class="hp">Describe your project</label>
         <textarea id="p_text" maxlength="1200" placeholder="Example: Our hall bathroom is original to the house. We want a walk-in tile shower instead of the tub, a new vanity and better lighting."></textarea>
         <div class="starters" id="starters"></div>
@@ -344,13 +370,13 @@ footer a{color:var(--ink)}
         </div>
         <div class="hp"><input id="p_web" tabindex="-1" autocomplete="off"></div>
         <div id="p_out"></div>
-        <p class="note">The planner is an AI drafting tool. It does not give prices and it can be wrong. Photos are used to draft your plan and are sent to Sean only if you choose to send it.</p>
+        <p class="note">The planner is an AI drafting tool. It does not give prices and it can be wrong. Photos are used to draft your plan and are sent to our team only if you choose to send it.</p>
       </div>
       <div class="side">
-        <a class="launch" href="https://portal.nxt-gencontracting.com/studio/" target="_blank" rel="noopener">
+        <a class="launch" data-studio href="https://portal.nxt-gencontracting.com/studio/" target="_blank" rel="noopener">
           <svg viewBox="0 0 240 110" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M30 86 120 104 210 86 210 30 120 16 30 30z"/><path d="M120 104V44M30 30l90 14 90-14"/><path d="M52 80V52l34 6v28M150 92V62l36-6v30" stroke="#D9AE55"/><path d="M62 44l40 6" /></g></svg>
-          <h3>Design your bathroom in 3D</h3>
-          <p>Set the room size, then place real tile, vanities and fixtures you can actually buy. Send us the design when you like it.</p>
+          <h3>Design your bathroom or kitchen in 3D</h3>
+          <p>Set the room size, then place real tile, cabinets, vanities and fixtures you can actually buy. Send us the design when you like it. More project types are being added.</p>
           <span class="go">Open the design studio</span>
         </a>
         <a class="launch" href="https://seancasaccio.com/reno" target="_blank" rel="noopener">
@@ -359,6 +385,21 @@ footer a{color:var(--ink)}
           <p>Our owner studied 14,997 Long Island home sales. Pick your town and projects to see what they added to sale prices.</p>
           <span class="go">Open the value calculator</span>
         </a>
+      </div>
+    </div>
+    <div class="concept">
+      <div class="cmp" id="cmp" style="--x:50%">
+        <img src="/nxtgen/img/concept-b.jpg" alt="Design concept: navy walls, walnut double vanity, brass fixtures and a dark stone floor" loading="lazy">
+        <div class="cmp-top"><img src="/nxtgen/img/concept-a.jpg" alt="Design concept: white tile, white vanity, brushed nickel fixtures and a grey tile floor" loading="lazy"></div>
+        <span class="tag l">Light and bright</span><span class="tag r">Dark and bold</span>
+        <i class="cmp-bar" aria-hidden="true"><b></b></i>
+        <input class="hp" id="cmp_r" type="range" min="0" max="100" value="50" aria-label="Slide to compare the two designs">
+      </div>
+      <div>
+        <h3>One bathroom, two directions.</h3>
+        <p class="lede" style="font-size:1.02rem;margin-top:10px">Drag the handle across the room. Both designs are for the same bathroom, worked out on screen before any tile was ordered, so the choice gets made when changing your mind is free.</p>
+        <div class="row" style="margin-top:18px"><a class="btn gold" data-studio href="https://portal.nxt-gencontracting.com/studio/" target="_blank" rel="noopener">Open the design studio</a></div>
+        <p class="note">These are design concepts, not photos of finished work.</p>
       </div>
     </div>
   </div>
@@ -404,8 +445,8 @@ footer a{color:var(--ink)}
       </div>
     </div>
     <div>
-      <h2>Every client gets a portal.</h2>
-      <p class="lede">No chasing texts for an update. Your job lives in one place on your phone from the first estimate to the last receipt.</p>
+      <h2>Every client gets the NXT-GEN portal.</h2>
+      <p class="lede">Our state-of-the-art client portal puts your whole job in one place on your phone, from the first estimate to the last receipt. No chasing texts for an update.</p>
       <ul class="plist">
         <li><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg><div><b>A line-by-line estimate</b><span>See exactly what is included, then approve and sign from your phone.</span></div></li>
         <li><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><div><b>Photo updates as work gets done</b><span>Watch the job move without driving home to check.</span></div></li>
@@ -426,6 +467,11 @@ footer a{color:var(--ink)}
     <h2>Recent work on Long Island.</h2>
     <div class="chips" id="filters" role="group" aria-label="Filter photos" style="margin-top:20px"></div>
     <div class="grid" id="grid"></div>
+    <div class="follow">
+      <p>New jobs go up on our social pages first.</p>
+      <a class="btn" href="https://www.instagram.com/nxtgencontractingli" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>Instagram <span>@nxtgencontractingli</span></a>
+      <a class="btn" href="https://www.tiktok.com/@nxtgencontractinginc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.6 2 4.200 4.500 4.500"/></svg>TikTok <span>@nxtgencontractinginc</span></a>
+    </div>
   </div>
 </section>
 
@@ -447,7 +493,7 @@ footer a{color:var(--ink)}
     <div class="creds">
       <div><b>HI-73351</b><span>Suffolk County home improvement license. Insured.</span></div>
       <a href="https://www.bbb.org/us/ny/bellport/profile/residential-general-contractor/nxt-gen-contracting-inc-0121-87178727#rating" target="_blank" rel="noopener"><b>A+ with the BBB</b><span>Rating as of Nov 10, 2026. See the current profile.</span></a>
-      <a href="https://g.page/r/CSR5E81CeHT-EBM/review" target="_blank" rel="noopener"><b>Reviews on Google</b><span>Read what clients say, or leave your own.</span></a>
+      <a href="https://g.page/r/CSR5E81CeHT-EBM/review" target="_blank" rel="noopener"><b>5.0 stars on Google</b><span>Every Google review so far is five stars, as of December 2026. Read them, or leave your own.</span></a>
       <div><b>Suffolk and Nassau</b><span>Based in Bellport, working across Long Island.</span></div>
     </div>
   </div>
@@ -458,10 +504,10 @@ footer a{color:var(--ink)}
   <div class="wrap start">
     <div>
       <h2>Tell us about your project.</h2>
-      <p class="lede">Big or small, call us first. You will hear back from Sean, usually the same day.</p>
+      <p class="lede">Big or small, call us first. You will hear back from our team, usually the same day.</p>
       <div class="row" style="margin-top:24px">
         <a class="btn gold" href="tel:+16313167922">Call (631) 316-7922</a>
-        <a class="btn" href="sms:+16313167922?&body=Hi%20Sean%2C%20I%20found%20NXT-GEN%20online%20and%20">Text Sean</a>
+        <a class="btn" href="sms:+16313167922?&body=Hi%2C%20I%20found%20NXT-GEN%20online%20and%20">Text us</a>
       </div>
       <p class="note" style="margin-top:18px">Prefer email? <a href="mailto:seanc@nxt-gencontracting.com">seanc@nxt-gencontracting.com</a></p>
     </div>
@@ -473,7 +519,7 @@ footer a{color:var(--ink)}
       <div class="field"><label for="c_town">Town</label><input id="c_town" autocomplete="address-level2" placeholder="Bellport, Sayville, Massapequa&hellip;"></div>
       <div class="field"><label for="c_msg">What do you want done?</label><textarea id="c_msg" rows="4" maxlength="2000"></textarea></div>
       <div class="hp"><input id="c_web" tabindex="-1" autocomplete="off"></div>
-      <div class="row" style="margin-top:16px"><button class="btn gold" id="c_send" type="submit">Send to Sean</button></div>
+      <div class="row" style="margin-top:16px"><button class="btn gold" id="c_send" type="submit">Send to our team</button></div>
       <div id="c_out" aria-live="polite"></div>
     </form>
   </div>
@@ -488,10 +534,10 @@ footer a{color:var(--ink)}
       <a href="tel:+16313167922">(631) 316-7922</a> &middot; <a href="mailto:seanc@nxt-gencontracting.com">seanc@nxt-gencontracting.com</a>
     </div>
     <div>
-      <a href="https://www.instagram.com/nxtgencontractingli" target="_blank" rel="noopener">Instagram</a> &middot;
-      <a href="https://www.tiktok.com/@nxtgencontractinginc" target="_blank" rel="noopener">TikTok</a> &middot;
+      <a href="https://www.instagram.com/nxtgencontractingli" target="_blank" rel="noopener">Instagram @nxtgencontractingli</a> &middot;
+      <a href="https://www.tiktok.com/@nxtgencontractinginc" target="_blank" rel="noopener">TikTok @nxtgencontractinginc</a> &middot;
       <a href="https://www.linkedin.com/company/nxt-gen-contracting" target="_blank" rel="noopener">LinkedIn</a><br>
-      <a href="https://portal.nxt-gencontracting.com/login">Client portal</a> &middot; <a href="https://portal.nxt-gencontracting.com/privacy">Privacy</a>
+      <a href="https://g.page/r/CSR5E81CeHT-EBM/review" target="_blank" rel="noopener">5-star rated on Google</a> &middot; <a href="https://portal.nxt-gencontracting.com/login">Client portal</a> &middot; <a href="https://portal.nxt-gencontracting.com/privacy">Privacy</a>
     </div>
   </div>
   <div class="wrap" style="margin-top:18px;font-size:.8rem;max-width:1240px">
@@ -501,8 +547,13 @@ footer a{color:var(--ink)}
 
 <div class="dock">
   <a class="btn" href="tel:+16313167922">Call</a>
-  <a class="btn" href="sms:+16313167922?&body=Hi%20Sean%2C%20I%20found%20NXT-GEN%20online%20and%20">Text</a>
+  <a class="btn" href="sms:+16313167922?&body=Hi%2C%20I%20found%20NXT-GEN%20online%20and%20">Text</a>
   <a class="btn gold" href="#tools">Plan my project</a>
+</div>
+
+<div class="modal" id="studio" role="dialog" aria-modal="true" aria-label="NXT-GEN design studio">
+  <div class="mbar"><b>NXT-GEN design studio</b><a href="https://portal.nxt-gencontracting.com/studio/" target="_blank" rel="noopener">Open in its own tab</a><button id="studio_x" type="button">Close</button></div>
+  <iframe id="studio_f" title="NXT-GEN 3D design studio" allow="fullscreen"></iframe>
 </div>
 
 <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
@@ -602,12 +653,12 @@ function paintHouse(svg,p){
 
 /* ================= the build sequence ================= */
 const STEPS=[
-  [0,.14,'Walk the job','Sean comes out, listens and measures everything himself.','You talk to the owner from the first visit, not a salesperson.'],
-  [.14,.32,'Plan it and price it','We draw up the work and build a line-by-line estimate, with AI-assisted pricing checked by the owner.','For bathrooms you can design the room yourself in our 3D studio first.'],
+  [0,.14,'Walk the job','Our team comes out, listens and measures everything.','You talk to the people who build it, not a salesperson.'],
+  [.14,.32,'Plan it and price it','We draw up the work and build a line-by-line estimate, with AI-assisted pricing checked by the owner.','For bathrooms and kitchens you can design the room yourself in our 3D studio first.'],
   [.32,.46,'Approve from your phone','Read the estimate in your portal, sign the agreement and pay the deposit online.','No printing, no scanning, no paper to lose.'],
   [.46,.74,'Build','The crew gets to work. Photos go up in your portal as each stage gets done.','Progress payments are tied to stages you can see.'],
   [.74,.88,'Finish','Trim, paint, punch list and a full clean-up. Then we walk it together.','Nothing is called done until you have seen it.'],
-  [.88,1.01,'Done','Lights on. Your photos, agreement and paid receipts stay in your portal.','Need something later? Call or text Sean directly.']
+  [.88,1.01,'Done','Lights on. Your photos, agreement and paid receipts stay in your portal.','Need something later? Call or text us directly.']
 ];
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('houseBuild').innerHTML=houseSVG('hb',false);
@@ -644,23 +695,24 @@ const PARTS={
   siding:{t:'Siding',img:'ext-shake-stone',d:'The biggest change you can make to how a house looks from the street.',li:['Vinyl, shake and fiber cement siding','Stone and brick accents','Trim and caulking','Pressure washing'],f:VAL('1.8','2.7','new siding')},
   windows:{t:'Windows and trim',img:'ext-shake-close',d:'Tighter, quieter and better looking.',li:['Replacement windows','Exterior trim and casing','Interior trim and crown molding'],f:VAL('1.1','1.9','new windows')},
   entry:{t:'Front entry and portico',img:'portico',d:'A covered entry changes the whole front of a house.',li:['Porticos and covered entries','Front doors and sidelights','Steps, stairs and railings','Accessible entries and doorways']},
-  addition:{t:'Additions and extensions',img:'ext-cape-driveway',d:'More house on the lot you already own.',li:['Home extensions','Dormers and second-story space','Bedroom and living space finishing','Luxury home building and development']},
+  addition:{t:'Additions and extensions',img:'cape-dormers',d:'More house on the lot you already own.',li:['Home extensions','Dormers and second-story space','Bedroom and living space finishing','Luxury home building and development']},
   deck:{t:'Decks',img:'deck',d:'Composite or wood, built to be used.',li:['Composite and wood decks','Stairs and railings','Repairs and re-decking']},
   outdoor:{t:'Patios, pavers and landscaping',img:'paver-walk',d:'The part of the house you live in all summer.',li:['Paver patios and walkways','Concrete slabs','Fencing','Plantings and landscaping']},
   basement:{t:'Finished basements',img:'bar',d:'Turn the lower level into space you actually use.',li:['Full basement finishing','Bars and entertainment rooms','LVP flooring, lighting and paint','Leak investigation and repair']},
-  kitchen:{t:'Kitchens',img:'room-hall',d:'Planned around how you cook and live, then priced line by line.',li:['Full kitchen remodels','Cabinets, counters and backsplash','Lighting and layout changes'],f:VAL('2.1','2.6','an updated kitchen')},
-  bath:{t:'Bathrooms',img:'bath-shower-tub',d:'Design yours in our 3D studio, then we build it.',li:['Full bathroom remodels','Tile showers and glass','Vanities, tops and fixtures','Accessibility upgrades'],f:VAL('3.1','3.6','an updated bathroom')},
+  kitchen:{t:'Kitchens',img:'kitchen-white',d:'Design yours in our 3D studio, then we price it line by line and build it.',li:['Full kitchen remodels','Cabinets, counters and backsplash','Lighting and layout changes'],f:VAL('2.1','2.6','an updated kitchen')},
+  bath:{t:'Bathrooms',img:'bath-marble',tall:1,d:'Design yours in our 3D studio, then we build it.',li:['Full bathroom remodels','Tile showers and glass','Vanities, tops and fixtures','Accessibility upgrades'],f:VAL('3.1','3.6','an updated bathroom')},
+  bedroom:{t:'Bedrooms and living rooms',img:'room-hall',d:'The rooms you spend the most time in, made to feel new.',li:['New flooring and refinished hardwood','Paint, trim and doors','Closets and built-ins','Recessed lighting and ceiling fans']},
   floors:{t:'Floors',img:'hardwood',d:'New floors or the ones you already have, brought back.',li:['Hardwood refinishing','LVP and tile','Stair treads and railings']},
   finish:{t:'Paint, lighting and trim',img:'room-lights',d:'The finish work that makes a room feel new.',li:['Interior painting','Recessed lighting','Trim and crown molding','Nicotine and odor remediation']},
   sale:{t:'Getting a home ready to sell',img:'ext-hiranch-sign',d:'Our owner is also a licensed real estate agent, so the work is planned around what buyers pay for.',li:['Estate clean-outs','Repairs and refresh before listing','Renovation planning for investors']}
 };
 $('houseExplore').innerHTML=houseSVG('he',true);
 const HE=$('he'); prepHouse(HE); paintHouse(HE,1);
-$('chips').innerHTML=[['kitchen','Kitchen'],['bath','Bathroom'],['floors','Floors'],['finish','Paint, lighting and trim'],['sale','Ready to sell']].map(c=>`<button class="chip" data-part="${c[0]}">${c[1]}</button>`).join('');
+$('chips').innerHTML=[['kitchen','Kitchen'],['bath','Bathroom'],['bedroom','Bedroom'],['floors','Floors'],['finish','Paint, lighting and trim'],['sale','Ready to sell']].map(c=>`<button class="chip" data-part="${c[0]}">${c[1]}</button>`).join('');
 function showPart(k){
   const p=PARTS[k]; if(!p) return;
   document.querySelectorAll('#services [data-part]').forEach(el=>el.classList.toggle('on',el.dataset.part===k));
-  $('part').innerHTML=`<img src="${IMG+p.img}.jpg" alt="NXT-GEN project: ${esc(p.t)}" loading="lazy"><div class="in"><h3>${p.t}</h3><p style="color:var(--muted);margin-top:6px">${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul>${p.f?`<p class="fact">${p.f}</p>`:''}<div class="row" style="margin-top:18px"><button class="btn gold sm" onclick="planFor('${k}')">Plan this project</button><a class="btn sm" href="sms:+16313167922?&body=${encodeURIComponent('Hi Sean, I have a question about '+p.t.toLowerCase()+': ')}">Text Sean about it</a></div></div>`;
+  $('part').innerHTML=`<img${p.tall?' class="tall"':''} src="${IMG+p.img}.jpg" alt="NXT-GEN project: ${esc(p.t)}" loading="lazy"><div class="in"><h3>${p.t}</h3><p style="color:var(--muted);margin-top:6px">${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul>${p.f?`<p class="fact">${p.f}</p>`:''}<div class="row" style="margin-top:18px"><button class="btn gold sm" onclick="planFor('${k}')">Plan this project</button><a class="btn sm" href="sms:+16313167922?&body=${encodeURIComponent('Hi, I have a question about '+p.t.toLowerCase()+': ')}">Text us about it</a></div></div>`;
 }
 $('services').addEventListener('click',e=>{ const t=e.target.closest('[data-part]'); if(t) showPart(t.dataset.part); });
 $('services').addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('hot')){ e.preventDefault(); showPart(e.target.dataset.part); } });
@@ -694,19 +746,19 @@ function renderPlan(d){
   $('p_out').innerHTML=`<div class="sheet">
     <div><h3>${esc(d.title||'Your project plan')}</h3><p style="margin-top:8px">${esc(d.summary||'')}</p>${d.seen?`<p class="note">From your photo: ${esc(d.seen)}</p>`:''}</div>
     <div class="cols"><div><h4>Likely scope of work</h4><ul>${list(d.scope)}</ul></div><div><h4>Order of work</h4><ol>${list(d.phases)}</ol></div></div>
-    <div class="cols"><div><h4>What Sean will ask you</h4><ul>${list(d.questions)}</ul></div><div><h4>What moves the price</h4><ul>${list(d.price_drivers)}</ul></div></div>
+    <div class="cols"><div><h4>What our team will ask you</h4><ul>${list(d.questions)}</ul></div><div><h4>What moves the price</h4><ul>${list(d.price_drivers)}</ul></div></div>
     ${d.permits?`<div><h4>Permits</h4><p>${esc(d.permits)}</p></div>`:''}
     <div style="border:1.5px solid var(--gold-solid);border-radius:14px;padding:18px">
-      <h4 style="font-size:1.05rem;color:var(--ink)">Send this plan to Sean for a real price</h4>
+      <h4 style="font-size:1.05rem;color:var(--ink)">Send this plan to our team for a real price</h4>
       <div class="two"><div class="field"><label for="s_name">Your name</label><input id="s_name" autocomplete="name"></div><div class="field"><label for="s_contact">Phone or email</label><input id="s_contact" autocomplete="tel"></div></div>
-      <div class="row" style="margin-top:14px"><button class="btn gold" id="s_send" type="button" onclick="sendPlan()">Send my plan to Sean</button></div>
+      <div class="row" style="margin-top:14px"><button class="btn gold" id="s_send" type="button" onclick="sendPlan()">Send my plan to our team</button></div>
       <div id="s_out" aria-live="polite"></div>
     </div></div>`;
 }
 $('p_go').addEventListener('click',async()=>{
   const text=$('p_text').value.trim(), out=$('p_out'), btn=$('p_go');
   if(text.length<15&&!P_IMG){ out.innerHTML='<p class="err">Write a sentence or two about the project, or add a photo.</p>'; $('p_text').focus(); return; }
-  if(!planAllow()){ out.innerHTML='<p class="err">You have reached today\'s limit for the planner on this device. Call or text (631) 316-7922 and Sean will plan it with you.</p>'; return; }
+  if(!planAllow()){ out.innerHTML='<p class="err">You have reached today\'s limit for the planner on this device. Call or text (631) 316-7922 and we will plan it with you.</p>'; return; }
   btn.disabled=true; out.innerHTML=`<div class="working"><i></i><span>${P_IMG?'Looking at your photo and drafting a plan':'Drafting your plan'}. This takes a few seconds.</span></div>`;
   try{
     const r=await fetch('/api/nxt-plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,image:P_IMG,website:$('p_web').value,t:Date.now()-(P_T0||Date.now())})});
@@ -722,17 +774,17 @@ async function sendLead(payload,out,btn,label){
   try{
     const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({type:'construction',site:'nxtgen',page:'nxt-gen site'},payload))});
     const d=await r.json().catch(()=>({}));
-    out.innerHTML=r.ok?'<p class="ok">Sent. Sean will get back to you, usually the same day. For anything urgent call or text (631) 316-7922.</p>':`<p class="err">${esc(d.error||'That did not send. Call or text (631) 316-7922.')}</p>`;
+    out.innerHTML=r.ok?'<p class="ok">Sent. Our team will get back to you, usually the same day. For anything urgent call or text (631) 316-7922.</p>':`<p class="err">${esc(d.error||'That did not send. Call or text (631) 316-7922.')}</p>`;
     btn.disabled=false; btn.textContent=label; return r.ok;
   }catch(e){ out.innerHTML='<p class="err">That did not send. Check your connection, or call or text (631) 316-7922.</p>'; btn.disabled=false; btn.textContent=label; return false; }
 }
 function sendPlan(){
   const name=$('s_name').value.trim(), c=contactParts($('s_contact').value.trim()), out=$('s_out');
-  if(!name){ out.innerHTML='<p class="err">Add your name so Sean knows who to call.</p>'; $('s_name').focus(); return; }
-  if(!c.ok){ out.innerHTML='<p class="err">Add a phone number or email so Sean can reach you.</p>'; $('s_contact').focus(); return; }
+  if(!name){ out.innerHTML='<p class="err">Add your name so we know who to call.</p>'; $('s_name').focus(); return; }
+  if(!c.ok){ out.innerHTML='<p class="err">Add a phone number or email so we can reach you.</p>'; $('s_contact').focus(); return; }
   const d=PLAN||{};
   const msg='PROJECT PLAN FROM THE WEBSITE PLANNER\n\nIn their words: '+($('p_text').value.trim()||'(photo only)')+'\n\nPlan title: '+(d.title||'')+'\nScope: '+(d.scope||[]).join('; ')+'\nQuestions to ask: '+(d.questions||[]).join('; ')+(d.seen?'\nPhoto notes: '+d.seen:'');
-  sendLead({name:name,phone:c.phone,email:c.email,message:msg.slice(0,1950),photo:P_IMG,website:$('p_web').value,t:Date.now()-(P_T0||Date.now())},out,$('s_send'),'Send my plan to Sean');
+  sendLead({name:name,phone:c.phone,email:c.email,message:msg.slice(0,1950),photo:P_IMG,website:$('p_web').value,t:Date.now()-(P_T0||Date.now())},out,$('s_send'),'Send my plan to our team');
 }
 
 /* ================= portal preview ================= */
@@ -742,12 +794,18 @@ document.querySelector('.tabs').addEventListener('click',e=>{ const b=e.target.c
 
 /* ================= recent work ================= */
 const SHOTS=[
-  ['ext-shake-stone','Shake siding with a stone base and paver walk','Exterior'],['bath-shower-tub','Tile shower with glass and a soaking tub','Bathrooms'],
-  ['portico','New portico and front entry','Exterior'],['bar','Basement bar with reclaimed beams','Interiors'],['deck','Composite deck with vinyl railings','Outdoor'],
-  ['ext-colonial','Siding, stonework and roofing','Exterior'],['room-lights','Recessed lighting, paint and flooring','Interiors'],['bath-vanity','Double vanity','Bathrooms'],
-  ['paver-walk','Paver walkway going in','Outdoor'],['hardwood','Refinished hardwood','Interiors'],['ext-hiranch-sign','Siding and exterior refresh','Exterior'],
-  ['bath-tile','Tiled shower and floor','Bathrooms'],['stairs','Oak stair treads','Interiors'],['closet','Built-in closet','Interiors'],['lower-level','Lower level: LVP flooring and paint','Interiors'],
-  ['ext-shake-close','Shake siding over brick','Exterior'],['concrete-slab','New concrete slab','Outdoor'],['lvp-bedroom','LVP flooring','Interiors'],['room-hall','Paint, trim and refinished floors','Interiors'],['ext-cape-driveway','Cape exterior refresh','Exterior']
+  ['ext-shake-stone','Shake siding with a stone base and paver walk','Exterior'],['kitchen-white','White shaker kitchen','Interiors'],['bath-shower-tub','Tile shower with glass and a soaking tub','Bathrooms'],
+  ['siding-split','Split-level: shake siding and roof','Exterior'],['bath-marble','Marble-look tile bathroom','Bathrooms'],['portico','New portico and front entry','Exterior'],
+  ['patio-pavers','Paver patio with plantings','Outdoor'],['bar','Basement bar with reclaimed beams','Interiors'],['cape-dormers','Cape exterior with dormers','Exterior'],
+  ['deck','Composite deck with vinyl railings','Outdoor'],['stairs-oak','Stair treads, risers and handrail','Interiors'],['ext-colonial','Siding, stonework and roofing','Exterior'],
+  ['shower-grey','Tile shower','Bathrooms'],['bedroom-warm','Bedroom flooring and paint','Interiors'],['siding-colonial','Colonial siding and trim','Exterior'],
+  ['deck-wood','Wood deck with built-in benches','Outdoor'],['room-lights','Recessed lighting, paint and flooring','Interiors'],['bath-vanity','Double vanity','Bathrooms'],
+  ['fence-vinyl','Vinyl privacy fence','Outdoor'],['paver-walk','Paver walkway going in','Outdoor'],['hardwood','Refinished hardwood','Interiors'],
+  ['bath-navy','Bathroom vanity, lighting and paint','Bathrooms'],['ext-hiranch-sign','Siding and exterior refresh','Exterior'],['deck-steps','Deck stairs and railing','Outdoor'],
+  ['bedroom-grey','Upstairs bedroom: flooring, paint and lighting','Interiors'],['bath-tile','Tiled shower and floor','Bathrooms'],['stairs','Oak stair treads','Interiors'],
+  ['office-floor','Plank flooring and paint','Interiors'],['closet','Built-in closet','Interiors'],['lower-level','Lower level: LVP flooring and paint','Interiors'],
+  ['ext-shake-close','Shake siding over brick','Exterior'],['concrete-slab','New concrete slab','Outdoor'],['lvp-bedroom','LVP flooring','Interiors'],
+  ['room-hall','Paint, trim and refinished floors','Interiors'],['ext-cape-driveway','Cape exterior refresh','Exterior']
 ];
 $('filters').innerHTML=['All','Exterior','Bathrooms','Interiors','Outdoor'].map((c,i)=>`<button class="chip${i?'':' on'}" data-cat="${c}">${c}</button>`).join('');
 $('grid').innerHTML=SHOTS.map((s,i)=>`<button class="shot" data-i="${i}" data-cat="${s[2]}"><img src="${IMG+s[0]}-s.jpg" alt="${esc(s[1])}" loading="lazy"><span>${esc(s[1])}</span></button>`).join('');
@@ -768,11 +826,36 @@ let C_T0=0; $('cform').addEventListener('focusin',()=>{ if(!C_T0) C_T0=Date.now(
 $('cform').addEventListener('submit',async e=>{
   e.preventDefault();
   const v=id=>$(id).value.trim(), out=$('c_out'), c=contactParts(v('c_contact'));
-  if(!v('c_name')){ out.innerHTML='<p class="err">Add your name so Sean knows who to call.</p>'; $('c_name').focus(); return; }
-  if(!c.ok){ out.innerHTML='<p class="err">Add a phone number or email so Sean can reach you.</p>'; $('c_contact').focus(); return; }
-  const ok=await sendLead({name:v('c_name'),phone:c.phone,email:c.email,message:(v('c_town')?'Town: '+v('c_town')+'\n':'')+v('c_msg'),website:v('c_web'),t:Date.now()-(C_T0||Date.now())},out,$('c_send'),'Send to Sean');
+  if(!v('c_name')){ out.innerHTML='<p class="err">Add your name so we know who to call.</p>'; $('c_name').focus(); return; }
+  if(!c.ok){ out.innerHTML='<p class="err">Add a phone number or email so we can reach you.</p>'; $('c_contact').focus(); return; }
+  const ok=await sendLead({name:v('c_name'),phone:c.phone,email:c.email,message:(v('c_town')?'Town: '+v('c_town')+'\n':'')+v('c_msg'),website:v('c_web'),t:Date.now()-(C_T0||Date.now())},out,$('c_send'),'Send to our team');
   if(ok) $('c_msg').value='';
 });
+
+/* ================= design concept slider ================= */
+(function(){ const c=$('cmp'), r=$('cmp_r'); let drag=false;
+  const set=v=>{ v=Math.max(2,Math.min(98,v)); c.style.setProperty('--x',v+'%'); r.value=v; };
+  const at=e=>{ const b=c.getBoundingClientRect(); set((e.clientX-b.left)/b.width*100); };
+  c.addEventListener('pointerdown',e=>{ drag=true; try{c.setPointerCapture(e.pointerId)}catch(_){ } at(e); });
+  c.addEventListener('pointermove',e=>{ if(drag) at(e); });
+  ['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>{ drag=false; }));
+  r.addEventListener('input',()=>set(+r.value));
+})();
+
+/* ================= design studio, opened inside the page ================= */
+const STUDIO_URL='https://portal.nxt-gencontracting.com/studio/';
+let studioFrom=null;
+function studioOpen(from){ studioFrom=from||null; const f=$('studio_f'); if(!f.getAttribute('src')) f.src=STUDIO_URL; $('studio').classList.add('on'); document.documentElement.style.overflow='hidden'; $('studio_x').focus(); }
+function studioClose(){ $('studio').classList.remove('on'); document.documentElement.style.overflow=''; if(studioFrom) studioFrom.focus(); }
+document.querySelectorAll('[data-studio]').forEach(a=>a.addEventListener('click',e=>{ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); studioOpen(a); }));
+$('studio_x').onclick=studioClose;
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('studio').classList.contains('on')) studioClose(); });
+
+/* ================= links from signs and QR codes: ?go=photo opens on the planner ================= */
+(function(){ const go=new URLSearchParams(location.search).get('go'); if(go!=='photo'&&go!=='plan') return;
+  setTimeout(()=>{ const b=document.querySelector('label[for="p_file"]');
+    if(go==='photo'){ b.classList.add('pulse'); b.textContent='Add a photo of the room'; b.scrollIntoView({block:'center',behavior:'instant'}); }
+    else $('tools').scrollIntoView({behavior:'instant'}); },700); })();
 </script>
 </body>
 </html>
