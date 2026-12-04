@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NXT-GEN Contracting | Long Island remodeling, built in the open</title>
+<meta name="description" content="NXT-GEN Contracting is a licensed Long Island contractor run on its own software: AI-assisted planning, a 3D design studio and a client portal that shows your job as it happens.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EDF0EE">
+<link rel="icon" href="/nxtgen/img/mark-ink.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens: drawing paper by day, the finished house by night ---------- */
+:root{
+  --paper:#EDF0EE; --surface:#FFFFFF; --ink:#16191D; --muted:#59616A; --line:#C6CDCC;
+  --gold:#8A6212; --gold-solid:#D9AE55; --gold-ink:#1A1405; --blue:#2458C6;
+  --h-wall:#DCE2E4; --h-roof:#4A525B; --h-trim:#FFFFFF; --h-door:#B98A2E; --h-green:#7C9A7A;
+  --wide:"wdth" 122; --tight:"wdth" 74;
+  --pad:clamp(18px,4vw,56px);
+  color-scheme:light;
+}
+body.night{
+  --paper:#12151A; --surface:#1B2027; --ink:#E9EDF1; --muted:#9BA5B0; --line:#2B323B;
+  --gold:#D9AE55; --blue:#8FB3FF;
+  --h-wall:#2C333C; --h-roof:#1C2026; --h-trim:#C9D1D8; --h-door:#B98A2E; --h-green:#34483A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.55;
+  transition:background-color .7s ease,color .7s ease;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-variation-settings:var(--wide);font-weight:800;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5vw,4.1rem)}
+h2{font-size:clamp(1.8rem,4.2vw,3.2rem)}
+h3{font-size:1.2rem;letter-spacing:-.01em;line-height:1.2}
+p{margin:0;max-width:62ch}
+.lede{font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--muted);margin-top:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.band{padding:clamp(64px,10vw,128px) 0;scroll-margin-top:64px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:1.5px solid var(--ink);
+  background:transparent;color:var(--ink);font-weight:650;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.gold{background:var(--gold-solid);border-color:var(--gold-solid);color:var(--gold-ink)}
+.btn.gold:hover{background:#E8C273;border-color:#E8C273;color:var(--gold-ink)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:.92rem}
+.btn[disabled]{opacity:.55;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);
+  background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background-color .7s,border-color .7s}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-variation-settings:var(--wide);font-weight:800;letter-spacing:-.01em;font-size:1.02rem;white-space:nowrap}
+.brand img{height:26px;width:auto}
+.brand .w{display:none} body.night .brand .w{display:block} body.night .brand .k{display:none}
+.top nav{display:flex;gap:22px;align-items:center}
+.top nav a{text-decoration:none;font-weight:550;font-size:.95rem}
+.top nav a:hover{color:var(--gold)}
+.top .signin{border:1.5px solid var(--ink);border-radius:10px;padding:8px 14px}
+@media(max-width:880px){.top nav a:not(.signin){display:none}}
+
+/* ---------- the build: one sticky drawing that gets built as you scroll ---------- */
+.build{height:620vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:clamp(12px,3vw,48px);align-items:center;
+  padding:86px var(--pad) 28px;overflow:hidden}
+.panel{position:relative;min-height:440px}
+.intro,.step{position:absolute;inset:0 0 auto 0;transition:opacity .35s ease,transform .35s ease}
+.intro.off{opacity:0;transform:translateY(-10px);pointer-events:none}
+.step{opacity:0;transform:translateY(10px);pointer-events:none}
+.step.on{opacity:1;transform:none;pointer-events:auto}
+.step .n{font-variation-settings:var(--tight);font-weight:700;font-size:1rem;color:var(--gold)}
+.step h2{margin-top:6px;font-size:clamp(1.7rem,3.6vw,2.9rem)}
+.step p{margin-top:14px;color:var(--muted);font-size:1.08rem}
+.step .how{margin-top:16px;padding-left:14px;border-left:3px solid var(--gold-solid);font-size:.98rem;color:var(--ink)}
+.drawing{position:relative;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.drawing svg{width:100%;height:100%;max-height:74vh}
+.rail{position:absolute;left:var(--pad);right:var(--pad);bottom:18px;display:flex;gap:6px;align-items:center}
+.rail i{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
+.rail i b{position:absolute;inset:0;background:var(--gold-solid);transform-origin:left;transform:scaleX(var(--f,0))}
+.scrollcue{position:absolute;right:var(--pad);bottom:34px;font-size:.9rem;color:var(--muted);display:flex;align-items:center;gap:8px;transition:opacity .3s}
+.scrollcue span{width:22px;height:34px;border:1.5px solid var(--muted);border-radius:12px;position:relative}
+.scrollcue span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--muted);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+.ping{position:absolute;right:4%;top:14%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;font-size:.9rem;max-width:250px}
+.ping.on{opacity:1;transform:none}
+.ping img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.ping b{display:block;font-weight:700}
+.ping small{color:var(--muted)}
+@media(max-width:820px){
+  .build{height:560vh}
+  .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:74px var(--pad) 104px;gap:6px;align-items:start}
+  .panel{min-height:266px}
+  .rail{bottom:84px}
+  .intro .btn:not(.gold),.intro .more{display:none}
+  .intro .lede{font-size:1rem}
+  .drawing svg{max-height:none}
+  .scrollcue{display:none}
+  .ping{right:2%;top:2%;max-width:210px;padding:9px 10px}
+  .step p{font-size:1rem;margin-top:8px}
+  .step .how{margin-top:10px;font-size:.92rem}
+  .intro .lede{margin-top:10px}
+}
+@media(max-height:560px) and (max-width:820px){.intro .lede{display:none}.panel{min-height:216px}}
+
+/* house drawing */
+.hs line,.hs rect,.hs path,.hs polygon,.hs polyline,.hs circle,.hs ellipse{vector-effect:non-scaling-stroke}
+.hs .draw > *{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--t,0))}
+.hs .draw.thin > *{stroke-width:.8;stroke:var(--muted)}
+.hs .fade{opacity:var(--t,0)}
+.hs .g-ghost > *{fill:none;stroke:var(--line);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:0}
+.hs.boot .g-site > *{animation:drawin 1s ease-out both}
+.hs.boot .g-ghost > *{animation:drawin 1.8s .35s ease-in-out both}
+@keyframes drawin{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hs .g-plan > *{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:6 5}
+.hs .g-dim > *{stroke:var(--blue)} .hs .g-dim text{stroke:none;fill:var(--blue);font:600 13px Archivo,sans-serif;font-variation-settings:var(--tight)}
+.hs .fill-wall{fill:var(--h-wall);stroke:none} .hs .fill-roof{fill:var(--h-roof);stroke:none} .hs .fill-trim{fill:var(--h-trim);stroke:none}
+.hs .fill-door{fill:var(--h-door);stroke:none} .hs .fill-green{fill:var(--h-green);stroke:none} .hs .fill-paper{fill:var(--paper);stroke:none}
+.hs .g-skin .glass{fill:var(--paper);fill-opacity:var(--t,0)}
+.hs .glow{fill:#F6C768}
+.hs .stamp rect{fill:none;stroke:var(--gold);stroke-width:2.4} .hs .stamp text{fill:var(--gold);font:800 21px Archivo,sans-serif;font-variation-settings:var(--wide);letter-spacing:.02em}
+.hs .stamp .s2{font:600 10.5px Archivo,sans-serif;font-variation-settings:"wdth" 100;letter-spacing:0}
+.hs .hot{fill:var(--gold-solid);fill-opacity:0;stroke:none;cursor:pointer;transition:fill-opacity .15s}
+.hs .hot:hover,.hs .hot:focus-visible{fill-opacity:.34;outline:none}
+.hs .hot.on{fill-opacity:.22}
+.hs .hot:focus-visible{stroke:var(--blue);stroke-width:2.5}
+.hs .pin{fill:var(--gold-solid);stroke:var(--paper);stroke-width:2;pointer-events:none}
+.hs .pin.t{fill:var(--gold-ink);stroke:none;font:800 13px Archivo,sans-serif;text-anchor:middle}
+
+/* ---------- explorer ---------- */
+.explore{display:grid;grid-template-columns:7fr 5fr;gap:clamp(18px,3vw,44px);align-items:start;margin-top:36px}
+.explore .hs{width:100%;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{min-height:42px;padding:0 15px;border-radius:21px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:600;font-size:.93rem}
+.chip:hover{border-color:var(--ink)} .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.part{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:sticky;top:84px}
+.part img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.part .in{padding:20px 22px 22px}
+.part ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.part li{padding-left:20px;position:relative}
+.part li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--gold-solid)}
+.fact{margin-top:16px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--gold-solid) 14%,transparent);font-size:.94rem}
+.fact a{color:var(--gold);font-weight:650}
+@media(max-width:900px){.explore{grid-template-columns:1fr}.part{position:static}}
+
+/* ---------- tools ---------- */
+.bench{display:grid;grid-template-columns:8fr 4fr;gap:18px;margin-top:36px;align-items:start}
+.planner{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.planner textarea{width:100%;min-height:118px;margin-top:14px;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);resize:vertical;font-size:16px}
+.planner textarea:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue)}
+.starters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.starters button{border:1px dashed var(--line);background:transparent;border-radius:16px;padding:7px 12px;font-size:.86rem;cursor:pointer;color:var(--muted)}
+.starters button:hover{color:var(--ink);border-color:var(--ink)}
+.addphoto{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.addphoto #p_thumb{display:inline-flex;align-items:center;gap:8px}
+.addphoto img{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.note{font-size:.84rem;color:var(--muted);margin-top:10px}
+.err{color:#D2553B;font-weight:600;font-size:.93rem;margin-top:10px}
+.sheet{margin-top:22px;border-top:2px solid var(--ink);padding-top:18px;display:grid;gap:18px}
+.sheet h3{font-size:1.5rem}
+.sheet h4{margin:0 0 6px;font-size:.95rem;font-weight:750;color:var(--gold)}
+.sheet ul,.sheet ol{margin:0;padding-left:20px;display:grid;gap:5px}
+.sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.working{display:flex;align-items:center;gap:12px;margin-top:16px;color:var(--muted)}
+.working i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--gold-solid);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.side{display:grid;gap:18px}
+.launch{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;background:var(--surface);position:relative;overflow:hidden}
+.launch p{color:var(--muted);font-size:.96rem}
+.launch .go{margin-top:auto;font-weight:700;color:var(--gold)}
+.launch:hover{border-color:var(--gold-solid)}
+.launch svg{width:100%;height:auto;margin:2px 0 4px}
+@media(max-width:900px){.bench{grid-template-columns:1fr}.sheet .cols{grid-template-columns:1fr}}
+
+/* ---------- portal preview ---------- */
+.portal{display:grid;grid-template-columns:5fr 6fr;gap:clamp(22px,5vw,72px);align-items:center}
+.phone{width:min(340px,100%);margin:0 auto;border-radius:38px;border:10px solid #07090C;background:#0A111D;color:#E7EBF2;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);overflow:hidden}
+.phone header{padding:16px 16px 10px;display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:#98A4B9}
+.phone header img{height:16px}
+.phone .job{padding:0 16px 12px}
+.phone .job b{display:block;font-size:1.05rem}
+.phone .job small{color:#98A4B9}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #233049}
+.tabs button{background:none;border:0;padding:11px 4px;color:#98A4B9;font-weight:650;font-size:.9rem;cursor:pointer;border-bottom:2.5px solid transparent}
+.tabs button.on{color:#D9AE55;border-color:#D9AE55}
+.pane{padding:14px 16px 18px;min-height:318px;font-size:.9rem;display:none}
+.pane.on{display:block}
+.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #1B2638}
+.li span:last-child{color:#98A4B9;white-space:nowrap}
+.blur{filter:blur(5px);user-select:none}
+.bar{height:8px;border-radius:4px;background:#1B2638;overflow:hidden;margin:8px 0 12px}
+.bar b{display:block;height:100%;width:60%;background:#D9AE55}
+.feed{display:grid;gap:10px}
+.feed figure{margin:0;border:1px solid #233049;border-radius:12px;overflow:hidden}
+.feed img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.feed figcaption{padding:8px 10px;color:#C9D1DD}
+.feed time{display:block;color:#98A4B9;font-size:.78rem}
+.pay{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border:1px solid #233049;border-radius:12px;margin-bottom:8px}
+.pay em{font-style:normal;font-size:.8rem;padding:3px 9px;border-radius:10px;background:#16321F;color:#7FD49B}
+.pay em.due{background:#33291A;color:#D9AE55}
+.pbtn{display:block;width:100%;margin-top:10px;background:#D9AE55;color:#1A1405;border:0;border-radius:10px;padding:11px;font-weight:700;cursor:default}
+.sample{font-size:.76rem;color:#98A4B9;text-align:center;padding:0 16px 14px}
+.plist{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.plist li{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.plist svg{width:24px;height:24px;margin-top:2px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.plist b{display:block}
+.plist span{color:var(--muted)}
+@media(max-width:900px){.portal{grid-template-columns:1fr}}
+
+/* ---------- work ---------- */
+.grid{columns:4 240px;column-gap:12px;margin-top:22px}
+.shot{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px;overflow:hidden;position:relative;break-inside:avoid}
+.shot img{width:100%;height:auto;transition:transform .4s ease}
+.shot:hover img{transform:scale(1.03)}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:.86rem;text-align:left;opacity:0;transition:opacity .2s}
+.shot:hover span,.shot:focus-visible span{opacity:1}
+@media(hover:none){.shot span{opacity:1}}
+.shot.hide{display:none}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(6,8,10,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:80vh;border-radius:8px}
+.lightbox p{color:#E9EDF1}
+.lightbox button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1.5px solid #E9EDF1;background:none;color:#E9EDF1;font-size:1.3rem;cursor:pointer}
+.lightbox .nav{top:50%;margin-top:-23px} .lightbox .prev{left:14px;right:auto} .lightbox .next{right:14px}
+
+/* ---------- owner + start ---------- */
+.owner{display:grid;grid-template-columns:5fr 7fr;gap:clamp(22px,5vw,72px)}
+.story{margin:0;padding:0;list-style:none;display:grid;gap:22px;counter-reset:s}
+.story b{display:block;font-size:1.08rem}
+.story span{color:var(--muted)}
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:36px}
+.creds a,.creds div{background:var(--paper);padding:16px 18px;text-decoration:none}
+.creds b{display:block;font-variation-settings:var(--wide);font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+.creds span{color:var(--muted);font-size:.9rem}
+.creds a:hover b{color:var(--gold)}
+.start{display:grid;grid-template-columns:5fr 6fr;gap:clamp(22px,5vw,72px)}
+.field{display:grid;gap:6px;margin-top:14px}
+.field label{font-weight:600;font-size:.93rem}
+.field input,.field textarea{width:100%;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.ok{color:#3E9B62;font-weight:650;margin-top:12px}
+body.night .ok{color:#7FD49B}
+footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--muted);font-size:.9rem}
+footer .f{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--ink)}
+.dock{position:fixed;left:10px;right:10px;bottom:10px;z-index:70;display:none;gap:8px;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--surface) 94%,transparent);
+  border:1px solid var(--line);backdrop-filter:blur(10px);padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.dock a{flex:1;min-height:46px;font-size:.93rem;padding:0 8px;white-space:nowrap}
+.dock a.gold{flex:1.9}
+@media(max-width:900px){.owner,.start{grid-template-columns:1fr}.dock{display:flex}.two{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .build{height:auto}.stage{position:static;height:auto;min-height:0}
+  .panel{min-height:0}.intro,.step{position:static;opacity:1;transform:none;pointer-events:auto;margin-bottom:22px}
+  .intro.off{opacity:1;transform:none;pointer-events:auto}
+  .rail,.scrollcue{display:none}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="NXT-GEN Contracting, top of page">
+    <img class="k" src="/nxtgen/img/mark-ink.png" alt="" width="55" height="26"><img class="w" src="/nxtgen/img/mark-white.png" alt="" width="55" height="26">
+    NXT-GEN
+  </a>
+  <nav aria-label="Main">
+    <a href="#services">What we build</a>
+    <a href="#tools">Plan a project</a>
+    <a href="#portal">Client portal</a>
+    <a href="#work">Recent work</a>
+    <a href="#start">Contact</a>
+    <a class="signin" href="https://portal.nxt-gencontracting.com/login">Sign in to my project</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ THE BUILD ============ -->
+<section class="build" id="build" aria-label="How a NXT-GEN job runs">
+  <div class="stage">
+    <div class="panel">
+      <div class="intro" id="intro">
+        <h1>Your project, built in the open.</h1>
+        <p class="lede">NXT-GEN is a Long Island contractor run on software we built ourselves.<span class="more"> You get a line-by-line estimate, a 3D design studio and a portal that shows the job as it happens.</span></p>
+        <div class="row" style="margin-top:22px">
+          <a class="btn gold" href="#tools">Plan my project</a>
+          <a class="btn" href="#services">See what we build</a>
+        </div>
+      </div>
+      <div id="steps"></div>
+    </div>
+    <div class="drawing">
+      <div id="houseBuild" style="width:100%;height:100%;display:flex;align-items:center"></div>
+      <div class="ping" id="ping"><img src="/nxtgen/img/portico-s.jpg" alt=""><div><b>New in your portal</b><small>Final photos and your paid receipt</small></div></div>
+    </div>
+    <div class="rail" id="rail" aria-hidden="true"></div>
+    <div class="scrollcue" id="cue" aria-hidden="true"><span></span>Scroll to build it</div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE BUILD ============ -->
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Tap any part of the house.</h2>
+    <p class="lede">Roof to basement, inside and out. Pick a part to see what we do there and what it has been worth to Long Island sellers.</p>
+    <div class="explore">
+      <div>
+        <div id="houseExplore"></div>
+        <div class="chips" id="chips" role="group" aria-label="Inside the house"></div>
+      </div>
+      <aside class="part" id="part" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section class="band" id="tools" style="padding-top:0">
+  <div class="wrap">
+    <h2>Start planning before we ever meet.</h2>
+    <p class="lede">Three tools you can use right now. No account, no sales call.</p>
+    <div class="bench">
+      <div class="planner">
+        <h3>Describe it, or show us the room</h3>
+        <p class="lede" style="font-size:1rem;margin-top:8px">Tell us what you want done in your own words and add a photo if you have one. Our planner drafts a first scope of work, the questions we would ask, and what to expect with permits. Sean reviews every plan before any price is given.</p>
+        <label for="p_text" class="hp">Describe your project</label>
+        <textarea id="p_text" maxlength="1200" placeholder="Example: Our hall bathroom is original to the house. We want a walk-in tile shower instead of the tub, a new vanity and better lighting."></textarea>
+        <div class="starters" id="starters"></div>
+        <div class="addphoto">
+          <label class="btn sm" for="p_file">Add a photo</label>
+          <input id="p_file" type="file" accept="image/*" class="hp">
+          <span id="p_thumb"></span>
+          <button class="btn gold" id="p_go" type="button">Build my plan</button>
+        </div>
+        <div class="hp"><input id="p_web" tabindex="-1" autocomplete="off"></div>
+        <div id="p_out"></div>
+        <p class="note">The planner is an AI drafting tool. It does not give prices and it can be wrong. Photos are used to draft your plan and are sent to Sean only if you choose to send it.</p>
+      </div>
+      <div class="side">
+        <a class="launch" href="https://portal.nxt-gencontracting.com/studio/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 240 110" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M30 86 120 104 210 86 210 30 120 16 30 30z"/><path d="M120 104V44M30 30l90 14 90-14"/><path d="M52 80V52l34 6v28M150 92V62l36-6v30" stroke="#D9AE55"/><path d="M62 44l40 6" /></g></svg>
+          <h3>Design your bathroom in 3D</h3>
+          <p>Set the room size, then place real tile, vanities and fixtures you can actually buy. Send us the design when you like it.</p>
+          <span class="go">Open the design studio</span>
+        </a>
+        <a class="launch" href="https://seancasaccio.com/reno" target="_blank" rel="noopener">
+          <svg viewBox="0 0 240 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 60h220"/><path d="M24 60V44M58 60V36M92 60V40M126 60V26M160 60V30M194 60V14" stroke="#D9AE55" stroke-width="10"/></g></svg>
+          <h3>See what the work is worth</h3>
+          <p>Our owner studied 14,997 Long Island home sales. Pick your town and projects to see what they added to sale prices.</p>
+          <span class="go">Open the value calculator</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTAL ============ -->
+<section class="band" id="portal" style="padding-top:0">
+  <div class="wrap portal">
+    <div>
+      <div class="phone" aria-label="Sample of the client portal">
+        <header><img src="/nxtgen/img/mark-white.png" alt="NXT-GEN"><span>Client portal</span></header>
+        <div class="job"><b>Hall bathroom remodel</b><small>Sample job</small></div>
+        <div class="tabs" role="tablist">
+          <button role="tab" class="on" data-pane="pe">Estimate</button>
+          <button role="tab" data-pane="pp">Progress</button>
+          <button role="tab" data-pane="py">Payments</button>
+        </div>
+        <div class="pane on" id="pe">
+          <div class="li"><span>Demo and haul away</span><span class="blur">$0,000</span></div>
+          <div class="li"><span>Walk-in shower: pan, tile, glass</span><span class="blur">$0,000</span></div>
+          <div class="li"><span>Vanity, top and faucet</span><span class="blur">$0,000</span></div>
+          <div class="li"><span>Floor tile</span><span class="blur">$0,000</span></div>
+          <div class="li"><span>Lighting and exhaust fan</span><span class="blur">$0,000</span></div>
+          <div class="li"><span>Paint and trim</span><span class="blur">$0,000</span></div>
+          <button class="pbtn" tabindex="-1">Approve and sign</button>
+        </div>
+        <div class="pane" id="pp">
+          <div>Tile is going in <span style="float:right;color:#98A4B9">60%</span></div>
+          <div class="bar"><b></b></div>
+          <div class="feed">
+            <figure><img src="/nxtgen/img/bath-tile-s.jpg" alt="Tiled shower in progress"><figcaption>Shower walls tiled, floor is next<time>Today</time></figcaption></figure>
+            <figure><img src="/nxtgen/img/room-lights-s.jpg" alt="Recessed lights installed"><figcaption>Recessed lights wired and patched<time>Yesterday</time></figcaption></figure>
+          </div>
+        </div>
+        <div class="pane" id="py">
+          <div class="pay"><span>Deposit</span><em>Paid</em></div>
+          <div class="pay"><span>Progress payment, at tile</span><em class="due">Due</em></div>
+          <div class="pay"><span>Final, at walkthrough</span><span style="color:#98A4B9">Upcoming</span></div>
+          <button class="pbtn" tabindex="-1">Pay securely online</button>
+          <p style="color:#98A4B9;font-size:.82rem;margin-top:12px">Every payment gets a numbered receipt you can download any time.</p>
+        </div>
+        <p class="sample">Sample screen. Amounts are hidden because every job is priced on its own.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Every client gets a portal.</h2>
+      <p class="lede">No chasing texts for an update. Your job lives in one place on your phone from the first estimate to the last receipt.</p>
+      <ul class="plist">
+        <li><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg><div><b>A line-by-line estimate</b><span>See exactly what is included, then approve and sign from your phone.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><div><b>Photo updates as work gets done</b><span>Watch the job move without driving home to check.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3zM3 11h18"/></svg><div><b>Secure online payments</b><span>Pay each stage online and keep every receipt in one place.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><div><b>No password to remember</b><span>Enter your email and we send you a private sign-in link.</span></div></li>
+      </ul>
+      <div class="row" style="margin-top:26px">
+        <a class="btn gold" href="https://portal.nxt-gencontracting.com/login">Sign in to my project</a>
+        <a class="btn" href="#start">Start a project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="band" id="work" style="padding-top:0">
+  <div class="wrap">
+    <h2>Recent work on Long Island.</h2>
+    <div class="chips" id="filters" role="group" aria-label="Filter photos" style="margin-top:20px"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ OWNER ============ -->
+<section class="band" id="owner" style="padding-top:0">
+  <div class="wrap">
+    <div class="owner">
+      <div>
+        <h2>Builder, developer and agent. One call.</h2>
+        <p class="lede">Most contractors know how to build it. We also know what it should cost, and the value it adds to your home. Every project is led by our owner, Sean Casaccio, from the first walkthrough to the final clean-up.</p>
+      </div>
+      <ul class="story">
+        <li><b>Rooted in the trades</b><span>Sean started in sheet metal and HVAC, then spent years as a carpenter. That is the hands-on base under every plan we write.</span></li>
+        <li><b>Knows what materials really cost</b><span>Years with a building materials supplier taught him which products are worth it and how they hold up, and those supplier relationships still help our clients.</span></li>
+        <li><b>Sees the home as an investment</b><span>He also develops property and works as a licensed real estate agent, so you hear what the work costs and what it adds.</span></li>
+        <li><b>Built on technology</b><span>AI-assisted planning and pricing, digital approvals, online payments and photo updates give you clear pricing and fewer surprises.</span></li>
+      </ul>
+    </div>
+    <div class="creds">
+      <div><b>HI-73351</b><span>Suffolk County home improvement license. Insured.</span></div>
+      <a href="https://www.bbb.org/us/ny/bellport/profile/residential-general-contractor/nxt-gen-contracting-inc-0121-87178727#rating" target="_blank" rel="noopener"><b>A+ with the BBB</b><span>Rating as of Nov 10, 2026. See the current profile.</span></a>
+      <a href="https://g.page/r/CSR5E81CeHT-EBM/review" target="_blank" rel="noopener"><b>Reviews on Google</b><span>Read what clients say, or leave your own.</span></a>
+      <div><b>Suffolk and Nassau</b><span>Based in Bellport, working across Long Island.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="band" id="start" style="padding-top:0">
+  <div class="wrap start">
+    <div>
+      <h2>Tell us about your project.</h2>
+      <p class="lede">Big or small, call us first. You will hear back from Sean, usually the same day.</p>
+      <div class="row" style="margin-top:24px">
+        <a class="btn gold" href="tel:+16313167922">Call (631) 316-7922</a>
+        <a class="btn" href="sms:+16313167922?&body=Hi%20Sean%2C%20I%20found%20NXT-GEN%20online%20and%20">Text Sean</a>
+      </div>
+      <p class="note" style="margin-top:18px">Prefer email? <a href="mailto:seanc@nxt-gencontracting.com">seanc@nxt-gencontracting.com</a></p>
+    </div>
+    <form id="cform" novalidate>
+      <div class="two">
+        <div class="field"><label for="c_name">Your name</label><input id="c_name" autocomplete="name" required></div>
+        <div class="field"><label for="c_contact">Phone or email</label><input id="c_contact" autocomplete="tel" required></div>
+      </div>
+      <div class="field"><label for="c_town">Town</label><input id="c_town" autocomplete="address-level2" placeholder="Bellport, Sayville, Massapequa&hellip;"></div>
+      <div class="field"><label for="c_msg">What do you want done?</label><textarea id="c_msg" rows="4" maxlength="2000"></textarea></div>
+      <div class="hp"><input id="c_web" tabindex="-1" autocomplete="off"></div>
+      <div class="row" style="margin-top:16px"><button class="btn gold" id="c_send" type="submit">Send to Sean</button></div>
+      <div id="c_out" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap f">
+    <div>
+      <b style="color:var(--ink)">NXT-GEN Contracting INC</b><br>
+      Bellport, NY &middot; Suffolk County Home Improvement License HI-73351 &middot; Licensed and insured<br>
+      <a href="tel:+16313167922">(631) 316-7922</a> &middot; <a href="mailto:seanc@nxt-gencontracting.com">seanc@nxt-gencontracting.com</a>
+    </div>
+    <div>
+      <a href="https://www.instagram.com/nxtgencontractingli" target="_blank" rel="noopener">Instagram</a> &middot;
+      <a href="https://www.tiktok.com/@nxtgencontractinginc" target="_blank" rel="noopener">TikTok</a> &middot;
+      <a href="https://www.linkedin.com/company/nxt-gen-contracting" target="_blank" rel="noopener">LinkedIn</a><br>
+      <a href="https://portal.nxt-gencontracting.com/login">Client portal</a> &middot; <a href="https://portal.nxt-gencontracting.com/privacy">Privacy</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:18px;font-size:.8rem;max-width:1240px">
+    Value figures come from Sean Casaccio's analysis of OneKey&reg; MLS closed single-family sales on Long Island, Nov 2024 to Nov 2026 (14,997 sales). They show the typical link between an update and sale price, not a guarantee for any one home. Real estate services: Sean Casaccio, Licensed Real Estate Salesperson, Margar Realty.
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn" href="tel:+16313167922">Call</a>
+  <a class="btn" href="sms:+16313167922?&body=Hi%20Sean%2C%20I%20found%20NXT-GEN%20online%20and%20">Text</a>
+  <a class="btn gold" href="#tools">Plan my project</a>
+</div>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+  <button id="lb_x" aria-label="Close">&times;</button>
+  <button class="nav prev" id="lb_p" aria-label="Previous photo">&lsaquo;</button>
+  <button class="nav next" id="lb_n" aria-label="Next photo">&rsaquo;</button>
+  <img id="lb_i" alt=""><p id="lb_c"></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMG='/nxtgen/img/';
+
+/* ================= the house drawing =================
+   One front elevation, used twice: built by scrolling at the top, tappable below. */
+function houseSVG(id,interactive){
+  const ln=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  const rc=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"${c?` class="${c}"`:''}/>`;
+  const G=(cls,a,b,inner,out)=>`<g class="${cls}" data-a="${a}" data-b="${b}"${out?` data-out="${out}"`:''}>${inner}</g>`;
+  const wins=[[214,356,60,62],[466,356,60,62],[214,248,60,58],[340,248,60,58],[466,248,60,58]];
+  const roof='166,226 574,226 546,146 194,146', wing='560,330 694,330 712,372 560,372', gable='316,364 370,334 424,364';
+  let studs='',sid='',shin='',raft='',bal='',pav='';
+  for(let x=180;x<=560;x+=19){ studs+=ln(x,232,x,330)+ln(x,342,x,446); }
+  for(let x=578;x<=704;x+=18) studs+=ln(x,378,x,446);
+  for(let i=0;i<=16;i++) raft+=ln(166+i*25.5,226,194+i*22,146);
+  for(let i=0;i<=6;i++) raft+=ln(560+i*25.3,372,560+i*22.3,330);
+  for(let y=235;y<448;y+=9) sid+=ln(180,y,560,y);
+  for(let y=381;y<448;y+=9) sid+=ln(560,y,704,y);
+  for(let y=154;y<224;y+=9) shin+=ln(160,y,580,y);
+  for(let y=338;y<370;y+=9) shin+=ln(556,y,716,y);
+  for(let x=78;x<=174;x+=8) bal+=ln(x,386,x,418);
+  for(let i=1;i<6;i++){ const y=462+i*14.3, k=i/6; pav+=ln(352-32*k,y,388+32*k,y); }
+  const winFrames=wins.map(w=>rc(w[0],w[1],w[2],w[3],'glass')+ln(w[0]+w[2]/2,w[1],w[0]+w[2]/2,w[1]+w[3])+ln(w[0],w[1]+w[3]/2,w[0]+w[2],w[1]+w[3]/2)).join('');
+  const shrubs=[[204,456,15],[236,458,13],[300,457,14],[438,457,14],[474,458,13],[534,456,15]];
+  let s=`<svg class="hs" id="${id}" viewBox="40 96 730 462" role="img" aria-label="${interactive?'A finished house. Choose a part to see what we build there.':'A house being drawn and built, one stage at a time.'}">
+  <defs><clipPath id="${id}r"><polygon points="${roof}"/><polygon points="${wing}"/></clipPath>
+  <filter id="${id}g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>`;
+  // colour fills sit under the linework
+  s+=G('fade g-fill',.74,.84,
+    `<polygon class="fill-roof" points="${roof}"/><polygon class="fill-roof" points="${wing}"/><rect class="fill-roof" x="468" y="116" width="26" height="30"/>
+     ${rc(180,226,380,226,'fill-wall')}${rc(560,372,144,80,'fill-wall')}
+     ${rc(180,452,524,18,'fill-roof')}
+     ${wins.map(w=>rc(w[0]-5,w[1]-5,w[2]+10,w[3]+10,'fill-trim')+rc(w[0],w[1],w[2],w[3],'fill-paper')).join('')}
+     <polygon class="fill-trim" points="${gable}"/>${rc(322,364,96,8,'fill-trim')}${rc(328,372,6,80,'fill-trim')}${rc(406,372,6,80,'fill-trim')}
+     ${rc(72,418,108,8,'fill-trim')}
+     ${shrubs.map(c=>`<circle class="fill-green" cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}<circle class="fill-green" cx="738" cy="372" r="30"/>`);
+  const outline=`<path d="M180 470V226h-14l28-80h352l28 80h-14v104h134l18 42h-8v98"/>`;
+  s+=G('draw g-site',-1,-.5,ln(48,470,766,470));
+  s+=G('draw g-site',-1,-.5,ln(150,470,150,448)+`<path d="M150 448l14 5-14 5"/>`+ln(730,470,730,448)+`<path d="M730 448l14 5-14 5"/>`,'.74,.8');
+  s+=G('fade g-ghost',-1,-.5,outline.replace('/>',' pathLength="1"/>'),'.14,.24');
+  s+=G('fade g-dim',.04,.13,ln(180,508,704,508)+ln(180,500,180,516)+ln(704,500,704,516)+`<text x="442" y="530" text-anchor="middle">Measured on site, every wall</text>`,'.3,.4');
+  s+=G('fade g-plan',.15,.28,outline+`<path d="${wins.map(w=>`M${w[0]} ${w[1]}h${w[2]}v${w[3]}h-${w[2]}z`).join('')}M350 376h40v76h-40zM586 392h92v60h-92z"/>`,'.5,.64');
+  s+=G('fade stamp',.34,.4,`<g transform="rotate(-7 640 190)"><rect x="566" y="158" width="170" height="62" rx="8"/><text x="651" y="186" text-anchor="middle">Approved</text><text class="s2" x="651" y="207" text-anchor="middle">signed from your phone</text></g>`,'.62,.72');
+  s+=G('draw g-found',.34,.46,rc(180,452,380,18)+rc(560,452,144,18));
+  s+=G('draw thin g-frame',.46,.6,studs+ln(180,226,560,226)+ln(180,232,560,232)+ln(180,330,560,330)+ln(180,336,560,336)+ln(180,342,560,342)+ln(180,446,560,446)+ln(560,372,704,372)+ln(560,378,704,378)+ln(560,446,704,446)+raft,'.68,.78');
+  s+=G('draw g-roof',.56,.66,`<polygon points="${roof}"/><polygon points="${wing}"/>${rc(468,116,26,30)}`);
+  s+=`<g clip-path="url(#${id}r)">`+G('draw thin g-shin',.6,.68,shin)+`</g>`;
+  s+=G('draw thin g-sid',.64,.74,sid);
+  s+=G('draw g-skin',.62,.74,rc(180,226,380,226)+rc(560,372,144,80)+winFrames+rc(350,376,40,76,'glass')+rc(586,392,92,60,'glass'));
+  s+=G('fade g-fill',.74,.84,rc(350,376,40,76,'fill-door')+rc(586,392,92,60,'fill-trim'));
+  s+=G('draw g-finish',.76,.88,
+    wins.map(w=>rc(w[0]-5,w[1]-5,w[2]+10,w[3]+10)).join('')+`<polygon points="${gable}"/>`+rc(322,364,96,8)+rc(328,372,6,80)+rc(406,372,6,80)+ln(318,452,422,452)+ln(312,461,428,461)+`<circle cx="382" cy="416" r="2"/>`+rc(350,376,40,76)+rc(586,392,92,60)+ln(586,407,678,407)+ln(586,422,678,422)+ln(586,437,678,437)+
+    rc(72,418,108,8)+ln(78,426,78,470)+ln(126,426,126,470)+ln(174,426,174,470)+ln(72,384,180,384)+bal+
+    shrubs.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')+ln(738,402,738,470)+`<circle cx="738" cy="372" r="30"/>`+
+    `<path d="M352 462 320 548M388 462 420 548"/>`+pav);
+  s+=G('fade g-night',.9,.97,
+    `<g filter="url(#${id}g)" opacity=".75">${wins.map(w=>rc(w[0]-6,w[1]-6,w[2]+12,w[3]+12,'glow')).join('')}<circle class="glow" cx="370" cy="352" r="16"/></g>`+
+    wins.map(w=>rc(w[0]+1,w[1]+1,w[2]/2-2,w[3]/2-2,'glow')+rc(w[0]+w[2]/2+1,w[1]+1,w[2]/2-2,w[3]/2-2,'glow')+rc(w[0]+1,w[1]+w[3]/2+1,w[2]/2-2,w[3]/2-2,'glow')+rc(w[0]+w[2]/2+1,w[1]+w[3]/2+1,w[2]/2-2,w[3]/2-2,'glow')).join('')+
+    `<circle class="glow" cx="370" cy="352" r="4"/>`);
+  if(interactive){
+    const hot=(key,label,shape,px,py)=>`<g>${shape.replace('/>',` class="hot" data-part="${key}" tabindex="0" role="button" aria-label="${label}"/>`)}<circle class="pin" cx="${px}" cy="${py}" r="11"/><text class="pin t" x="${px}" y="${py+4.5}">+</text></g>`;
+    s+=`<g class="hots">`+
+      hot('siding','Siding',`<path d="M180 226h380v104h144v122H180z"/>`,300,330)+
+      hot('roof','Roofing',`<path d="M166 226H574L546 146H194zM560 330h134l18 42H560z"/>`,370,186)+
+      wins.map((w,i)=>`<rect x="${w[0]-5}" y="${w[1]-5}" width="${w[2]+10}" height="${w[3]+10}" class="hot" data-part="windows" ${i?'tabindex="-1" aria-hidden="true"':'tabindex="0" role="button" aria-label="Windows and trim"'}/>`).join('')+
+      `<circle class="pin" cx="496" cy="277" r="11"/><text class="pin t" x="496" y="281.5">+</text>`+
+      hot('entry','Front entry and portico',`<rect x="316" y="334" width="108" height="130"/>`,370,404)+
+      hot('addition','Additions and extensions',`<rect x="560" y="330" width="152" height="140"/>`,632,420)+
+      hot('deck','Decks',`<rect x="68" y="380" width="112" height="90"/>`,126,402)+
+      hot('outdoor','Patios, pavers and landscaping',`<polygon points="352,462 388,462 420,548 320,548"/>`,370,512)+
+      hot('basement','Basements',`<rect x="180" y="452" width="130" height="18"/>`,246,461)+
+    `</g>`;
+  }
+  return s+`</svg>`;
+}
+function prepHouse(svg){ svg.querySelectorAll('.draw > *').forEach(el=>el.setAttribute('pathLength','1')); }
+const clamp01=v=>Math.max(0,Math.min(1,v));
+function paintHouse(svg,p){
+  svg.querySelectorAll('g[data-a]').forEach(g=>{
+    let t=clamp01((p-g.dataset.a)/(g.dataset.b-g.dataset.a));
+    if(g.dataset.out){ const o=g.dataset.out.split(','); t*=1-clamp01((p-o[0])/(o[1]-o[0])); }
+    g.style.setProperty('--t',t.toFixed(3));
+  });
+}
+
+/* ================= the build sequence ================= */
+const STEPS=[
+  [0,.14,'Walk the job','Sean comes out, listens and measures everything himself.','You talk to the owner from the first visit, not a salesperson.'],
+  [.14,.32,'Plan it and price it','We draw up the work and build a line-by-line estimate, with AI-assisted pricing checked by the owner.','For bathrooms you can design the room yourself in our 3D studio first.'],
+  [.32,.46,'Approve from your phone','Read the estimate in your portal, sign the agreement and pay the deposit online.','No printing, no scanning, no paper to lose.'],
+  [.46,.74,'Build','The crew gets to work. Photos go up in your portal as each stage gets done.','Progress payments are tied to stages you can see.'],
+  [.74,.88,'Finish','Trim, paint, punch list and a full clean-up. Then we walk it together.','Nothing is called done until you have seen it.'],
+  [.88,1.01,'Done','Lights on. Your photos, agreement and paid receipts stay in your portal.','Need something later? Call or text Sean directly.']
+];
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('houseBuild').innerHTML=houseSVG('hb',false);
+const HB=$('hb'); prepHouse(HB); if(!REDUCED&&scrollY<40){ HB.classList.add('boot'); setTimeout(()=>HB.classList.remove('boot'),2400); }
+$('steps').innerHTML=STEPS.map((s,i)=>`<div class="step" data-i="${i}"><div class="n">Step ${i+1} of ${STEPS.length}</div><h2>${s[2]}</h2><p>${s[3]}</p><p class="how">${s[4]}</p></div>`).join('');
+$('rail').innerHTML=STEPS.map(()=>'<i><b></b></i>').join('');
+const stepEls=[...document.querySelectorAll('.step')], railEls=[...document.querySelectorAll('#rail i')];
+let lastP=-1;
+function buildTick(){
+  const sec=$('build'), r=sec.getBoundingClientRect(), span=r.height-innerHeight;
+  let p=REDUCED?1:clamp01(-r.top/Math.max(span,1));
+  const past=r.bottom<innerHeight*0.6;
+  document.body.classList.toggle('night',REDUCED||p>.9||past);
+  document.querySelector('meta[name=theme-color]').content=document.body.classList.contains('night')?'#12151A':'#EDF0EE';
+  if(Math.abs(p-lastP)<.0008) return; lastP=p;
+  paintHouse(HB,p);
+  if(REDUCED) return;
+  const introOn=p<.035;
+  $('intro').classList.toggle('off',!introOn);
+  $('cue').style.opacity=introOn?1:0;
+  stepEls.forEach((el,i)=>el.classList.toggle('on',!introOn&&p>=STEPS[i][0]&&p<STEPS[i][1]));
+  railEls.forEach((el,i)=>el.style.setProperty('--f',clamp01((p-STEPS[i][0])/(Math.min(STEPS[i][1],1)-STEPS[i][0]))));
+  $('ping').classList.toggle('on',p>.93);
+}
+let ticking=false;
+addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(()=>{ buildTick(); ticking=false; }); } },{passive:true});
+addEventListener('resize',()=>{ lastP=-1; buildTick(); });
+buildTick();
+
+/* ================= what we build ================= */
+const VAL=(a,b,what)=>`On Long Island, homes with ${what} sold for about ${a}% to ${b}% more than similar homes without. <a href="https://seancasaccio.com/reno" target="_blank" rel="noopener">See the numbers for your town</a>`;
+const PARTS={
+  roof:{t:'Roofing',img:'ext-colonial',d:'New roofs, repairs and everything around them.',li:['Full roof replacement and repairs','Chimney restoration','Gutters','Storm damage repair'],f:VAL('0.7','1.3','a new roof')},
+  siding:{t:'Siding',img:'ext-shake-stone',d:'The biggest change you can make to how a house looks from the street.',li:['Vinyl, shake and fiber cement siding','Stone and brick accents','Trim and caulking','Pressure washing'],f:VAL('1.8','2.7','new siding')},
+  windows:{t:'Windows and trim',img:'ext-shake-close',d:'Tighter, quieter and better looking.',li:['Replacement windows','Exterior trim and casing','Interior trim and crown molding'],f:VAL('1.1','1.9','new windows')},
+  entry:{t:'Front entry and portico',img:'portico',d:'A covered entry changes the whole front of a house.',li:['Porticos and covered entries','Front doors and sidelights','Steps, stairs and railings','Accessible entries and doorways']},
+  addition:{t:'Additions and extensions',img:'ext-cape-driveway',d:'More house on the lot you already own.',li:['Home extensions','Dormers and second-story space','Bedroom and living space finishing','Luxury home building and development']},
+  deck:{t:'Decks',img:'deck',d:'Composite or wood, built to be used.',li:['Composite and wood decks','Stairs and railings','Repairs and re-decking']},
+  outdoor:{t:'Patios, pavers and landscaping',img:'paver-walk',d:'The part of the house you live in all summer.',li:['Paver patios and walkways','Concrete slabs','Fencing','Plantings and landscaping']},
+  basement:{t:'Finished basements',img:'bar',d:'Turn the lower level into space you actually use.',li:['Full basement finishing','Bars and entertainment rooms','LVP flooring, lighting and paint','Leak investigation and repair']},
+  kitchen:{t:'Kitchens',img:'room-hall',d:'Planned around how you cook and live, then priced line by line.',li:['Full kitchen remodels','Cabinets, counters and backsplash','Lighting and layout changes'],f:VAL('2.1','2.6','an updated kitchen')},
+  bath:{t:'Bathrooms',img:'bath-shower-tub',d:'Design yours in our 3D studio, then we build it.',li:['Full bathroom remodels','Tile showers and glass','Vanities, tops and fixtures','Accessibility upgrades'],f:VAL('3.1','3.6','an updated bathroom')},
+  floors:{t:'Floors',img:'hardwood',d:'New floors or the ones you already have, brought back.',li:['Hardwood refinishing','LVP and tile','Stair treads and railings']},
+  finish:{t:'Paint, lighting and trim',img:'room-lights',d:'The finish work that makes a room feel new.',li:['Interior painting','Recessed lighting','Trim and crown molding','Nicotine and odor remediation']},
+  sale:{t:'Getting a home ready to sell',img:'ext-hiranch-sign',d:'Our owner is also a licensed real estate agent, so the work is planned around what buyers pay for.',li:['Estate clean-outs','Repairs and refresh before listing','Renovation planning for investors']}
+};
+$('houseExplore').innerHTML=houseSVG('he',true);
+const HE=$('he'); prepHouse(HE); paintHouse(HE,1);
+$('chips').innerHTML=[['kitchen','Kitchen'],['bath','Bathroom'],['floors','Floors'],['finish','Paint, lighting and trim'],['sale','Ready to sell']].map(c=>`<button class="chip" data-part="${c[0]}">${c[1]}</button>`).join('');
+function showPart(k){
+  const p=PARTS[k]; if(!p) return;
+  document.querySelectorAll('#services [data-part]').forEach(el=>el.classList.toggle('on',el.dataset.part===k));
+  $('part').innerHTML=`<img src="${IMG+p.img}.jpg" alt="NXT-GEN project: ${esc(p.t)}" loading="lazy"><div class="in"><h3>${p.t}</h3><p style="color:var(--muted);margin-top:6px">${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul>${p.f?`<p class="fact">${p.f}</p>`:''}<div class="row" style="margin-top:18px"><button class="btn gold sm" onclick="planFor('${k}')">Plan this project</button><a class="btn sm" href="sms:+16313167922?&body=${encodeURIComponent('Hi Sean, I have a question about '+p.t.toLowerCase()+': ')}">Text Sean about it</a></div></div>`;
+}
+$('services').addEventListener('click',e=>{ const t=e.target.closest('[data-part]'); if(t) showPart(t.dataset.part); });
+$('services').addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('hot')){ e.preventDefault(); showPart(e.target.dataset.part); } });
+showPart('siding');
+function planFor(k){ const t=$('p_text'); if(!t.value.trim()) t.value='I am thinking about '+PARTS[k].t.toLowerCase()+'. '; $('tools').scrollIntoView(); setTimeout(()=>{ t.focus(); t.setSelectionRange(t.value.length,t.value.length); },500); }
+
+/* ================= planner ================= */
+const STARTERS=['Replace a tub with a walk-in shower','New siding and a portico','Finish my basement','Composite deck off the back'];
+$('starters').innerHTML=STARTERS.map(s=>`<button type="button">${s}</button>`).join('');
+$('starters').addEventListener('click',e=>{ if(e.target.tagName==='BUTTON'){ $('p_text').value='I want to '+e.target.textContent.charAt(0).toLowerCase()+e.target.textContent.slice(1)+'. '; $('p_text').focus(); } });
+let P_IMG='', P_T0=0, PLAN=null;
+$('p_text').addEventListener('focus',()=>{ if(!P_T0) P_T0=Date.now(); });
+$('p_file').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  if(!P_T0) P_T0=Date.now();
+  const img=new Image(), url=URL.createObjectURL(f);
+  img.onload=()=>{ // shrink on the phone before anything is sent
+    const k=Math.min(1,1280/Math.max(img.width,img.height)), c=document.createElement('canvas');
+    c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    P_IMG=c.toDataURL('image/jpeg',.8); URL.revokeObjectURL(url);
+    $('p_thumb').innerHTML=`<img src="${P_IMG}" alt="Your photo"> <button class="btn sm" type="button" onclick="P_IMG='';$('p_thumb').innerHTML='';$('p_file').value=''">Remove</button>`;
+  };
+  img.onerror=()=>{ $('p_thumb').innerHTML='<span class="err">That file did not open as a photo. Try a JPG or PNG.</span>'; };
+  img.src=url;
+});
+function planAllow(){ try{ const k='nxp_'+new Date().toISOString().slice(0,10), n=+(localStorage.getItem(k)||0); if(n>=4) return false; localStorage.setItem(k,n+1); }catch(e){} return true; }
+const list=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+function renderPlan(d){
+  PLAN=d;
+  $('p_out').innerHTML=`<div class="sheet">
+    <div><h3>${esc(d.title||'Your project plan')}</h3><p style="margin-top:8px">${esc(d.summary||'')}</p>${d.seen?`<p class="note">From your photo: ${esc(d.seen)}</p>`:''}</div>
+    <div class="cols"><div><h4>Likely scope of work</h4><ul>${list(d.scope)}</ul></div><div><h4>Order of work</h4><ol>${list(d.phases)}</ol></div></div>
+    <div class="cols"><div><h4>What Sean will ask you</h4><ul>${list(d.questions)}</ul></div><div><h4>What moves the price</h4><ul>${list(d.price_drivers)}</ul></div></div>
+    ${d.permits?`<div><h4>Permits</h4><p>${esc(d.permits)}</p></div>`:''}
+    <div style="border:1.5px solid var(--gold-solid);border-radius:14px;padding:18px">
+      <h4 style="font-size:1.05rem;color:var(--ink)">Send this plan to Sean for a real price</h4>
+      <div class="two"><div class="field"><label for="s_name">Your name</label><input id="s_name" autocomplete="name"></div><div class="field"><label for="s_contact">Phone or email</label><input id="s_contact" autocomplete="tel"></div></div>
+      <div class="row" style="margin-top:14px"><button class="btn gold" id="s_send" type="button" onclick="sendPlan()">Send my plan to Sean</button></div>
+      <div id="s_out" aria-live="polite"></div>
+    </div></div>`;
+}
+$('p_go').addEventListener('click',async()=>{
+  const text=$('p_text').value.trim(), out=$('p_out'), btn=$('p_go');
+  if(text.length<15&&!P_IMG){ out.innerHTML='<p class="err">Write a sentence or two about the project, or add a photo.</p>'; $('p_text').focus(); return; }
+  if(!planAllow()){ out.innerHTML='<p class="err">You have reached today\'s limit for the planner on this device. Call or text (631) 316-7922 and Sean will plan it with you.</p>'; return; }
+  btn.disabled=true; out.innerHTML=`<div class="working"><i></i><span>${P_IMG?'Looking at your photo and drafting a plan':'Drafting your plan'}. This takes a few seconds.</span></div>`;
+  try{
+    const r=await fetch('/api/nxt-plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,image:P_IMG,website:$('p_web').value,t:Date.now()-(P_T0||Date.now())})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.plan) renderPlan(d.plan);
+    else out.innerHTML=`<p class="err">${esc(d.error||'The planner did not answer. Try again, or call or text (631) 316-7922.')}</p>`;
+  }catch(e){ out.innerHTML='<p class="err">The planner did not answer. Check your connection and try again.</p>'; }
+  btn.disabled=false;
+});
+function contactParts(c){ const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c), isPhone=c.replace(/\D/g,'').length>=10; return {ok:isEmail||isPhone,phone:isEmail?'':c,email:isEmail?c:''}; }
+async function sendLead(payload,out,btn,label){
+  btn.disabled=true; btn.textContent='Sending';
+  try{
+    const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({type:'construction',site:'nxtgen',page:'nxt-gen site'},payload))});
+    const d=await r.json().catch(()=>({}));
+    out.innerHTML=r.ok?'<p class="ok">Sent. Sean will get back to you, usually the same day. For anything urgent call or text (631) 316-7922.</p>':`<p class="err">${esc(d.error||'That did not send. Call or text (631) 316-7922.')}</p>`;
+    btn.disabled=false; btn.textContent=label; return r.ok;
+  }catch(e){ out.innerHTML='<p class="err">That did not send. Check your connection, or call or text (631) 316-7922.</p>'; btn.disabled=false; btn.textContent=label; return false; }
+}
+function sendPlan(){
+  const name=$('s_name').value.trim(), c=contactParts($('s_contact').value.trim()), out=$('s_out');
+  if(!name){ out.innerHTML='<p class="err">Add your name so Sean knows who to call.</p>'; $('s_name').focus(); return; }
+  if(!c.ok){ out.innerHTML='<p class="err">Add a phone number or email so Sean can reach you.</p>'; $('s_contact').focus(); return; }
+  const d=PLAN||{};
+  const msg='PROJECT PLAN FROM THE WEBSITE PLANNER\n\nIn their words: '+($('p_text').value.trim()||'(photo only)')+'\n\nPlan title: '+(d.title||'')+'\nScope: '+(d.scope||[]).join('; ')+'\nQuestions to ask: '+(d.questions||[]).join('; ')+(d.seen?'\nPhoto notes: '+d.seen:'');
+  sendLead({name:name,phone:c.phone,email:c.email,message:msg.slice(0,1950),photo:P_IMG,website:$('p_web').value,t:Date.now()-(P_T0||Date.now())},out,$('s_send'),'Send my plan to Sean');
+}
+
+/* ================= portal preview ================= */
+document.querySelector('.tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id===b.dataset.pane)); });
+
+/* ================= recent work ================= */
+const SHOTS=[
+  ['ext-shake-stone','Shake siding with a stone base and paver walk','Exterior'],['bath-shower-tub','Tile shower with glass and a soaking tub','Bathrooms'],
+  ['portico','New portico and front entry','Exterior'],['bar','Basement bar with reclaimed beams','Interiors'],['deck','Composite deck with vinyl railings','Outdoor'],
+  ['ext-colonial','Siding, stonework and roofing','Exterior'],['room-lights','Recessed lighting, paint and flooring','Interiors'],['bath-vanity','Double vanity','Bathrooms'],
+  ['paver-walk','Paver walkway going in','Outdoor'],['hardwood','Refinished hardwood','Interiors'],['ext-hiranch-sign','Siding and exterior refresh','Exterior'],
+  ['bath-tile','Tiled shower and floor','Bathrooms'],['stairs','Oak stair treads','Interiors'],['closet','Built-in closet','Interiors'],['lower-level','Lower level: LVP flooring and paint','Interiors'],
+  ['ext-shake-close','Shake siding over brick','Exterior'],['concrete-slab','New concrete slab','Outdoor'],['lvp-bedroom','LVP flooring','Interiors'],['room-hall','Paint, trim and refinished floors','Interiors'],['ext-cape-driveway','Cape exterior refresh','Exterior']
+];
+$('filters').innerHTML=['All','Exterior','Bathrooms','Interiors','Outdoor'].map((c,i)=>`<button class="chip${i?'':' on'}" data-cat="${c}">${c}</button>`).join('');
+$('grid').innerHTML=SHOTS.map((s,i)=>`<button class="shot" data-i="${i}" data-cat="${s[2]}"><img src="${IMG+s[0]}-s.jpg" alt="${esc(s[1])}" loading="lazy"><span>${esc(s[1])}</span></button>`).join('');
+$('filters').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.shot').forEach(x=>x.classList.toggle('hide',b.dataset.cat!=='All'&&x.dataset.cat!==b.dataset.cat)); });
+let LB=0;
+const lbVisible=()=>[...document.querySelectorAll('.shot:not(.hide)')].map(x=>+x.dataset.i);
+function lbShow(i){ LB=i; $('lb_i').src=IMG+SHOTS[i][0]+'.jpg'; $('lb_i').alt=SHOTS[i][1]; $('lb_c').textContent=SHOTS[i][1]; $('lb').classList.add('on'); $('lb_x').focus(); }
+function lbStep(d){ const v=lbVisible(); lbShow(v[(v.indexOf(LB)+d+v.length)%v.length]); }
+$('grid').addEventListener('click',e=>{ const b=e.target.closest('.shot'); if(b) lbShow(+b.dataset.i); });
+$('lb_x').onclick=()=>$('lb').classList.remove('on'); $('lb_p').onclick=()=>lbStep(-1); $('lb_n').onclick=()=>lbStep(1);
+$('lb').addEventListener('click',e=>{ if(e.target===$('lb')) $('lb').classList.remove('on'); });
+addEventListener('keydown',e=>{ if(!$('lb').classList.contains('on')) return; if(e.key==='Escape') $('lb').classList.remove('on'); if(e.key==='ArrowLeft') lbStep(-1); if(e.key==='ArrowRight') lbStep(1); });
+
+/* ================= contact form ================= */
+let C_T0=0; $('cform').addEventListener('focusin',()=>{ if(!C_T0) C_T0=Date.now(); });
+$('cform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim(), out=$('c_out'), c=contactParts(v('c_contact'));
+  if(!v('c_name')){ out.innerHTML='<p class="err">Add your name so Sean knows who to call.</p>'; $('c_name').focus(); return; }
+  if(!c.ok){ out.innerHTML='<p class="err">Add a phone number or email so Sean can reach you.</p>'; $('c_contact').focus(); return; }
+  const ok=await sendLead({name:v('c_name'),phone:c.phone,email:c.email,message:(v('c_town')?'Town: '+v('c_town')+'\n':'')+v('c_msg'),website:v('c_web'),t:Date.now()-(C_T0||Date.now())},out,$('c_send'),'Send to Sean');
+  if(ok) $('c_msg').value='';
+});
+</script>
+</body>
+</html>

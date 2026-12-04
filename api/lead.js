@@ -33,6 +33,9 @@ export default async function handler(req, res) {
   const source = clean(b.source, 200);
   const page = clean(b.page, 60);
   const type = TYPES[b.type] ? b.type : "other";
+  // Which site sent it, and an optional photo from the NXT-GEN project planner.
+  const site = b.site === "nxtgen" ? "the NXT-GEN site" : "seancasaccio.com";
+  const pm = typeof b.photo === "string" && b.photo.length < 2800000 ? b.photo.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/) : null;
 
   if (!name) return res.status(400).json({ error: "Please add your name." });
   if (!phone && !email) return res.status(400).json({ error: "Please add a phone number or email so Sean can reach you." });
@@ -48,7 +51,7 @@ export default async function handler(req, res) {
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const html =
     `<div style="font-family:Arial,sans-serif;font-size:15px;color:#111">` +
-    `<h2 style="margin:0 0 12px">New ${t.group.toLowerCase()} lead from seancasaccio.com</h2>` +
+    `<h2 style="margin:0 0 12px">New ${t.group.toLowerCase()} lead from ${site}</h2>` +
     `<table cellpadding="6" style="border-collapse:collapse">` +
     rows.map(([k, v]) => `<tr><td style="color:#666;vertical-align:top">${k}</td><td><b>${esc(v).replace(/\n/g, "<br>")}</b></td></tr>`).join("") +
     `</table>` +
@@ -65,7 +68,8 @@ export default async function handler(req, res) {
         reply_to: email || undefined,
         subject: `[${t.group}] New lead: ${name} (${t.label})`,
         text,
-        html,
+        html: pm ? html.replace(/<\/div>$/, `<p style="color:#666">Their photo is attached.</p></div>`) : html,
+        attachments: pm ? [{ filename: "project-photo.jpg", content: pm[1] }] : undefined,
       }),
     });
     if (!r.ok) return res.status(502).json({ error: "Couldn't send right now. Please call or text (631) 316-7922." });
