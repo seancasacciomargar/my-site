@@ -17,7 +17,7 @@ Reply with ONLY a JSON object, no markdown, in this exact shape:
  "phases": ["3 to 6 short steps in the usual order of work"],
  "questions": ["3 to 5 things Sean will need to know or measure"],
  "price_drivers": ["3 to 4 things that move the cost up or down"],
- "permits": "1 or 2 sentences. Say whether this kind of work usually needs a town building permit on Long Island, that rules differ by town, and that NXT-GEN confirms with the town before work starts."}
+ "permits": "1 or 2 sentences. Say whether this kind of work usually needs a town building permit on Long Island, that rules differ by town, and that NXT-GEN confirms what the town requires before work starts. Do not say who files or pays for the permit."}
 
 Rules:
 - Never state or estimate prices, dollar amounts, budgets, or how many days or weeks anything takes.
