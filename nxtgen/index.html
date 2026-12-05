@@ -277,6 +277,25 @@ footer a{color:var(--ink)}
 .cmp .cmp-bar b::before,.cmp .cmp-bar b::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-5px;border:solid #16191D;border-width:0 0 2.5px 2.5px}
 .cmp .cmp-bar b::before{left:11px;transform:rotate(45deg)} .cmp .cmp-bar b::after{right:11px;transform:rotate(-135deg)}
 .cmp:has(input:focus-visible){outline:3px solid var(--gold-solid);outline-offset:3px}
+.ba{display:grid;grid-template-columns:6fr 5fr;gap:clamp(20px,3.4vw,52px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.ba.flip{grid-template-columns:5fr 6fr}
+.ba .cmp{aspect-ratio:1/1}
+.ba h3{font-size:clamp(1.25rem,2.2vw,1.7rem)}
+.ba .town{display:block;font-size:.9rem;font-weight:600;color:var(--gold);margin-bottom:8px}
+.ba ul{list-style:none;margin-top:14px}
+.ba li{padding:5px 0 5px 22px;position:relative;color:var(--muted)}
+.ba li::before{content:"";position:absolute;left:0;top:14px;width:11px;height:2px;background:var(--gold-solid)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.mini.two{grid-template-columns:repeat(2,1fr);max-width:420px}
+.mini button{position:relative;padding:0;border:0;background:none;border-radius:8px;overflow:hidden;cursor:zoom-in;aspect-ratio:1/1}
+.mini.two button{aspect-ratio:3/4}
+.mini img{width:100%;height:100%;object-fit:cover}
+.mini em,.clip em{position:absolute;left:6px;top:6px;padding:3px 8px;border-radius:10px;background:rgba(10,12,15,.74);color:#fff;font-size:.72rem;font-weight:600;font-style:normal}
+.clip{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.clip em{left:12px;top:12px;font-size:.8rem;padding:5px 10px}
+.clip button{position:absolute;right:10px;bottom:10px;min-width:64px;min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.5);background:rgba(10,12,15,.72);color:#fff;font:600 .82rem/1 inherit;cursor:pointer}
+@media(max-width:820px){.ba,.ba.flip{grid-template-columns:1fr}.clip{width:min(74%,290px)}}
 .follow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
 .follow p{color:var(--muted);margin-right:6px}
 .follow .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-right:8px;flex:none}
@@ -462,6 +481,48 @@ footer a{color:var(--ink)}
 </section>
 
 <!-- ============ WORK ============ -->
+<section class="band" id="ba" style="padding-top:0">
+  <div class="wrap">
+    <h2>Before and after.</h2>
+    <p class="lede">Real jobs, start to finish. Drag the handle to see where this room started.</p>
+    <div class="ba">
+      <div class="cmp" id="cmp_em" style="--x:50%">
+        <img src="/nxtgen/img/ba-em-a.jpg" alt="After: the same room finished with grey walls, two new closet doors, recessed lights, white trim and refinished hardwood" loading="lazy">
+        <div class="cmp-top"><img src="/nxtgen/img/ba-em-b.jpg" alt="Before: the room mid-renovation with patched walls, open closet framing, wires hanging from the ceiling and a worn floor" loading="lazy"></div>
+        <span class="tag l">Before</span><span class="tag r">After</span>
+        <i class="cmp-bar" aria-hidden="true"><b></b></i>
+        <input class="hp" type="range" min="0" max="100" value="50" aria-label="Slide to compare the room before and after">
+      </div>
+      <div>
+        <span class="town">East Meadow</span>
+        <h3>A whole house, taken apart and put back better.</h3>
+        <ul>
+          <li>New closets framed, hung and trimmed</li>
+          <li>Walls patched and painted throughout</li>
+          <li>Recessed lighting in place of old fixtures</li>
+          <li>Hardwood floors and the staircase refinished</li>
+          <li>Plank flooring and built-in shelving in the bedroom</li>
+        </ul>
+        <div class="mini" id="mini_em"></div>
+      </div>
+    </div>
+    <div class="ba flip">
+      <div>
+        <span class="town">St. James</span>
+        <h3>From a bare concrete slab to a finished floor.</h3>
+        <p class="lede" style="font-size:1.02rem;margin-top:12px">This den was down to concrete. We laid new vinyl plank flooring wall to wall, tight to the hearth and the baseboard heat.</p>
+        <div class="mini two" id="mini_sj"></div>
+      </div>
+      <div class="clip">
+        <video id="sj_v" muted loop playsinline preload="none" poster="/nxtgen/img/sj-floor.jpg" aria-label="Short video of the finished vinyl plank floor in St. James"><source src="/nxtgen/img/sj-floor.mp4" type="video/mp4"></video>
+        <em>After</em>
+        <button type="button" id="sj_b">Play</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ work ============ -->
 <section class="band" id="work" style="padding-top:0">
   <div class="wrap">
     <h2>Recent work on Long Island.</h2>
@@ -616,7 +677,7 @@ function houseSVG(id,interactive){
   s+=G('draw g-skin',.62,.74,rc(180,226,380,226)+rc(560,372,144,80)+winFrames+rc(350,376,40,76,'glass')+rc(586,392,92,60,'glass'));
   s+=G('fade g-fill',.74,.84,rc(350,376,40,76,'fill-door')+rc(586,392,92,60,'fill-trim'));
   s+=G('draw g-finish',.76,.88,
-    wins.map(w=>rc(w[0]-5,w[1]-5,w[2]+10,w[3]+10)).join('')+`<polygon points="${gable}"/>`+rc(322,364,96,8)+rc(328,372,6,80)+rc(406,372,6,80)+ln(318,452,422,452)+ln(312,461,428,461)+rc(350,376,40,76)+rc(586,392,92,60)+ln(586,407,678,407)+ln(586,422,678,422)+ln(586,437,678,437)+
+    wins.map(w=>rc(w[0]-5,w[1]-5,w[2]+10,w[3]+10)).join('')+`<polygon points="${gable}"/>`+rc(322,364,96,8)+rc(328,372,6,80)+rc(406,372,6,80)+ln(318,452,422,452)+ln(312,461,428,461)+rc(350,376,40,76)+rc(586,392,92,60)+rc(687,402,9,13)+`<path d="M691.5 415v9a4.500 4.500 0 1 0 5 4"/>`+ln(586,407,678,407)+ln(586,422,678,422)+ln(586,437,678,437)+
     rc(72,418,108,8)+ln(78,426,78,470)+ln(126,426,126,470)+ln(174,426,174,470)+ln(72,384,180,384)+bal+
     shrubs.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')+ln(738,402,738,470)+`<circle cx="738" cy="372" r="30"/>`+
     `<path d="M352 462 320 548M388 462 420 548"/>`+pav);
@@ -634,6 +695,7 @@ function houseSVG(id,interactive){
       `<circle class="pin" cx="496" cy="277" r="11"/><text class="pin t" x="496" y="281.5">+</text>`+
       hot('entry','Front entry and portico',`<rect x="316" y="334" width="108" height="130"/>`,370,404)+
       hot('addition','Additions and extensions',`<rect x="560" y="330" width="152" height="140"/>`,632,420)+
+      hot('electric','EV chargers and electrical',`<rect x="670" y="390" width="42" height="64"/>`,692,436)+
       hot('deck','Decks',`<rect x="68" y="380" width="112" height="90"/>`,126,402)+
       hot('outdoor','Patios, pavers and landscaping',`<polygon points="352,462 388,462 420,548 320,548"/>`,370,512)+
       hot('basement','Basements',`<rect x="180" y="452" width="130" height="18"/>`,246,461)+
@@ -696,7 +758,8 @@ const PARTS={
   windows:{t:'Windows and trim',img:'ext-shake-close',d:'Tighter, quieter and better looking.',li:['Replacement windows','Exterior trim and casing','Interior trim and crown molding'],f:VAL('1.1','1.9','new windows')},
   entry:{t:'Front entry and portico',img:'portico',d:'A covered entry changes the whole front of a house.',li:['Porticos and covered entries','Front doors and sidelights','Steps, stairs and railings','Accessible entries and doorways']},
   addition:{t:'Additions and extensions',img:'cape-dormers',d:'More house on the lot you already own.',li:['Home extensions','Dormers and second-story space','Bedroom and living space finishing','Luxury home building and development']},
-  deck:{t:'Decks',img:'deck',d:'Composite or wood, built to be used.',li:['Composite and wood decks','Stairs and railings','Repairs and re-decking']},
+  electric:{t:'EV chargers and electrical',p:'an EV charger or other electrical work',img:'ev-charger',tall:1,d:'Charge at home. Our electrician runs the circuit, mounts the charger and tests it.',li:['Level 2 EV charger installs','Panel and service upgrades','Recessed lighting and fixtures','New outlets, switches and dedicated circuits'],f:'Most Level 2 chargers need their own 240-volt circuit. We check your panel first and tell you if it has room.'},
+  deck:{t:'Decks',img:'deck-grey',tall:1,d:'Composite or wood, built to be used.',li:['Composite and wood decks','Stairs and railings','Repairs and re-decking']},
   outdoor:{t:'Patios, pavers and landscaping',img:'paver-walk',d:'The part of the house you live in all summer.',li:['Paver patios and walkways','Concrete slabs','Fencing','Plantings and landscaping']},
   basement:{t:'Finished basements',img:'bar',d:'Turn the lower level into space you actually use.',li:['Full basement finishing','Bars and entertainment rooms','LVP flooring, lighting and paint','Leak investigation and repair']},
   kitchen:{t:'Kitchens',img:'kitchen-white',d:'Design yours in our 3D studio, then we price it line by line and build it.',li:['Full kitchen remodels','Cabinets, counters and backsplash','Lighting and layout changes'],f:VAL('2.1','2.6','an updated kitchen')},
@@ -717,7 +780,7 @@ function showPart(k){
 $('services').addEventListener('click',e=>{ const t=e.target.closest('[data-part]'); if(t) showPart(t.dataset.part); });
 $('services').addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('hot')){ e.preventDefault(); showPart(e.target.dataset.part); } });
 showPart('siding');
-function planFor(k){ const t=$('p_text'); if(!t.value.trim()) t.value='I am thinking about '+PARTS[k].t.toLowerCase()+'. '; $('tools').scrollIntoView(); setTimeout(()=>{ t.focus(); t.setSelectionRange(t.value.length,t.value.length); },500); }
+function planFor(k){ const t=$('p_text'); if(!t.value.trim()) t.value='I am thinking about '+(PARTS[k].p||PARTS[k].t.toLowerCase())+'. '; $('tools').scrollIntoView(); setTimeout(()=>{ t.focus(); t.setSelectionRange(t.value.length,t.value.length); },500); }
 
 /* ================= planner ================= */
 const STARTERS=['Replace a tub with a walk-in shower','New siding and a portico','Finish my basement','Composite deck off the back'];
@@ -794,29 +857,37 @@ document.querySelector('.tabs').addEventListener('click',e=>{ const b=e.target.c
 
 /* ================= recent work ================= */
 const SHOTS=[
-  ['ext-shake-stone','Shake siding with a stone base and paver walk','Exterior'],['kitchen-white','White shaker kitchen','Interiors'],['bath-shower-tub','Tile shower with glass and a soaking tub','Bathrooms'],
-  ['siding-split','Split-level: shake siding and roof','Exterior'],['bath-marble','Marble-look tile bathroom','Bathrooms'],['portico','New portico and front entry','Exterior'],
-  ['patio-pavers','Paver patio with plantings','Outdoor'],['bar','Basement bar with reclaimed beams','Interiors'],['cape-dormers','Cape exterior with dormers','Exterior'],
-  ['deck','Composite deck with vinyl railings','Outdoor'],['stairs-oak','Stair treads, risers and handrail','Interiors'],['ext-colonial','Siding, stonework and roofing','Exterior'],
-  ['shower-grey','Tile shower','Bathrooms'],['bedroom-warm','Bedroom flooring and paint','Interiors'],['siding-colonial','Colonial siding and trim','Exterior'],
-  ['deck-wood','Wood deck with built-in benches','Outdoor'],['room-lights','Recessed lighting, paint and flooring','Interiors'],['bath-vanity','Double vanity','Bathrooms'],
-  ['fence-vinyl','Vinyl privacy fence','Outdoor'],['paver-walk','Paver walkway going in','Outdoor'],['hardwood','Refinished hardwood','Interiors'],
+  ['ext-shake-stone','Shake siding with a stone base and paver walk','Exterior'],['em-living','East Meadow: recessed lighting, paint and refinished hardwood','Interiors'],['kitchen-white','White shaker kitchen','Interiors'],['bath-shower-tub','Tile shower with glass and a soaking tub','Bathrooms'],
+  ['ev-charger','EV charger installed beside the garage','Exterior'],['siding-split','Split-level: shake siding and roof','Exterior'],['bath-marble','Marble-look tile bathroom','Bathrooms'],['portico','New portico and front entry','Exterior'],
+  ['deck-grey','Composite deck stairs with vinyl railings','Outdoor'],['patio-pavers','Paver patio with plantings','Outdoor'],['bar','Basement bar with reclaimed beams','Interiors'],['cape-dormers','Cape exterior with dormers','Exterior'],
+  ['em-stairs','East Meadow: refinished floors and staircase','Interiors'],['deck','Composite deck with vinyl railings','Outdoor'],['stairs-oak','Stair treads, risers and handrail','Interiors'],['ext-colonial','Siding, stonework and roofing','Exterior'],
+  ['sj-floor','St. James: vinyl plank flooring','Interiors'],['shower-grey','Tile shower','Bathrooms'],['bedroom-warm','Bedroom flooring and paint','Interiors'],['siding-colonial','Colonial siding and trim','Exterior'],
+  ['em-room','East Meadow: new closets, paint and hardwood','Interiors'],['deck-wood','Wood deck with built-in benches','Outdoor'],['room-lights','Recessed lighting, paint and flooring','Interiors'],['bath-vanity','Double vanity','Bathrooms'],
+  ['em-bedroom','East Meadow: plank flooring and built-in shelves','Interiors'],['fence-vinyl','Vinyl privacy fence','Outdoor'],['paver-walk','Paver walkway going in','Outdoor'],['hardwood','Refinished hardwood','Interiors'],
   ['bath-navy','Bathroom vanity, lighting and paint','Bathrooms'],['ext-hiranch-sign','Siding and exterior refresh','Exterior'],['deck-steps','Deck stairs and railing','Outdoor'],
   ['bedroom-grey','Upstairs bedroom: flooring, paint and lighting','Interiors'],['bath-tile','Tiled shower and floor','Bathrooms'],['stairs','Oak stair treads','Interiors'],
   ['office-floor','Plank flooring and paint','Interiors'],['closet','Built-in closet','Interiors'],['lower-level','Lower level: LVP flooring and paint','Interiors'],
   ['ext-shake-close','Shake siding over brick','Exterior'],['concrete-slab','New concrete slab','Outdoor'],['lvp-bedroom','LVP flooring','Interiors'],
-  ['room-hall','Paint, trim and refinished floors','Interiors'],['ext-cape-driveway','Cape exterior refresh','Exterior']
+  ['room-hall','Paint, trim and refinished floors','Interiors'],['ext-cape-driveway','Cape exterior refresh','Exterior'],
+  /* shown only in the before-and-after section */
+  ['em-closets','East Meadow, during: closets framed and walls patched','Job'],['sj-concrete','St. James, before: bare concrete','Job'],['sj-fireplace','St. James, before: the den with the old floor pulled up','Job']
 ];
 $('filters').innerHTML=['All','Exterior','Bathrooms','Interiors','Outdoor'].map((c,i)=>`<button class="chip${i?'':' on'}" data-cat="${c}">${c}</button>`).join('');
-$('grid').innerHTML=SHOTS.map((s,i)=>`<button class="shot" data-i="${i}" data-cat="${s[2]}"><img src="${IMG+s[0]}-s.jpg" alt="${esc(s[1])}" loading="lazy"><span>${esc(s[1])}</span></button>`).join('');
+$('grid').innerHTML=SHOTS.map((s,i)=>s[2]==='Job'?'':`<button class="shot" data-i="${i}" data-cat="${s[2]}"><img src="${IMG+s[0]}-s.jpg" alt="${esc(s[1])}" loading="lazy"><span>${esc(s[1])}</span></button>`).join('');
 $('filters').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
   document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.shot').forEach(x=>x.classList.toggle('hide',b.dataset.cat!=='All'&&x.dataset.cat!==b.dataset.cat)); });
-let LB=0;
-const lbVisible=()=>[...document.querySelectorAll('.shot:not(.hide)')].map(x=>+x.dataset.i);
-function lbShow(i){ LB=i; $('lb_i').src=IMG+SHOTS[i][0]+'.jpg'; $('lb_i').alt=SHOTS[i][1]; $('lb_c').textContent=SHOTS[i][1]; $('lb').classList.add('on'); $('lb_x').focus(); }
+let LB=0, LBL=null;
+const lbVisible=()=>LBL||[...document.querySelectorAll('.shot:not(.hide)')].map(x=>+x.dataset.i);
+function lbShow(i,list){ if(list!==undefined) LBL=list; LB=i; $('lb_i').src=IMG+SHOTS[i][0]+'.jpg'; $('lb_i').alt=SHOTS[i][1]; $('lb_c').textContent=SHOTS[i][1]; $('lb').classList.add('on'); $('lb_x').focus(); }
 function lbStep(d){ const v=lbVisible(); lbShow(v[(v.indexOf(LB)+d+v.length)%v.length]); }
-$('grid').addEventListener('click',e=>{ const b=e.target.closest('.shot'); if(b) lbShow(+b.dataset.i); });
+$('grid').addEventListener('click',e=>{ const b=e.target.closest('.shot'); if(b) lbShow(+b.dataset.i,null); });
+/* small photo strips in the before-and-after section open the same viewer */
+function mini(id,items){ const idx=items.map(m=>SHOTS.findIndex(s=>s[0]===m[0]));
+  $(id).innerHTML=items.map((m,j)=>`<button type="button" data-j="${j}" aria-label="${esc(SHOTS[idx[j]][1])}"><img src="${IMG+m[0]}-s.jpg" alt="" loading="lazy"><em>${m[1]}</em></button>`).join('');
+  $(id).addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) lbShow(idx[+b.dataset.j],idx); }); }
+mini('mini_em',[['em-closets','During'],['em-living','After'],['em-stairs','After'],['em-bedroom','After']]);
+mini('mini_sj',[['sj-concrete','Before'],['sj-fireplace','Before']]);
 $('lb_x').onclick=()=>$('lb').classList.remove('on'); $('lb_p').onclick=()=>lbStep(-1); $('lb_n').onclick=()=>lbStep(1);
 $('lb').addEventListener('click',e=>{ if(e.target===$('lb')) $('lb').classList.remove('on'); });
 addEventListener('keydown',e=>{ if(!$('lb').classList.contains('on')) return; if(e.key==='Escape') $('lb').classList.remove('on'); if(e.key==='ArrowLeft') lbStep(-1); if(e.key==='ArrowRight') lbStep(1); });
@@ -832,14 +903,22 @@ $('cform').addEventListener('submit',async e=>{
   if(ok) $('c_msg').value='';
 });
 
-/* ================= design concept slider ================= */
-(function(){ const c=$('cmp'), r=$('cmp_r'); let drag=false;
+/* ================= drag sliders (design concepts, before and after) ================= */
+document.querySelectorAll('.cmp').forEach(c=>{ const r=c.querySelector('input[type=range]'); let drag=false;
   const set=v=>{ v=Math.max(2,Math.min(98,v)); c.style.setProperty('--x',v+'%'); r.value=v; };
   const at=e=>{ const b=c.getBoundingClientRect(); set((e.clientX-b.left)/b.width*100); };
   c.addEventListener('pointerdown',e=>{ drag=true; try{c.setPointerCapture(e.pointerId)}catch(_){ } at(e); });
   c.addEventListener('pointermove',e=>{ if(drag) at(e); });
   ['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>{ drag=false; }));
   r.addEventListener('input',()=>set(+r.value));
+});
+
+/* ================= St. James floor clip: plays while on screen, with a pause button ================= */
+(function(){ const v=$('sj_v'), b=$('sj_b'); let userPaused=REDUCED;
+  const sync=()=>{ b.textContent=v.paused?'Play':'Pause'; };
+  v.addEventListener('play',sync); v.addEventListener('pause',sync);
+  b.onclick=()=>{ if(v.paused){ userPaused=false; v.play().catch(()=>{}); } else { userPaused=true; v.pause(); } };
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!userPaused) v.play().catch(()=>{}); } else v.pause(); }),{threshold:.5}).observe(v);
 })();
 
 /* ================= design studio, opened inside the page ================= */
