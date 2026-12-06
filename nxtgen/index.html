@@ -288,6 +288,7 @@ footer a{color:var(--ink)}
 .ba li::before{content:"";position:absolute;left:0;top:14px;width:11px;height:2px;background:var(--gold-solid)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .duo button{position:relative;padding:0;border:0;background:none;border-radius:12px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4}
+.duo.wide{grid-template-columns:1fr}.duo.wide button{aspect-ratio:4/3}
 .duo img{width:100%;height:100%;object-fit:cover}
 .duo em{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:14px;background:rgba(10,12,15,.74);color:#fff;font-size:.8rem;font-weight:600;font-style:normal}
 .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
@@ -489,7 +490,7 @@ footer a{color:var(--ink)}
 <section class="band" id="ba" style="padding-top:0">
   <div class="wrap">
     <h2>Before and after.</h2>
-    <p class="lede">Six real jobs, start to finish. Pick one.</p>
+    <p class="lede">Seven real jobs, start to finish. Pick one.</p>
     <div class="chips" id="jobtabs" role="group" aria-label="Choose a job" style="margin-top:20px"></div>
     <div id="job" aria-live="polite"></div>
   </div>
@@ -738,8 +739,8 @@ const PARTS={
   kitchen:{t:'Kitchens',img:'kitchen-white',d:'Design yours in our 3D studio, then we price it line by line and build it.',li:['Full kitchen remodels','Cabinets, counters and backsplash','Lighting and layout changes'],f:VAL('2.1','2.6','an updated kitchen')},
   bath:{t:'Bathrooms',img:'bath-marble',tall:1,d:'Design yours in our 3D studio, then we build it.',li:['Full bathroom remodels','Tile showers and glass','Vanities, tops and fixtures','Accessibility upgrades'],f:VAL('3.1','3.6','an updated bathroom')},
   bedroom:{t:'Bedrooms and living rooms',img:'room-hall',d:'The rooms you spend the most time in, made to feel new.',li:['New flooring and refinished hardwood','Paint, trim and doors','Closets and built-ins','Recessed lighting and ceiling fans']},
-  floors:{t:'Floors',img:'hardwood',d:'New floors or the ones you already have, brought back.',li:['Hardwood refinishing','LVP and tile','Stair treads and railings']},
-  finish:{t:'Paint, lighting and trim',img:'room-lights',d:'The finish work that makes a room feel new.',li:['Interior painting','Recessed lighting','Trim and crown molding','Nicotine and odor remediation']},
+  floors:{t:'Floors',img:'hardwood',d:'New floors or the ones you already have, brought back.',li:['Hardwood patching, sanding and refinishing','LVP and tile','Stair treads, risers and quarter round']},
+  finish:{t:'Paint, lighting and trim',img:'room-lights',d:'The finish work that makes a room feel new.',li:['Interior painting','Recessed lighting','Trim and crown molding','Deep cleaning and restoration','Nicotine and odor remediation']},
   sale:{t:'Getting a home ready to sell',img:'ext-hiranch-sign',d:'Our owner is also a licensed real estate agent, so the work is planned around what buyers pay for.',li:['Estate clean-outs','Repairs and refresh before listing','Renovation planning for investors']}
 };
 $('houseExplore').innerHTML=houseSVG('he',true);
@@ -843,9 +844,11 @@ const SHOTS=[
   ['ext-shake-close','Shake siding over brick','Exterior'],['concrete-slab','New concrete slab','Outdoor'],['lvp-bedroom','LVP flooring','Interiors'],
   ['room-hall','Paint, trim and refinished floors','Interiors'],['ext-cape-driveway','Cape exterior refresh','Exterior'],
   /* 'Job' photos are shown only in the before-and-after section */
-  ['em-bsmt-a','East Meadow: finished basement','Interiors'],['deckst-a','New deck stairs','Outdoor'],['bed-hardwood','Bedroom hardwood floor','Interiors'],['entry-a2','Back entry: new door, flooring and grab bar','Interiors'],
+  ['em-bsmt-a','East Meadow: finished basement','Interiors'],['deckst-a','New deck stairs','Outdoor'],['bed-hardwood','Bedroom hardwood, refinished','Interiors'],['oak-liv-a','Living room hardwood, refinished','Interiors'],['oak-base1','Refinished hardwood and new baseboard','Interiors'],['oak-up2','Upstairs hardwood, refinished','Interiors'],['entry-a2','Back entry: new door, flooring and grab bar','Interiors'],
   ['em-closets','East Meadow, during: closets framed and walls patched','Job'],['em-bsmt-b','East Meadow, before: the basement stripped to the framing','Job'],
-  ['oak-living-b','Before: carpet in the living room','Job'],['oak-dining-b','Before: tile in the dining room','Job'],['oak-floor','During: hardwood uncovered under the carpet and tile','Job'],
+  ['oak-liv-b','Before: gold carpet in the living room','Job'],['oak-bed-b','Before: blue carpet in the bedroom','Job'],['oak-d1','During: hardwood patched and filled','Job'],['oak-d2','During: sanded to bare wood','Job'],['oak-qr','After: AZEK quarter round at the base of the stairs','Job'],
+  ['cam-b','Before: the living room','Job'],['cam-a','After: cleaned, primed and painted','Job'],['cam-d','During: floors covered, walls primed','Job'],['cam-kit-b','Before: the kitchen','Job'],['cam-kit-b2','Before: the kitchen from the other side','Job'],['cam-kit-a','After: kitchen cabinets and walls repainted','Job'],
+  ['oak-dining-b','Before: tile in the dining room','Job'],
   ['bathg-b','Before: stall shower and pedestal sink','Job'],['bathg-d1','During: down to the studs, new water lines in','Job'],['bathg-d2','During: shower tile going in','Job'],
   ['deckst-b','Before: weathered deck stairs','Job'],
   ['entry-b','Before: the old back entry floor','Job'],['entry-d1','During: the opening cut back into the concrete','Job'],['entry-d2','During: floor levelled','Job'],['entry-d3','During: new newel post','Job'],['entry-a1','After: back entry with new flooring and railing','Job'],
@@ -867,12 +870,16 @@ const JOBS=[
    li:['New closets framed, hung and trimmed','Walls patched and painted throughout','Recessed lighting in place of old fixtures','Hardwood floors and the staircase refinished','Plank flooring and built-in shelving in the bedroom','Basement finished with new walls, lighting and plank flooring'],
    main:{k:'slide',b:'ba-em-b',a:'ba-em-a',altB:'Before: the room mid-renovation with patched walls, open closet framing, wires hanging from the ceiling and a worn floor',altA:'After: the same room finished with grey walls, new closet doors, recessed lights, white trim and refinished hardwood'},
    minis:[['em-closets','During'],['em-living','After'],['em-stairs','After'],['em-bedroom','After'],['em-bsmt-b','Before'],['em-bsmt-a','After']]},
-  {id:'oak',tab:'Stairs and floors',h:'Carpet up, oak underneath.',
-   p:'The carpet came off the stairs and the living room, and the tile came up in the dining room.',
-   li:['Oak stair treads with painted white risers','AZEK quarter round at the base of the stairs','Hardwood under the carpet and tile uncovered and finished'],
+  {id:'oak',tab:'Stairs and floors',h:'Carpet up, oak brought back.',
+   p:'Carpet came off the stairs, the living room and the bedrooms upstairs, and the tile came up in the dining room. The hardwood underneath was patched, sanded and refinished.',
+   li:['Oak stair treads with painted white risers','AZEK quarter round at the base of the stairs','Hardwood patched, sanded and refinished, upstairs and down','New white baseboard'],
    main:{k:'slide',b:'ba-st-b',a:'ba-st-a',r:'1100/1178',altB:'Before: a staircase covered in worn gold and rust carpet',altA:'After: the same staircase with oak treads and white risers'},
-   minis:[['oak-living-b','Before'],['oak-dining-b','Before'],['oak-floor','During']],
-   note:'The staircase photo was taken before the quarter round went on.'},
+   minis:[['oak-liv-b','Before'],['oak-liv-a','After'],['oak-bed-b','Before'],['bed-hardwood','After'],['oak-dining-b','Before'],['oak-d1','During'],['oak-d2','During'],['oak-qr','After']]},
+  {id:'cam',tab:'Restoration',h:'A tired house, cleaned up and made bright again.',
+   p:'Not every job is a gut renovation. This one was a deep clean and restoration, then primer and fresh paint from the ceilings down.',
+   li:['Deep cleaning and restoration throughout','Walls and ceilings primed and painted','Kitchen cabinets and walls repainted'],
+   main:{k:'duo',b:'cam-b',a:'cam-a'},
+   minis:[['cam-d','During'],['cam-kit-b','Before'],['cam-kit-b2','Before'],['cam-kit-a','After']]},
   {id:'bath',tab:'Bathroom',h:'An old stall shower, rebuilt in tile.',
    li:['Taken down to the studs, with new water lines and shower valve','Large-format tile walls and a mosaic floor','New vanity, mirror and lighting'],
    main:{k:'duo',b:'bathg-b',a:'shower-grey'},
@@ -904,7 +911,7 @@ function jobShow(id){
   const pic=(n,label)=>`<button type="button" data-p="${pos++}" aria-label="${esc(SHOTS[ix(n)][1])}"><img src="${IMG+n}-s.jpg" alt="" loading="lazy"><em>${label}</em></button>`;
   let main='';
   if(m.k==='slide') main=`<div class="cmp" style="--x:50%;aspect-ratio:${m.r||'1/1'}"><img src="${IMG+m.a}.jpg" alt="${esc(m.altA)}"><div class="cmp-top"><img src="${IMG+m.b}.jpg" alt="${esc(m.altB)}"></div><span class="tag l">Before</span><span class="tag r">After</span><i class="cmp-bar" aria-hidden="true"><b></b></i><input class="hp" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after"></div>`;
-  if(m.k==='duo') main=`<div class="duo">${pic(m.b,'Before')}${pic(m.a,'After')}</div>`;
+  if(m.k==='duo') main=`<div class="duo${j.id==='cam'?' wide':''}">${pic(m.b,'Before')}${pic(m.a,'After')}</div>`;
   if(m.k==='clip') main=`<div class="clip"><video muted loop playsinline preload="none" poster="${IMG+m.src}.jpg" aria-label="${esc(m.alt)}"><source src="${IMG+m.src}.mp4" type="video/mp4"></video><em>After</em><button type="button">Play</button></div>`;
   $('job').innerHTML=`<div class="ba"><div>${main}</div><div>${j.town?`<span class="town">${j.town}</span>`:''}<h3>${j.h}</h3>${j.p?`<p class="lede" style="font-size:1.02rem;margin-top:12px">${j.p}</p>`:''}${j.li?`<ul>${j.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="mini">${j.minis.map(x=>pic(x[0],x[1])).join('')}</div>${j.note?`<p class="note">${j.note}</p>`:''}</div></div>`;
   document.querySelectorAll('#jobtabs .chip').forEach(b=>{ const on=b.dataset.job===j.id; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
