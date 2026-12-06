@@ -20,6 +20,17 @@ const TYPES = {
 const clean = (v, max = 500) => (v == null ? "" : String(v)).replace(/[<>]/g, "").trim().slice(0, max);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
+async function fileInPortal(lead) {
+  try {
+    await fetch("https://portal.nxt-gencontracting.com/api/site/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-site-secret": process.env.SITE_LEAD_SECRET },
+      body: JSON.stringify(lead),
+      signal: AbortSignal.timeout(8000),
+    });
+  } catch (e) {}
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const b = req.body || {};
@@ -53,6 +64,8 @@ export default async function handler(req, res) {
     ["Looking for", t.label], ["Message", message], ["Came from", source || "direct"], ["Page", page],
   ].filter(([, v]) => v);
 
+  const portalPlan = b.site === "nxtgen" && b.plan && typeof b.plan === "object" && !!process.env.SITE_LEAD_SECRET;
+  if (portalPlan) rows.push(["Portal", "Review this plan and give them portal access: https://portal.nxt-gencontracting.com/my-side/leads"]);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const html =
     `<div style="font-family:Arial,sans-serif;font-size:15px;color:#111">` +
@@ -78,6 +91,9 @@ export default async function handler(req, res) {
       }),
     });
     if (!r.ok) return res.status(502).json({ error: "Couldn't send right now. Please call or text (631) 316-7922." });
+    // A plan from the NXT-GEN planner is also filed in the portal's Website leads list, where Sean
+    // approves or dismisses it. The email above has already gone, so a failure here loses nothing.
+    if (portalPlan) await fileInPortal({ name, phone, email, message: clean(b.words, 1200), plan: b.plan, photo: pm ? b.photo : null });
     return res.status(200).json({ ok: true });
   } catch (e) {
     return res.status(500).json({ error: "Couldn't send right now. Please call or text (631) 316-7922." });

@@ -821,7 +821,7 @@ function sendPlan(){
   if(!c.ok){ out.innerHTML='<p class="err">Add a phone number or email so we can reach you.</p>'; $('s_contact').focus(); return; }
   const d=PLAN||{};
   const msg='PROJECT PLAN FROM THE WEBSITE PLANNER\n\nIn their words: '+($('p_text').value.trim()||'(photo only)')+'\n\nPlan title: '+(d.title||'')+'\nScope: '+(d.scope||[]).join('; ')+'\nQuestions to ask: '+(d.questions||[]).join('; ')+(d.seen?'\nPhoto notes: '+d.seen:'');
-  sendLead({name:name,phone:c.phone,email:c.email,message:msg.slice(0,1950),photo:P_IMG,website:$('p_web').value,t:Date.now()-(P_T0||Date.now())},out,$('s_send'),'Send my plan to our team');
+  sendLead({name:name,phone:c.phone,email:c.email,message:msg.slice(0,1950),photo:P_IMG,plan:PLAN||null,words:$('p_text').value.trim().slice(0,1200),website:$('p_web').value,t:Date.now()-(P_T0||Date.now())},out,$('s_send'),'Send my plan to our team');
 }
 
 /* ================= portal preview ================= */
