@@ -186,26 +186,111 @@ button,input,textarea,select{font:inherit;color:inherit}
 .phone .job{padding:0 16px 12px}
 .phone .job b{display:block;font-size:1.05rem}
 .phone .job small{color:#98A4B9}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #233049}
-.tabs button{background:none;border:0;padding:11px 4px;color:#98A4B9;font-weight:650;font-size:.9rem;cursor:pointer;border-bottom:2.5px solid transparent}
-.tabs button.on{color:#D9AE55;border-color:#D9AE55}
-.pane{padding:14px 16px 18px;min-height:318px;font-size:.9rem;display:none}
-.pane.on{display:block}
-.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #1B2638}
+.portal{align-items:start}
+.portal>div,.sdemo>div{min-width:0}
+.phone{position:relative}
+.ptabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #233049;scroll-behavior:smooth}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:0 0 auto;background:none;border:0;padding:11px 12px;min-height:44px;color:#98A4B9;font:650 .86rem/1 inherit;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap}
+.ptabs button.on{color:#D9AE55;border-color:#D9AE55}
+.pane{padding:14px 16px 18px;height:430px;overflow-y:auto;font-size:.9rem;display:none;scrollbar-width:thin;scrollbar-color:#233049 transparent}
+.pane.on{display:block;animation:pdin .28s ease both}
+@keyframes pdin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pd-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;font-weight:700;font-size:1rem}
+.pd-h small{font-weight:500;color:#98A4B9;font-size:.78rem}
+.li{display:flex;width:100%;justify-content:space-between;gap:10px;padding:10px 0;border:0;border-bottom:1px solid #1B2638;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.li span:first-child::before{content:"+";display:inline-block;width:16px;color:#D9AE55;font-weight:700}
+.li[aria-expanded=true] span:first-child::before{content:"\2013"}
 .li span:last-child{color:#98A4B9;white-space:nowrap}
+.sub{display:none;margin:0;padding:8px 0 10px 30px;color:#C9D1DD;font-size:.84rem;border-bottom:1px solid #1B2638}
+.sub li{margin:3px 0}
+.li[aria-expanded=true]+.sub{display:block}
+.tot{display:flex;justify-content:space-between;padding:12px 0 2px;font-weight:700}
 .blur{filter:blur(5px);user-select:none}
-.bar{height:8px;border-radius:4px;background:#1B2638;overflow:hidden;margin:8px 0 12px}
-.bar b{display:block;height:100%;width:60%;background:#D9AE55}
-.feed{display:grid;gap:10px}
-.feed figure{margin:0;border:1px solid #233049;border-radius:12px;overflow:hidden}
-.feed img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.feed figcaption{padding:8px 10px;color:#C9D1DD}
-.feed time{display:block;color:#98A4B9;font-size:.78rem}
-.pay{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border:1px solid #233049;border-radius:12px;margin-bottom:8px}
-.pay em{font-style:normal;font-size:.8rem;padding:3px 9px;border-radius:10px;background:#16321F;color:#7FD49B}
+.pd-f{display:grid;gap:6px;margin:10px 0}
+.pd-f label{font-size:.8rem;color:#98A4B9}
+.phone input[type=text],.phone textarea{width:100%;background:#0F1826;border:1px solid #2B3A55;border-radius:10px;color:#E7EBF2;padding:10px 12px;font:inherit;font-size:16px}
+.phone textarea{resize:none;height:64px}
+.pd-ck{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.82rem;color:#C9D1DD;margin:10px 0;cursor:pointer}
+.pd-ck input{width:18px;height:18px;accent-color:#D9AE55;margin-top:2px}
+.pd-ok{border:1px solid #2C5B3B;background:#11261A;color:#9BE0B2;border-radius:12px;padding:12px;margin-top:10px}
+.pd-ok b{color:#fff}
+.pd-ok p{color:#C9D1DD;font-size:.84rem;margin-top:6px}
+.pd-err{color:#F3B1A6;font-size:.82rem;min-height:1.2em;margin-top:6px}
+.sel{border:1px solid #233049;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.sel b{display:block;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.opt{border:1.5px solid #233049;border-radius:10px;background:none;color:#C9D1DD;padding:6px;font:inherit;font-size:.74rem;line-height:1.25;cursor:pointer;text-align:left}
+.opt i{display:block;height:34px;border-radius:6px;margin-bottom:5px;border:1px solid rgba(255,255,255,.12)}
+.opt small{display:block;color:#7FD49B;font-size:.68rem;margin-top:2px}
+.opt small.up{color:#D9AE55}
+.opt[aria-pressed=true]{border-color:#D9AE55;color:#fff}
+.chipst{display:inline-block;margin-top:8px;font-size:.74rem;padding:3px 9px;border-radius:10px;background:#16321F;color:#7FD49B}
+.chipst.up{background:#33291A;color:#D9AE55}
+.chipst.wait{background:#1B2638;color:#98A4B9}
+.bar{height:8px;border-radius:4px;background:#1B2638;overflow:hidden;margin:6px 0 12px}
+.bar b{display:block;height:100%;width:12%;background:#7FD49B;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.days{display:flex;gap:6px;margin-bottom:10px}
+.days button{flex:1;border:1px solid #233049;border-radius:16px;background:none;color:#98A4B9;font:600 .74rem/1 inherit;padding:8px 2px;min-height:34px;cursor:pointer}
+.days button.on{background:#D9AE55;border-color:#D9AE55;color:#1A1405}
+.upd{border:1px solid #233049;border-radius:12px;overflow:hidden}
+.upd img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.upd div{padding:10px 12px}
+.upd time{display:block;color:#98A4B9;font-size:.74rem;letter-spacing:.02em}
+.upd ul{list-style:none;margin:8px 0 0;padding:0;color:#9BE0B2;font-size:.84rem}
+.upd li::before{content:"\2713\00a0\00a0"}
+.thread{display:grid;gap:8px;margin-bottom:10px}
+.bub{max-width:86%;padding:9px 12px;border-radius:14px;background:#1B2638;justify-self:start}
+.bub.me{background:#D9AE55;color:#1A1405;justify-self:end}
+.bub small{display:block;font-size:.7rem;opacity:.75;margin-top:4px}
+.pay{padding:11px 12px;border:1px solid #233049;border-radius:12px;margin-bottom:8px}
+.pay>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pay em{font-style:normal;font-size:.76rem;padding:3px 9px;border-radius:10px;background:#16321F;color:#7FD49B;white-space:nowrap}
 .pay em.due{background:#33291A;color:#D9AE55}
-.pbtn{display:block;width:100%;margin-top:10px;background:#D9AE55;color:#1A1405;border:0;border-radius:10px;padding:11px;font-weight:700;cursor:default}
-.sample{font-size:.76rem;color:#98A4B9;text-align:center;padding:0 16px 14px}
+.pay em.up{background:#1B2638;color:#98A4B9}
+.pay button{background:none;border:0;color:#8FB3FF;font:inherit;font-size:.78rem;padding:6px 0 0;cursor:pointer;text-decoration:underline}
+.rcpt{margin-top:8px;padding:10px;border-radius:8px;background:#F4F1EA;color:#16191D;font-size:.8rem;display:grid;gap:3px}
+.rcpt b{font-size:.86rem}
+.pbtn{display:block;width:100%;margin-top:10px;background:#D9AE55;color:#1A1405;border:0;border-radius:10px;padding:12px;font:700 .92rem/1 inherit;cursor:pointer}
+.pbtn:disabled{opacity:.6;cursor:default}
+.pd-ctl{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;width:min(340px,100%)}
+.pd-ctl button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:20px;padding:9px 14px;min-height:40px;font:600 .86rem/1 inherit;cursor:pointer}
+.pd-ctl button:disabled{opacity:.4;cursor:default}
+.pd-ctl #pd_play{background:var(--gold-solid);border-color:var(--gold-solid);color:var(--gold-ink);flex:1}
+.pd-ctl span{font-size:.82rem;color:var(--muted);min-width:52px;text-align:center}
+.sample{font-size:.78rem;color:var(--muted);text-align:center;margin:10px auto 0;width:min(340px,100%)}
+.pd-steps{list-style:none;margin:22px 0 0;padding:0;counter-reset:pd;border-left:2px solid var(--line)}
+.pd-steps li{counter-increment:pd}
+.pd-steps button{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;margin-left:-2px;padding:9px 0 9px 18px;color:var(--muted);font:inherit;cursor:pointer}
+.pd-steps button b{display:block;font-size:1.02rem;color:inherit;font-weight:650}
+.pd-steps button b::before{content:counter(pd) ". ";font-variant-numeric:tabular-nums}
+.pd-steps button span{display:none;margin-top:3px;color:var(--muted);font-size:.95rem}
+.pd-steps button.on{border-left-color:var(--gold-solid);color:var(--ink)}
+.pd-steps button.on span{display:block}
+.pd-steps button:hover{color:var(--ink)}
+.sdemo{display:grid;grid-template-columns:7fr 4fr;gap:clamp(18px,3vw,44px);align-items:center;margin-top:18px;background:#0E1218;color:#E9EDF1;border-radius:18px;padding:clamp(14px,2.4vw,26px)}
+.sd-frame{position:relative;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.sd-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#E7E9EC;color:#59616A;font-size:.74rem}
+.sd-bar i{width:9px;height:9px;border-radius:50%;background:#C3C8CE}
+.sd-bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sd-frame video{display:block;width:100%;aspect-ratio:1280/760;background:#E3E3DF}
+.sd-frame.m{width:min(300px,100%);margin:0 auto;border:8px solid #07090C;border-radius:30px}
+.sd-frame.m .sd-bar{display:none}
+.sd-frame.m video{aspect-ratio:420/820}
+.sd-prog{height:3px;background:#C3C8CE}
+.sd-prog b{display:block;height:100%;width:0;background:#D9AE55}
+.sd-pp{display:block;margin:12px auto 0;min-width:88px;min-height:40px;padding:8px 16px;border-radius:20px;border:1px solid #3A424D;background:none;color:#E9EDF1;font:600 .86rem/1 inherit;cursor:pointer}
+.sdemo h3{font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.15}
+.sdemo p{color:#B6BEC8;margin-top:10px}
+.sd-ch{list-style:none;margin:16px 0 18px;padding:0;display:grid;gap:4px;counter-reset:sd}
+.sd-ch li{counter-increment:sd}
+.sd-ch button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;min-height:42px;color:#B6BEC8;font:600 .95rem/1.2 inherit;cursor:pointer}
+.sd-ch button::before{content:counter(sd);flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;background:#1E2530;color:#B6BEC8}
+.sd-ch button.on{color:#fff;border-color:#2B323B;background:#161C25}
+.sd-ch button.on::before{background:#D9AE55;color:#1A1405}
+@media(max-width:900px){.sdemo{grid-template-columns:1fr}.pd-steps{display:none}}
+@media(prefers-reduced-motion:reduce){.pane.on{animation:none}.bar b{transition:none}}
+
 .plist{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px}
 .plist li{display:grid;grid-template-columns:28px 1fr;gap:12px}
 .plist svg{width:24px;height:24px;margin-top:2px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -370,7 +455,7 @@ footer a{color:var(--ink)}
     <div class="explore">
       <div>
         <div id="houseExplore"></div>
-        <div class="chips" id="chips" role="group" aria-label="Inside the house"></div>
+        <div class="chips" id="chips" role="group" aria-label="More of what we do"></div>
       </div>
       <aside class="part" id="part" aria-live="polite"></aside>
     </div>
@@ -414,6 +499,25 @@ footer a{color:var(--ink)}
         </a>
       </div>
     </div>
+    <div class="sdemo" id="sdemo">
+      <div><div class="sd-frame" id="sd_frame">
+        <div class="sd-bar" aria-hidden="true"><i></i><i></i><i></i><span>NXT-GEN design studio</span></div>
+        <video id="sd_v" muted loop playsinline preload="none" aria-label="Screen recording of the NXT-GEN design studio: a bathroom is laid out, shown in 3D, restyled with five looks, then given new shower tile and a new vanity"></video>
+        <div class="sd-prog" aria-hidden="true"><b id="sd_p"></b></div>
+      </div><button type="button" class="sd-pp" id="sd_pp">Play</button></div>
+      <div>
+        <h3>Watch a bathroom get designed in 40 seconds.</h3>
+        <p>This is a screen recording of our real design studio, the same one you can open below. Jump to any part.</p>
+        <ol class="sd-ch" id="sd_ch">
+          <li><button type="button">Start with your room size</button></li>
+          <li><button type="button">See it in 3D and look around</button></li>
+          <li><button type="button">Set the layout</button></li>
+          <li><button type="button">Try five complete looks</button></li>
+          <li><button type="button">Change any surface, with real products</button></li>
+        </ol>
+        <a class="btn gold" data-studio href="https://portal.nxt-gencontracting.com/studio/" target="_blank" rel="noopener">Try it yourself</a>
+      </div>
+    </div>
     <div class="concept">
       <div class="cmp" id="cmp" style="--x:50%">
         <img src="/nxtgen/img/concept-b.jpg" alt="Design concept: navy walls, walnut double vanity, brass fixtures and a dark stone floor" loading="lazy">
@@ -436,51 +540,70 @@ footer a{color:var(--ink)}
 <section class="band" id="portal" style="padding-top:0">
   <div class="wrap portal">
     <div>
-      <div class="phone" aria-label="Sample of the client portal">
+      <div class="phone" id="pd" aria-label="Sample of the client portal you can try">
         <header><img src="/nxtgen/img/mark-white.png" alt="NXT-GEN"><span>Client portal</span></header>
         <div class="job"><b>Hall bathroom remodel</b><small>Sample job</small></div>
-        <div class="tabs" role="tablist">
-          <button role="tab" class="on" data-pane="pe">Estimate</button>
-          <button role="tab" data-pane="pp">Progress</button>
-          <button role="tab" data-pane="py">Payments</button>
+        <div class="ptabs" role="tablist" id="pd_tabs">
+          <button role="tab" data-i="0">Estimate</button><button role="tab" data-i="1">Approve</button><button role="tab" data-i="2">Selections</button><button role="tab" data-i="3">Progress</button><button role="tab" data-i="4">Messages</button><button role="tab" data-i="5">Payments</button>
         </div>
-        <div class="pane on" id="pe">
-          <div class="li"><span>Demo and haul away</span><span class="blur">$0,000</span></div>
-          <div class="li"><span>Walk-in shower: pan, tile, glass</span><span class="blur">$0,000</span></div>
-          <div class="li"><span>Vanity, top and faucet</span><span class="blur">$0,000</span></div>
-          <div class="li"><span>Floor tile</span><span class="blur">$0,000</span></div>
-          <div class="li"><span>Lighting and exhaust fan</span><span class="blur">$0,000</span></div>
-          <div class="li"><span>Paint and trim</span><span class="blur">$0,000</span></div>
-          <button class="pbtn" tabindex="-1">Approve and sign</button>
+        <div class="pane" data-pane="0">
+          <div class="pd-h">Estimate <small>Tap a line to see the steps</small></div>
+          <div id="pd_lines"></div>
+          <div class="tot"><span>Total</span><span class="blur">$00,000</span></div>
+          <button class="pbtn" type="button" data-go="1">Review and approve</button>
         </div>
-        <div class="pane" id="pp">
-          <div>Tile is going in <span style="float:right;color:#98A4B9">60%</span></div>
-          <div class="bar"><b></b></div>
-          <div class="feed">
-            <figure><img src="/nxtgen/img/bath-tile-s.jpg" alt="Tiled shower in progress"><figcaption>Shower walls tiled, floor is next<time>Today</time></figcaption></figure>
-            <figure><img src="/nxtgen/img/room-lights-s.jpg" alt="Recessed lights installed"><figcaption>Recessed lights wired and patched<time>Yesterday</time></figcaption></figure>
+        <div class="pane" data-pane="1">
+          <div class="pd-h">Approve your estimate</div>
+          <div id="pd_signform">
+            <div class="pd-f"><label for="pd_name">Type your full name</label><input type="text" id="pd_name" autocomplete="off" maxlength="40" placeholder="Your full name"></div>
+            <label class="pd-ck"><input type="checkbox" id="pd_ack"><span>I approve this estimate and authorize NXT-GEN Contracting to schedule the work.</span></label>
+            <button class="pbtn" type="button" id="pd_sign">Approve estimate</button>
+            <p class="pd-err" id="pd_err" role="status"></p>
           </div>
+          <div class="pd-ok" id="pd_signed" hidden><span>&#10003; Approved by <b id="pd_who"></b> today.</span><p>Your written home improvement agreement comes next, here in the portal, with your right to cancel spelled out. You sign it the same way.</p></div>
         </div>
-        <div class="pane" id="py">
-          <div class="pay"><span>Deposit</span><em>Paid</em></div>
-          <div class="pay"><span>Progress payment, at tile</span><em class="due">Due</em></div>
-          <div class="pay"><span>Final, at walkthrough</span><span style="color:#98A4B9">Upcoming</span></div>
-          <button class="pbtn" tabindex="-1">Pay securely online</button>
-          <p style="color:#98A4B9;font-size:.82rem;margin-top:12px">Every payment gets a numbered receipt you can download any time.</p>
+        <div class="pane" data-pane="2">
+          <div class="pd-h">Your selections <small id="pd_selct">1 of 3 done</small></div>
+          <div id="pd_sels"></div>
         </div>
-        <p class="sample">Sample screen. Amounts are hidden because every job is priced on its own.</p>
+        <div class="pane" data-pane="3">
+          <div class="pd-h">Progress <small id="pd_stepct"></small></div>
+          <div class="bar"><b id="pd_bar"></b></div>
+          <div class="days" id="pd_days"></div>
+          <div class="upd" id="pd_upd"></div>
+        </div>
+        <div class="pane" data-pane="4">
+          <div class="pd-h">Messages</div>
+          <div class="thread" id="pd_thread">
+            <div class="bub me">Can we add a shelf niche in the shower?<small>You</small></div>
+            <div class="bub">Yes. We can frame one in before the tile goes up. We will send it over as a change order for you to approve.<small>NXT-GEN</small></div>
+          </div>
+          <textarea id="pd_msg" maxlength="200" placeholder="Type your message" aria-label="Your message"></textarea>
+          <button class="pbtn" type="button" id="pd_send">Send message</button>
+        </div>
+        <div class="pane" data-pane="5">
+          <div class="pd-h">Payments <small id="pd_paid">1 of 3 paid</small></div>
+          <div id="pd_pays"></div>
+          <button class="pbtn" type="button" id="pd_paybtn">Pay securely online</button>
+          <p style="color:#98A4B9;font-size:.8rem;margin-top:10px">Paying by Zelle, Venmo, check or cash? Those are recorded here with a receipt too.</p>
+        </div>
       </div>
+      <div class="pd-ctl"><button type="button" id="pd_prev" aria-label="Previous step">Back</button><span id="pd_pos" aria-live="polite">1 of 6</span><button type="button" id="pd_next" aria-label="Next step">Next</button><button type="button" id="pd_play">Play the tour</button></div>
+      <p class="sample">This is a sample job. Nothing you tap or type here is sent or saved, and amounts are hidden because every job is priced on its own.</p>
     </div>
     <div>
       <h2>Every client gets the NXT-GEN portal.</h2>
-      <p class="lede">Our state-of-the-art client portal puts your whole job in one place on your phone, from the first estimate to the last receipt. No chasing texts for an update.</p>
-      <ul class="plist">
-        <li><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg><div><b>A line-by-line estimate</b><span>See exactly what is included, then approve and sign from your phone.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><div><b>Photo updates as work gets done</b><span>Watch the job move without driving home to check.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3zM3 11h18"/></svg><div><b>Secure online payments</b><span>Pay each stage online and keep every receipt in one place.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><div><b>No password to remember</b><span>Enter your email and we send you a private sign-in link.</span></div></li>
-      </ul>
-      <div class="row" style="margin-top:26px">
+      <p class="lede">Our state-of-the-art client portal puts your whole job in one place on your phone, from the first estimate to the last receipt. Try it: the phone is live, so tap through a sample job.</p>
+      <ol class="pd-steps" id="pd_steps">
+        <li><button type="button" data-i="0"><b>Read your estimate</b><span>Every line of work is listed, and each one opens to show the steps behind it.</span></button></li>
+        <li><button type="button" data-i="1"><b>Approve and sign</b><span>Type your name to approve. Your written agreement is signed the same way, from your phone.</span></button></li>
+        <li><button type="button" data-i="2"><b>Pick your finishes</b><span>Tile, vanity and fixtures are chosen in the portal. Ask for an upgrade and we price it for your approval first.</span></button></li>
+        <li><button type="button" data-i="3"><b>Watch the work</b><span>Daily updates with photos and the steps finished that day, so you never have to drive home to check.</span></button></li>
+        <li><button type="button" data-i="4"><b>Ask us anything</b><span>Message our team inside your job. The answers stay with the project, not lost in a text thread.</span></button></li>
+        <li><button type="button" data-i="5"><b>Pay and keep every receipt</b><span>Pay each stage online. Every payment gets a numbered receipt you can open any time.</span></button></li>
+      </ol>
+      <p class="note" style="margin-top:16px">No password to remember. Enter your email and we send you a private sign-in link.</p>
+      <div class="row" style="margin-top:20px">
         <a class="btn gold" href="https://portal.nxt-gencontracting.com/login">Sign in to my project</a>
         <a class="btn" href="#start">Start a project</a>
       </div>
@@ -729,13 +852,13 @@ buildTick();
 /* ================= what we build ================= */
 const VAL=(a,b,what)=>`On Long Island, homes with ${what} sold for about ${a}% to ${b}% more than similar homes without. <a href="https://seancasaccio.com/reno" target="_blank" rel="noopener">See the numbers for your town</a>`;
 const PARTS={
-  roof:{t:'Roofing',img:'ext-colonial',d:'New roofs, repairs and everything around them.',li:['Full roof replacement and repairs','Chimney restoration','Gutters','Storm damage repair'],f:VAL('0.7','1.3','a new roof')},
-  siding:{t:'Siding',img:'ext-shake-stone',d:'The biggest change you can make to how a house looks from the street.',li:['Vinyl, shake and fiber cement siding','Stone and brick accents','Trim and caulking','Pressure washing'],f:VAL('1.8','2.7','new siding')},
+  roof:{t:'Roofing',img:'roof-work',d:'New roofs, repairs and everything around them.',li:['Full roof replacement and repairs','Chimney restoration','Gutters','Storm damage repair'],f:VAL('0.7','1.3','a new roof')},
+  siding:{t:'Siding',img:'siding-split',d:'The biggest change you can make to how a house looks from the street.',li:['Vinyl, shake and fiber cement siding','Stone and brick accents','Trim and caulking','Pressure washing'],f:VAL('1.8','2.7','new siding')},
   windows:{t:'Windows and trim',img:'ext-shake-close',d:'Tighter, quieter and better looking.',li:['Replacement windows','Exterior trim and casing','Interior trim and crown molding'],f:VAL('1.1','1.9','new windows')},
   entry:{t:'Front entry and portico',img:'portico',d:'A covered entry changes the whole front of a house.',li:['Porticos and covered entries','Front doors and sidelights','Steps, stairs and railings','Accessible entries and doorways']},
   addition:{t:'Additions and extensions',img:'cape-dormers',d:'More house on the lot you already own.',li:['Home extensions','Dormers and second-story space','Bedroom and living space finishing','Luxury home building and development']},
   electric:{t:'EV chargers and electrical',p:'an EV charger or other electrical work',img:'ev-charger',tall:1,d:'Charge at home. Our electrician runs the circuit, mounts the charger and tests it.',li:['Level 2 EV charger installs','Panel and service upgrades','Recessed lighting and fixtures','New outlets, switches and dedicated circuits'],f:'Most Level 2 chargers need their own 240-volt circuit. We check your panel first and tell you if it has room.'},
-  deck:{t:'Decks',img:'deck-grey',tall:1,d:'Composite or wood, built to be used.',li:['Composite and wood decks','Stairs and railings','Repairs and re-decking']},
+  deck:{t:'Decks',img:'deck',tall:1,d:'Composite or wood, built to be used.',li:['Composite and wood decks','Stairs and railings','Repairs and re-decking']},
   outdoor:{t:'Patios, pavers and landscaping',img:'paver-walk',d:'The part of the house you live in all summer.',li:['Paver patios and walkways','Concrete slabs','Fencing','Plantings and landscaping']},
   basement:{t:'Finished basements',img:'bar',d:'Turn the lower level into space you actually use.',li:['Full basement finishing','Bars and entertainment rooms','LVP flooring, lighting and paint','Leak investigation and repair']},
   kitchen:{t:'Kitchens',img:'kitchen-white',d:'Design yours in our 3D studio, then we price it line by line and build it.',li:['Full kitchen remodels','Cabinets, counters and backsplash','Lighting and layout changes'],f:VAL('2.1','2.6','an updated kitchen')},
@@ -743,12 +866,13 @@ const PARTS={
   bedroom:{t:'Bedrooms and living rooms',img:'room-hall',d:'The rooms you spend the most time in, made to feel new.',li:['New flooring and refinished hardwood','Paint, trim and doors','Closets and built-ins','Recessed lighting and ceiling fans']},
   floors:{t:'Floors',img:'hardwood',d:'New floors or the ones you already have, brought back.',li:['Hardwood patching, sanding and refinishing','LVP and tile','Stair treads, risers and quarter round']},
   finish:{t:'Paint, lighting and trim',img:'room-lights',d:'The finish work that makes a room feel new.',li:['Interior painting','Recessed lighting','Trim and crown molding','Deep cleaning and restoration','Nicotine and odor remediation']},
+  patio:{t:'Patios, concrete and outdoor projects',p:'a patio, concrete or other outdoor project',img:'patio-a',tall:1,d:'The ground work outside the house, done properly from the base up.',li:['Concrete patios and slabs','Paver patios and walkways','Shed pads and sheds','Fencing'],f:'Every slab is formed and reinforced with wire mesh before the concrete is poured.'},
   restore:{t:'Damage repair and restoration',p:'damage repair or restoration work',img:'cam-a',d:'When something goes wrong in a house, we put it back. That includes repair work paid through a homeowner\'s insurance claim.',li:['Fire, smoke and puff-back damage','Water and storm damage','Deep cleaning, sealing, priming and repainting','Insurance repair work, built from your adjuster\'s scope'],f:'We repair the damage and document the work. Your claim itself stays between you and your insurance company.'},
   sale:{t:'Getting a home ready to sell',img:'ext-hiranch-sign',d:'Our owner is also a licensed real estate agent, so the work is planned around what buyers pay for.',li:['Estate clean-outs','Repairs and refresh before listing','Renovation planning for investors']}
 };
 $('houseExplore').innerHTML=houseSVG('he',true);
 const HE=$('he'); prepHouse(HE); paintHouse(HE,1);
-$('chips').innerHTML=[['kitchen','Kitchen'],['bath','Bathroom'],['bedroom','Bedroom'],['floors','Floors'],['finish','Paint, lighting and trim'],['restore','Damage and restoration'],['sale','Ready to sell']].map(c=>`<button class="chip" data-part="${c[0]}">${c[1]}</button>`).join('');
+$('chips').innerHTML=[['kitchen','Kitchen'],['bath','Bathroom'],['bedroom','Bedroom'],['floors','Floors'],['finish','Paint, lighting and trim'],['patio','Patios and concrete'],['restore','Damage and restoration'],['sale','Ready to sell']].map(c=>`<button class="chip" data-part="${c[0]}">${c[1]}</button>`).join('');
 function showPart(k){
   const p=PARTS[k]; if(!p) return;
   document.querySelectorAll('#services [data-part]').forEach(el=>el.classList.toggle('on',el.dataset.part===k));
@@ -835,15 +959,86 @@ function sendPlan(){
 }
 
 /* ================= portal preview ================= */
-document.querySelector('.tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id===b.dataset.pane)); });
+const PD={i:0,auto:null,timers:[],seen:false};
+const PD_LINES=[['Demo and haul away',['Protect floors and the hallway','Remove tub, tile, vanity and toilet','Haul everything away']],['Walk-in shower: pan, tile, glass',['Frame the curb and niche','Waterproof the pan and walls','Set wall and floor tile','Install the glass']],['Vanity, top and faucet',['Set the vanity and top','Connect faucet and drains']],['Floor tile',['Level the floor','Set and grout the tile']],['Lighting and exhaust fan',['Wire the vanity light','Install a quiet exhaust fan']],['Paint and trim',['Patch and prime','Two coats of paint','New baseboard and casing']]];
+const PD_SELS=[['Shower wall tile',[['White subway','#EDEEEA',0],['Marble look','linear-gradient(135deg,#F4F2EE,#D9D6D0 45%,#F4F2EE)',1],['Grey stone','#8E9296',1]],0],['Vanity finish',[['White','#F3F3F1',0],['Navy','#26324A',0],['Walnut','#6B4A32',1]],-1],['Fixture finish',[['Chrome','linear-gradient(135deg,#F2F4F6,#AEB5BC)',0],['Brushed nickel','#B9B4AA',0],['Matte black','#1B1B1C',1]],-1]];
+const PD_DAYS=[['Day 1','bathg-b','Before we start. Walkthrough photos taken and the hallway protected.',['Floors and hallway protected'],1],['Day 2','bathg-d1','Demo is done. Down to the studs with new water lines in.',['Demo and haul away','Rough plumbing'],3],['Day 4','bathg-d2','Shower tile is going up.',['Waterproofing','Shower wall tile'],5],['Final day','shower-grey','Glass is in and the room is cleaned up. Ready for your walkthrough.',['Floor tile','Fixtures and glass','Final clean-up'],8]];
+const PD_PAYS=[['Deposit',1],['Progress payment, at tile',0],['Final, at walkthrough',-1]];
+let pdSel=PD_SELS.map(x=>x[2]), pdDay=0, pdPay=PD_PAYS.map(x=>x[1]), pdOpenR=-1;
+function pdLines(){ $('pd_lines').innerHTML=PD_LINES.map((l,i)=>`<button class="li" type="button" aria-expanded="false"><span>${l[0]}</span><span class="blur">$0,000</span></button><ul class="sub">${l[1].map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''); }
+function pdSels(){ $('pd_sels').innerHTML=PD_SELS.map((c,i)=>{ const ch=pdSel[i], o=ch>=0?c[1][ch]:null;
+  return `<div class="sel"><b>${c[0]}</b><div class="opts">${c[1].map((x,k)=>`<button type="button" class="opt" data-c="${i}" data-o="${k}" aria-pressed="${ch===k}"><i style="background:${x[1]}"></i>${x[0]}<small class="${x[2]?'up':''}">${x[2]?'Upgrade':'Included'}</small></button>`).join('')}</div>${o?`<span class="chipst${o[2]?' up':''}">${o[2]?'Upgrade requested: '+o[0]+'. We price it for your approval.':'Confirmed: '+o[0]}</span>`:'<span class="chipst wait">Waiting for your choice</span>'}</div>`; }).join('');
+  $('pd_selct').textContent=pdSel.filter(x=>x>=0).length+' of 3 done'; }
+function pdDays(){ const d=PD_DAYS[pdDay];
+  $('pd_days').innerHTML=PD_DAYS.map((x,i)=>`<button type="button" data-d="${i}" class="${i===pdDay?'on':''}">${x[0]}</button>`).join('');
+  $('pd_upd').innerHTML=`<img src="${IMG+d[1]}-s.jpg" alt="Job site photo, ${d[0].toLowerCase()}" loading="lazy"><div><time>${d[0]}</time>${d[2]}<ul>${d[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  $('pd_stepct').textContent=d[4]+' of 8 steps done'; $('pd_bar').style.width=(d[4]/8*100)+'%'; }
+function pdPays(){ $('pd_pays').innerHTML=PD_PAYS.map((x,i)=>{ const st=pdPay[i];
+  return `<div class="pay"><div><span>${x[0]}</span><em class="${st===1?'':st===0?'due':'up'}">${st===1?'Paid':st===0?'Due':'Upcoming'}</em></div>${st===1?`<button type="button" data-r="${i}">${pdOpenR===i?'Hide receipt':'View receipt No. '+(1001+i)}</button>${pdOpenR===i?`<div class="rcpt"><b>Receipt No. ${1001+i}</b><span>${x[0]}</span><span>Paid online by card</span><span>Amount <span class="blur">$0,000</span></span></div>`:''}`:''}</div>`; }).join('');
+  const n=pdPay.filter(x=>x===1).length, b=$('pd_paybtn'); $('pd_paid').textContent=n+' of 3 paid';
+  b.disabled=n===3; b.textContent=n===3?'Thank you. You are paid in full.':'Pay securely online'; }
+function pdPayNow(){ const i=pdPay.indexOf(0), b=$('pd_paybtn'); if(i<0||b.disabled) return; b.disabled=true; b.textContent='Processing';
+  PD.timers.push(setTimeout(()=>{ pdPay[i]=1; if(i+1<pdPay.length) pdPay[i+1]=0; pdOpenR=i; pdPays(); },REDUCED?0:800)); }
+function pdSign(name){ const n=(name!=null?name:$('pd_name').value).trim();
+  if(!n){ $('pd_err').textContent='Type your full name to approve.'; $('pd_name').focus(); return; }
+  if(!$('pd_ack').checked){ $('pd_err').textContent='Tick the box to approve.'; return; }
+  $('pd_who').textContent=n; $('pd_signform').hidden=true; $('pd_signed').hidden=false; }
+function pdSend(){ const t=$('pd_msg').value.trim(); if(!t) return; const d=document.createElement('div'); d.className='bub me'; d.textContent=t; const sm=document.createElement('small'); sm.textContent='You, just now'; d.appendChild(sm);
+  $('pd_thread').appendChild(d); $('pd_msg').value=''; const p=$('pd_thread').parentNode; p.scrollTop=p.scrollHeight;
+  if(!$('pd_note')){ const q=document.createElement('p'); q.id='pd_note'; q.style.cssText='color:#98A4B9;font-size:.8rem;margin-top:8px'; q.textContent='In your real portal this goes to our team, and we reply here and by email.'; $('pd_send').after(q); } }
+function pdShow(i){ PD.i=Math.max(0,Math.min(5,i));
+  document.querySelectorAll('#pd .pane').forEach(x=>x.classList.toggle('on',+x.dataset.pane===PD.i));
+  document.querySelectorAll('#pd_tabs button').forEach(x=>{ const on=+x.dataset.i===PD.i; x.classList.toggle('on',on); x.setAttribute('aria-selected',on); if(on){ const t=$('pd_tabs'); t.scrollLeft=x.offsetLeft-(t.clientWidth-x.offsetWidth)/2; } });
+  document.querySelectorAll('#pd_steps button').forEach(x=>x.classList.toggle('on',+x.dataset.i===PD.i));
+  $('pd_pos').textContent=(PD.i+1)+' of 6'; $('pd_prev').disabled=PD.i===0; $('pd_next').disabled=PD.i===5; }
+function pdReset(){ pdSel=PD_SELS.map(x=>x[2]); pdDay=0; pdPay=PD_PAYS.map(x=>x[1]); pdOpenR=-1; $('pd_name').value=''; $('pd_ack').checked=false; $('pd_err').textContent=''; $('pd_signform').hidden=false; $('pd_signed').hidden=true; pdLines(); pdSels(); pdDays(); pdPays(); }
+function pdStop(){ PD.timers.forEach(clearTimeout); PD.timers=[]; if(PD.auto){ PD.auto=false; $('pd_play').textContent='Play the tour'; } }
+const PD_ACT=[ /* what the tour does on each screen: [delay ms, action] */
+  [[1400,()=>{ const b=$('pd_lines').querySelectorAll('.li')[1]; if(b) b.setAttribute('aria-expanded','true'); }]],
+  [[700,()=>{ const n='Your Name'; [...n].forEach((c,k)=>PD.timers.push(setTimeout(()=>{ $('pd_name').value=n.slice(0,k+1); },k*90))); }],[1800,()=>{ $('pd_ack').checked=true; }],[2600,()=>pdSign('Your Name')]],
+  [[1200,()=>{ pdSel[1]=1; pdSels(); }],[2600,()=>{ pdSel[2]=2; pdSels(); }]],
+  [[1300,()=>{ pdDay=1; pdDays(); }],[2700,()=>{ pdDay=2; pdDays(); }],[4100,()=>{ pdDay=3; pdDays(); }]],
+  [],
+  [[1300,pdPayNow],[3400,pdPayNow]] ];
+const PD_LEN=[4200,5200,4600,6200,3800,6200];
+function pdTour(i){ if(!PD.auto) return; pdShow(i); PD_ACT[i].forEach(a=>PD.timers.push(setTimeout(()=>{ if(PD.auto) a[1](); },a[0])));
+  PD.timers.push(setTimeout(()=>{ if(!PD.auto) return; if(i<5) pdTour(i+1); else { PD.auto=false; $('pd_play').textContent='Replay the tour'; } },PD_LEN[i])); }
+function pdPlay(){ pdStop(); pdReset(); PD.auto=true; $('pd_play').textContent='Pause'; pdTour(0); }
+pdReset(); pdShow(0);
+$('pd_play').onclick=()=>{ if(PD.auto) pdStop(); else pdPlay(); };
+$('pd_prev').onclick=()=>{ pdStop(); pdShow(PD.i-1); }; $('pd_next').onclick=()=>{ pdStop(); pdShow(PD.i+1); };
+$('pd_steps').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ pdStop(); pdShow(+b.dataset.i); } });
+$('pd').addEventListener('pointerdown',pdStop); $('pd').addEventListener('keydown',pdStop);
+$('pd').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t) return;
+  if(t.parentNode.id==='pd_tabs') pdShow(+t.dataset.i);
+  else if(t.classList.contains('li')) t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')!=='true');
+  else if(t.dataset.go) pdShow(+t.dataset.go);
+  else if(t.id==='pd_sign') pdSign();
+  else if(t.classList.contains('opt')){ pdSel[+t.dataset.c]=+t.dataset.o; pdSels(); }
+  else if(t.dataset.d){ pdDay=+t.dataset.d; pdDays(); }
+  else if(t.id==='pd_send') pdSend();
+  else if(t.dataset.r){ pdOpenR=pdOpenR===+t.dataset.r?-1:+t.dataset.r; pdPays(); }
+  else if(t.id==='pd_paybtn') pdPayNow(); });
+if('IntersectionObserver' in window&&!REDUCED){ new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting&&!PD.seen){ PD.seen=true; o.disconnect(); pdPlay(); } }),{threshold:.6}).observe($('pd')); }
+
+/* ================= design studio recording ================= */
+(function(){ const v=$('sd_v'), m=matchMedia('(max-width:700px)').matches, src=m?'studio-m':'studio-d', T=m?[0,3.7,10.1,14.1,22.5]:[0,4.2,12.8,17,25.8];
+  if(m) $('sd_frame').classList.add('m'); v.poster=IMG+src+'.jpg'; v.src=IMG+src+'.mp4';
+  const bs=[...$('sd_ch').querySelectorAll('button')], pp=$('sd_pp'); let userPaused=REDUCED;
+  const mark=()=>{ let k=0; T.forEach((t,i)=>{ if(v.currentTime>=t-.05) k=i; }); bs.forEach((b,i)=>b.classList.toggle('on',i===k)); if(v.duration) $('sd_p').style.width=(v.currentTime/v.duration*100)+'%'; };
+  v.addEventListener('timeupdate',mark); mark();
+  const sync=()=>{ pp.textContent=v.paused?'Play':'Pause'; }; v.addEventListener('play',sync); v.addEventListener('pause',sync);
+  pp.onclick=()=>{ if(v.paused){ userPaused=false; v.play().catch(()=>{}); } else { userPaused=true; v.pause(); } };
+  bs.forEach((b,i)=>b.onclick=()=>{ userPaused=false; const go=()=>{ v.currentTime=T[i]+.05; v.play().catch(()=>{}); }; if(v.readyState>=1) go(); else { v.addEventListener('loadedmetadata',go,{once:true}); v.load(); } });
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!userPaused) v.play().catch(()=>{}); } else v.pause(); }),{threshold:.5}).observe(v);
+})();
+
 
 /* ================= recent work ================= */
 const SHOTS=[
   ['ext-shake-stone','Shake siding with a stone base and paver walk','Exterior'],['em-living','East Meadow: recessed lighting, paint and refinished hardwood','Interiors'],['kitchen-white','White shaker kitchen','Interiors'],['bath-shower-tub','Tile shower with glass and a soaking tub','Bathrooms'],
   ['ev-charger','EV charger installed beside the garage','Exterior'],['siding-split','Split-level: shake siding and roof','Exterior'],['bath-marble','Marble-look tile bathroom','Bathrooms'],['portico','New portico and front entry','Exterior'],
-  ['deck-grey','Composite deck stairs with vinyl railings','Outdoor'],['patio-pavers','Paver patio with plantings','Outdoor'],['bar','Basement bar with reclaimed beams','Interiors'],['cape-dormers','Cape exterior with dormers','Exterior'],
+  ['deck-stairs','Composite deck stairs with white risers and vinyl railings','Outdoor'],['patio-pavers','Paver patio with plantings','Outdoor'],['bar','Basement bar with reclaimed beams','Interiors'],['cape-dormers','Cape exterior with dormers','Exterior'],
   ['em-stairs','East Meadow: refinished floors and staircase','Interiors'],['deck','Composite deck with vinyl railings','Outdoor'],['stairs-oak','Stair treads, risers and handrail','Interiors'],['ext-colonial','Siding, stonework and roofing','Exterior'],
   ['sj-floor','St. James: vinyl plank flooring','Interiors'],['shower-grey','Tile shower','Bathrooms'],['bedroom-warm','Bedroom flooring and paint','Interiors'],['siding-colonial','Colonial siding and trim','Exterior'],
   ['em-room','East Meadow: new closets, paint and hardwood','Interiors'],['deck-wood','Wood deck with built-in benches','Outdoor'],['room-lights','Recessed lighting, paint and flooring','Interiors'],['bath-vanity','Double vanity','Bathrooms'],
@@ -851,7 +1046,7 @@ const SHOTS=[
   ['bath-navy','Bathroom vanity, lighting and paint','Bathrooms'],['ext-hiranch-sign','Siding and exterior refresh','Exterior'],['deck-steps','Deck stairs and railing','Outdoor'],
   ['bedroom-grey','Upstairs bedroom: flooring, paint and lighting','Interiors'],['bath-tile','Tiled shower and floor','Bathrooms'],['stairs','Oak stair treads','Interiors'],
   ['office-floor','Plank flooring and paint','Interiors'],['closet','Built-in closet','Interiors'],['lower-level','Lower level: LVP flooring and paint','Interiors'],
-  ['ext-shake-close','Shake siding over brick','Exterior'],['concrete-slab','New concrete slab','Outdoor'],['lvp-bedroom','LVP flooring','Interiors'],
+  ['ext-shake-close','Shake siding over brick','Exterior'],['patio-a','New concrete patio','Outdoor'],['roof-work','Roof replacement under way','Exterior'],['shed-log','Log-sided shed on a gravel base','Outdoor'],['slab-a','Concrete slab, formed and poured','Outdoor'],['ext-beige-deck','Siding and a ground-level deck','Exterior'],['lvp-bedroom','LVP flooring','Interiors'],
   ['room-hall','Paint, trim and refinished floors','Interiors'],['ext-cape-driveway','Cape exterior refresh','Exterior'],
   /* 'Job' photos are shown only in the before-and-after section */
   ['em-bsmt-a','East Meadow: finished basement','Interiors'],['deckst-a','New deck stairs','Outdoor'],['bed-hardwood','Bedroom hardwood, refinished','Interiors'],['oak-liv-a','Living room hardwood, refinished','Interiors'],['oak-base1','Refinished hardwood and new baseboard','Interiors'],['oak-up2','Upstairs hardwood, refinished','Interiors'],['entry-a2','Back entry: new door, flooring and grab bar','Interiors'],
@@ -861,6 +1056,7 @@ const SHOTS=[
   ['oak-dining-b','Before: tile in the dining room','Job'],
   ['bathg-b','Before: stall shower and pedestal sink','Job'],['bathg-d1','During: down to the studs, new water lines in','Job'],['bathg-d2','During: shower tile going in','Job'],
   ['deckst-b','Before: weathered deck stairs','Job'],
+  ['patio-b','Before: forms set and wire mesh laid','Job'],['slab-b','The slab from the other side','Job'],
   ['entry-b','Before: the old back entry floor','Job'],['entry-d1','During: the opening cut back into the concrete','Job'],['entry-d2','During: floor levelled','Job'],['entry-d3','During: new newel post','Job'],['entry-a1','After: back entry with new flooring and railing','Job'],
 ['sj-concrete','St. James, before: bare concrete','Job'],['sj-fireplace','St. James, before: the den with the old floor pulled up','Job']
 ];
@@ -899,6 +1095,11 @@ const JOBS=[
    p:'The old treads were grey, cracked and open underneath. The new stairs have fresh treads and closed, painted risers.',
    main:{k:'clip',src:'deckst',alt:'Short video walking up to the rebuilt deck stairs'},
    minis:[['deckst-b','Before'],['deckst-a','After']]},
+  {id:'patio',tab:'Concrete patio',h:'Bare ground to a finished patio.',
+   p:'The area was dug out and graded, forms were set and wire mesh went down before the pour.',
+   li:['Excavated and graded','Formed and reinforced with wire mesh','Poured and finished with a clean troweled border'],
+   main:{k:'duo',b:'patio-b',a:'patio-a'},
+   minis:[['slab-a','Another slab'],['slab-b','Another slab'],['patio-pavers','Paver patio']]},
   {id:'entry',tab:'Back entry',h:'A back entry rebuilt from the slab up.',
    p:'The old door and frame came out, the opening was cut back into the concrete and the floor was levelled before anything new went in.',
    li:['New door, frame and threshold','Floor levelled and finished in plank flooring','New newel post and railing','Grab bars and a clear landing for the stair lift'],
