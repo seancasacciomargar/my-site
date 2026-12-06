@@ -1029,8 +1029,8 @@ if('IntersectionObserver' in window&&!REDUCED){ new IntersectionObserver((es,o)=
   v.addEventListener('timeupdate',mark); mark();
   const sync=()=>{ pp.textContent=v.paused?'Play':'Pause'; }; v.addEventListener('play',sync); v.addEventListener('pause',sync);
   pp.onclick=()=>{ if(v.paused){ userPaused=false; v.play().catch(()=>{}); } else { userPaused=true; v.pause(); } };
-  bs.forEach((b,i)=>b.onclick=()=>{ userPaused=false; const go=()=>{ v.currentTime=T[i]+.05; v.play().catch(()=>{}); }; if(v.readyState>=1) go(); else { v.addEventListener('loadedmetadata',go,{once:true}); v.load(); } });
-  if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!userPaused) v.play().catch(()=>{}); } else v.pause(); }),{threshold:.5}).observe(v);
+  bs.forEach((b,i)=>b.onclick=()=>{ userPaused=false; const r=v.getBoundingClientRect(); if(r.top<60||r.bottom>innerHeight) $('sd_frame').scrollIntoView({block:'center',behavior:REDUCED?'auto':'smooth'}); const go=()=>{ v.currentTime=T[i]+.05; v.play().catch(()=>{}); }; if(v.readyState>=1) go(); else { v.addEventListener('loadedmetadata',go,{once:true}); v.load(); } });
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!userPaused) v.play().catch(()=>{}); } else v.pause(); }),{threshold:.3}).observe(v);
 })();
 
 
