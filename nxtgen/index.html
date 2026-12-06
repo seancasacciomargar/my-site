@@ -245,6 +245,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .field input,.field textarea{width:100%;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.ck{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.84rem;color:var(--muted);line-height:1.45;cursor:pointer}
+.ck input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--gold-solid)}
 .ok{color:#3E9B62;font-weight:650;margin-top:12px}
 body.night .ok{color:#7FD49B}
 footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--muted);font-size:.9rem}
@@ -741,11 +743,12 @@ const PARTS={
   bedroom:{t:'Bedrooms and living rooms',img:'room-hall',d:'The rooms you spend the most time in, made to feel new.',li:['New flooring and refinished hardwood','Paint, trim and doors','Closets and built-ins','Recessed lighting and ceiling fans']},
   floors:{t:'Floors',img:'hardwood',d:'New floors or the ones you already have, brought back.',li:['Hardwood patching, sanding and refinishing','LVP and tile','Stair treads, risers and quarter round']},
   finish:{t:'Paint, lighting and trim',img:'room-lights',d:'The finish work that makes a room feel new.',li:['Interior painting','Recessed lighting','Trim and crown molding','Deep cleaning and restoration','Nicotine and odor remediation']},
+  restore:{t:'Damage repair and restoration',p:'damage repair or restoration work',img:'cam-a',d:'When something goes wrong in a house, we put it back. That includes repair work paid through a homeowner\'s insurance claim.',li:['Fire, smoke and puff-back damage','Water and storm damage','Deep cleaning, sealing, priming and repainting','Insurance repair work, built from your adjuster\'s scope'],f:'We repair the damage and document the work. Your claim itself stays between you and your insurance company.'},
   sale:{t:'Getting a home ready to sell',img:'ext-hiranch-sign',d:'Our owner is also a licensed real estate agent, so the work is planned around what buyers pay for.',li:['Estate clean-outs','Repairs and refresh before listing','Renovation planning for investors']}
 };
 $('houseExplore').innerHTML=houseSVG('he',true);
 const HE=$('he'); prepHouse(HE); paintHouse(HE,1);
-$('chips').innerHTML=[['kitchen','Kitchen'],['bath','Bathroom'],['bedroom','Bedroom'],['floors','Floors'],['finish','Paint, lighting and trim'],['sale','Ready to sell']].map(c=>`<button class="chip" data-part="${c[0]}">${c[1]}</button>`).join('');
+$('chips').innerHTML=[['kitchen','Kitchen'],['bath','Bathroom'],['bedroom','Bedroom'],['floors','Floors'],['finish','Paint, lighting and trim'],['restore','Damage and restoration'],['sale','Ready to sell']].map(c=>`<button class="chip" data-part="${c[0]}">${c[1]}</button>`).join('');
 function showPart(k){
   const p=PARTS[k]; if(!p) return;
   document.querySelectorAll('#services [data-part]').forEach(el=>el.classList.toggle('on',el.dataset.part===k));
@@ -787,7 +790,9 @@ function renderPlan(d){
     ${d.permits?`<div><h4>Permits</h4><p>${esc(d.permits)}</p></div>`:''}
     <div style="border:1.5px solid var(--gold-solid);border-radius:14px;padding:18px">
       <h4 style="font-size:1.05rem;color:var(--ink)">Send this plan to our team for a real price</h4>
-      <div class="two"><div class="field"><label for="s_name">Your name</label><input id="s_name" autocomplete="name"></div><div class="field"><label for="s_contact">Phone or email</label><input id="s_contact" autocomplete="tel"></div></div>
+      <div class="field"><label for="s_name">Your name</label><input id="s_name" autocomplete="name"></div>
+      <div class="two"><div class="field"><label for="s_phone">Phone</label><input id="s_phone" type="tel" inputmode="tel" autocomplete="tel"></div><div class="field"><label for="s_email">Email</label><input id="s_email" type="email" inputmode="email" autocomplete="email"></div></div>
+      <label class="ck"><input type="checkbox" id="s_sms"><span id="s_sms_t">Text me about my project. Message frequency varies. Message and data rates may apply. Reply STOP to stop texts. Agreeing is not a condition of buying anything.</span></label>
       <div class="row" style="margin-top:14px"><button class="btn gold" id="s_send" type="button" onclick="sendPlan()">Send my plan to our team</button></div>
       <div id="s_out" aria-live="polite"></div>
     </div></div>`;
@@ -816,12 +821,17 @@ async function sendLead(payload,out,btn,label){
   }catch(e){ out.innerHTML='<p class="err">That did not send. Check your connection, or call or text (631) 316-7922.</p>'; btn.disabled=false; btn.textContent=label; return false; }
 }
 function sendPlan(){
-  const name=$('s_name').value.trim(), c=contactParts($('s_contact').value.trim()), out=$('s_out');
+  const name=$('s_name').value.trim(), phone=$('s_phone').value.trim(), email=$('s_email').value.trim(), out=$('s_out');
+  const okPhone=phone.replace(/\D/g,'').length>=10, okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if(!name){ out.innerHTML='<p class="err">Add your name so we know who to call.</p>'; $('s_name').focus(); return; }
-  if(!c.ok){ out.innerHTML='<p class="err">Add a phone number or email so we can reach you.</p>'; $('s_contact').focus(); return; }
+  if(phone&&!okPhone){ out.innerHTML='<p class="err">That phone number looks short. Include the area code.</p>'; $('s_phone').focus(); return; }
+  if(email&&!okEmail){ out.innerHTML='<p class="err">That email does not look right.</p>'; $('s_email').focus(); return; }
+  if(!okPhone&&!okEmail){ out.innerHTML='<p class="err">Add a phone number or an email so we can reach you.</p>'; $('s_phone').focus(); return; }
+  const sms=$('s_sms').checked&&okPhone;
+  const c={phone:okPhone?phone:'',email:okEmail?email:''};
   const d=PLAN||{};
   const msg='PROJECT PLAN FROM THE WEBSITE PLANNER\n\nIn their words: '+($('p_text').value.trim()||'(photo only)')+'\n\nPlan title: '+(d.title||'')+'\nScope: '+(d.scope||[]).join('; ')+'\nQuestions to ask: '+(d.questions||[]).join('; ')+(d.seen?'\nPhoto notes: '+d.seen:'');
-  sendLead({name:name,phone:c.phone,email:c.email,message:msg.slice(0,1950),photo:P_IMG,plan:PLAN||null,words:$('p_text').value.trim().slice(0,1200),website:$('p_web').value,t:Date.now()-(P_T0||Date.now())},out,$('s_send'),'Send my plan to our team');
+  sendLead({name:name,phone:c.phone,email:c.email,message:msg.slice(0,1950),photo:P_IMG,plan:PLAN||null,words:$('p_text').value.trim().slice(0,1200),sms_ok:sms,sms_text:sms?$('s_sms_t').textContent:'',website:$('p_web').value,t:Date.now()-(P_T0||Date.now())},out,$('s_send'),'Send my plan to our team');
 }
 
 /* ================= portal preview ================= */
@@ -878,6 +888,7 @@ const JOBS=[
   {id:'cam',tab:'Restoration',h:'A tired house, cleaned up and made bright again.',
    p:'Not every job is a gut renovation. This one was a deep clean and restoration, then primer and fresh paint from the ceilings down.',
    li:['Deep cleaning and restoration throughout','Walls and ceilings primed and painted','Kitchen cabinets and walls repainted'],
+   note:'We also take on fire, smoke, water and storm damage repairs, including work paid through an insurance claim.',
    main:{k:'duo',b:'cam-b',a:'cam-a'},
    minis:[['cam-d','During'],['cam-kit-b','Before'],['cam-kit-b2','Before'],['cam-kit-a','After']]},
   {id:'bath',tab:'Bathroom',h:'An old stall shower, rebuilt in tile.',

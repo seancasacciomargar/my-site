@@ -64,6 +64,8 @@ export default async function handler(req, res) {
     ["Looking for", t.label], ["Message", message], ["Came from", source || "direct"], ["Page", page],
   ].filter(([, v]) => v);
 
+  const smsOk = b.sms_ok === true && !!phone;
+  if (smsOk) rows.push(["Texts", "They ticked the box: OK to text about their project"]);
   const portalPlan = b.site === "nxtgen" && b.plan && typeof b.plan === "object" && !!process.env.SITE_LEAD_SECRET;
   if (portalPlan) rows.push(["Portal", "Review this plan and give them portal access: https://portal.nxt-gencontracting.com/my-side/leads"]);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
@@ -93,7 +95,7 @@ export default async function handler(req, res) {
     if (!r.ok) return res.status(502).json({ error: "Couldn't send right now. Please call or text (631) 316-7922." });
     // A plan from the NXT-GEN planner is also filed in the portal's Website leads list, where Sean
     // approves or dismisses it. The email above has already gone, so a failure here loses nothing.
-    if (portalPlan) await fileInPortal({ name, phone, email, message: clean(b.words, 1200), plan: b.plan, photo: pm ? b.photo : null });
+    if (portalPlan) await fileInPortal({ name, phone, email, message: clean(b.words, 1200), plan: b.plan, photo: pm ? b.photo : null, sms_ok: smsOk, sms_text: smsOk ? clean(b.sms_text, 400) : "" });
     return res.status(200).json({ ok: true });
   } catch (e) {
     return res.status(500).json({ error: "Couldn't send right now. Please call or text (631) 316-7922." });
