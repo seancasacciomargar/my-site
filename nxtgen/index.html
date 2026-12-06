@@ -277,6 +277,7 @@ footer a{color:var(--ink)}
 .cmp .cmp-bar b::before,.cmp .cmp-bar b::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-5px;border:solid #16191D;border-width:0 0 2.5px 2.5px}
 .cmp .cmp-bar b::before{left:11px;transform:rotate(45deg)} .cmp .cmp-bar b::after{right:11px;transform:rotate(-135deg)}
 .cmp:has(input:focus-visible){outline:3px solid var(--gold-solid);outline-offset:3px}
+@media(min-width:821px){#job{min-height:640px}}
 .ba{display:grid;grid-template-columns:6fr 5fr;gap:clamp(20px,3.4vw,52px);align-items:center;margin-top:clamp(28px,4vw,48px)}
 .ba.flip{grid-template-columns:5fr 6fr}
 .ba .cmp{aspect-ratio:1/1}
@@ -285,13 +286,17 @@ footer a{color:var(--ink)}
 .ba ul{list-style:none;margin-top:14px}
 .ba li{padding:5px 0 5px 22px;position:relative;color:var(--muted)}
 .ba li::before{content:"";position:absolute;left:0;top:14px;width:11px;height:2px;background:var(--gold-solid)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duo button{position:relative;padding:0;border:0;background:none;border-radius:12px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4}
+.duo img{width:100%;height:100%;object-fit:cover}
+.duo em{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:14px;background:rgba(10,12,15,.74);color:#fff;font-size:.8rem;font-weight:600;font-style:normal}
 .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
 .mini.two{grid-template-columns:repeat(2,1fr);max-width:420px}
 .mini button{position:relative;padding:0;border:0;background:none;border-radius:8px;overflow:hidden;cursor:zoom-in;aspect-ratio:1/1}
 .mini.two button{aspect-ratio:3/4}
 .mini img{width:100%;height:100%;object-fit:cover}
 .mini em,.clip em{position:absolute;left:6px;top:6px;padding:3px 8px;border-radius:10px;background:rgba(10,12,15,.74);color:#fff;font-size:.72rem;font-weight:600;font-style:normal}
-.clip{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111}
+.clip{margin:0 auto;position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111}
 .clip video{width:100%;height:100%;object-fit:cover;display:block}
 .clip em{left:12px;top:12px;font-size:.8rem;padding:5px 10px}
 .clip button{position:absolute;right:10px;bottom:10px;min-width:64px;min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.5);background:rgba(10,12,15,.72);color:#fff;font:600 .82rem/1 inherit;cursor:pointer}
@@ -484,41 +489,9 @@ footer a{color:var(--ink)}
 <section class="band" id="ba" style="padding-top:0">
   <div class="wrap">
     <h2>Before and after.</h2>
-    <p class="lede">Real jobs, start to finish. Drag the handle to see where this room started.</p>
-    <div class="ba">
-      <div class="cmp" id="cmp_em" style="--x:50%">
-        <img src="/nxtgen/img/ba-em-a.jpg" alt="After: the same room finished with grey walls, two new closet doors, recessed lights, white trim and refinished hardwood" loading="lazy">
-        <div class="cmp-top"><img src="/nxtgen/img/ba-em-b.jpg" alt="Before: the room mid-renovation with patched walls, open closet framing, wires hanging from the ceiling and a worn floor" loading="lazy"></div>
-        <span class="tag l">Before</span><span class="tag r">After</span>
-        <i class="cmp-bar" aria-hidden="true"><b></b></i>
-        <input class="hp" type="range" min="0" max="100" value="50" aria-label="Slide to compare the room before and after">
-      </div>
-      <div>
-        <span class="town">East Meadow</span>
-        <h3>A whole house, taken apart and put back better.</h3>
-        <ul>
-          <li>New closets framed, hung and trimmed</li>
-          <li>Walls patched and painted throughout</li>
-          <li>Recessed lighting in place of old fixtures</li>
-          <li>Hardwood floors and the staircase refinished</li>
-          <li>Plank flooring and built-in shelving in the bedroom</li>
-        </ul>
-        <div class="mini" id="mini_em"></div>
-      </div>
-    </div>
-    <div class="ba flip">
-      <div>
-        <span class="town">St. James</span>
-        <h3>From a bare concrete slab to a finished floor.</h3>
-        <p class="lede" style="font-size:1.02rem;margin-top:12px">This den was down to concrete. We laid new vinyl plank flooring wall to wall, tight to the hearth and the baseboard heat.</p>
-        <div class="mini two" id="mini_sj"></div>
-      </div>
-      <div class="clip">
-        <video id="sj_v" muted loop playsinline preload="none" poster="/nxtgen/img/sj-floor.jpg" aria-label="Short video of the finished vinyl plank floor in St. James"><source src="/nxtgen/img/sj-floor.mp4" type="video/mp4"></video>
-        <em>After</em>
-        <button type="button" id="sj_b">Play</button>
-      </div>
-    </div>
+    <p class="lede">Six real jobs, start to finish. Pick one.</p>
+    <div class="chips" id="jobtabs" role="group" aria-label="Choose a job" style="margin-top:20px"></div>
+    <div id="job" aria-live="polite"></div>
   </div>
 </section>
 
@@ -869,8 +842,14 @@ const SHOTS=[
   ['office-floor','Plank flooring and paint','Interiors'],['closet','Built-in closet','Interiors'],['lower-level','Lower level: LVP flooring and paint','Interiors'],
   ['ext-shake-close','Shake siding over brick','Exterior'],['concrete-slab','New concrete slab','Outdoor'],['lvp-bedroom','LVP flooring','Interiors'],
   ['room-hall','Paint, trim and refinished floors','Interiors'],['ext-cape-driveway','Cape exterior refresh','Exterior'],
-  /* shown only in the before-and-after section */
-  ['em-closets','East Meadow, during: closets framed and walls patched','Job'],['sj-concrete','St. James, before: bare concrete','Job'],['sj-fireplace','St. James, before: the den with the old floor pulled up','Job']
+  /* 'Job' photos are shown only in the before-and-after section */
+  ['em-bsmt-a','East Meadow: finished basement','Interiors'],['deckst-a','New deck stairs','Outdoor'],['bed-hardwood','Bedroom hardwood floor','Interiors'],['entry-a2','Back entry: new door, flooring and grab bar','Interiors'],
+  ['em-closets','East Meadow, during: closets framed and walls patched','Job'],['em-bsmt-b','East Meadow, before: the basement stripped to the framing','Job'],
+  ['oak-living-b','Before: carpet in the living room','Job'],['oak-dining-b','Before: tile in the dining room','Job'],['oak-floor','During: hardwood uncovered under the carpet and tile','Job'],
+  ['bathg-b','Before: stall shower and pedestal sink','Job'],['bathg-d1','During: down to the studs, new water lines in','Job'],['bathg-d2','During: shower tile going in','Job'],
+  ['deckst-b','Before: weathered deck stairs','Job'],
+  ['entry-b','Before: the old back entry floor','Job'],['entry-d1','During: the opening cut back into the concrete','Job'],['entry-d2','During: floor levelled','Job'],['entry-d3','During: new newel post','Job'],['entry-a1','After: back entry with new flooring and railing','Job'],
+['sj-concrete','St. James, before: bare concrete','Job'],['sj-fireplace','St. James, before: the den with the old floor pulled up','Job']
 ];
 $('filters').innerHTML=['All','Exterior','Bathrooms','Interiors','Outdoor'].map((c,i)=>`<button class="chip${i?'':' on'}" data-cat="${c}">${c}</button>`).join('');
 $('grid').innerHTML=SHOTS.map((s,i)=>s[2]==='Job'?'':`<button class="shot" data-i="${i}" data-cat="${s[2]}"><img src="${IMG+s[0]}-s.jpg" alt="${esc(s[1])}" loading="lazy"><span>${esc(s[1])}</span></button>`).join('');
@@ -882,12 +861,61 @@ const lbVisible=()=>LBL||[...document.querySelectorAll('.shot:not(.hide)')].map(
 function lbShow(i,list){ if(list!==undefined) LBL=list; LB=i; $('lb_i').src=IMG+SHOTS[i][0]+'.jpg'; $('lb_i').alt=SHOTS[i][1]; $('lb_c').textContent=SHOTS[i][1]; $('lb').classList.add('on'); $('lb_x').focus(); }
 function lbStep(d){ const v=lbVisible(); lbShow(v[(v.indexOf(LB)+d+v.length)%v.length]); }
 $('grid').addEventListener('click',e=>{ const b=e.target.closest('.shot'); if(b) lbShow(+b.dataset.i,null); });
-/* small photo strips in the before-and-after section open the same viewer */
-function mini(id,items){ const idx=items.map(m=>SHOTS.findIndex(s=>s[0]===m[0]));
-  $(id).innerHTML=items.map((m,j)=>`<button type="button" data-j="${j}" aria-label="${esc(SHOTS[idx[j]][1])}"><img src="${IMG+m[0]}-s.jpg" alt="" loading="lazy"><em>${m[1]}</em></button>`).join('');
-  $(id).addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) lbShow(idx[+b.dataset.j],idx); }); }
-mini('mini_em',[['em-closets','During'],['em-living','After'],['em-stairs','After'],['em-bedroom','After']]);
-mini('mini_sj',[['sj-concrete','Before'],['sj-fireplace','Before']]);
+/* ================= before and after: one job at a time ================= */
+const JOBS=[
+  {id:'em',tab:'Whole house',town:'East Meadow',h:'A whole house, taken apart and put back better.',
+   li:['New closets framed, hung and trimmed','Walls patched and painted throughout','Recessed lighting in place of old fixtures','Hardwood floors and the staircase refinished','Plank flooring and built-in shelving in the bedroom','Basement finished with new walls, lighting and plank flooring'],
+   main:{k:'slide',b:'ba-em-b',a:'ba-em-a',altB:'Before: the room mid-renovation with patched walls, open closet framing, wires hanging from the ceiling and a worn floor',altA:'After: the same room finished with grey walls, new closet doors, recessed lights, white trim and refinished hardwood'},
+   minis:[['em-closets','During'],['em-living','After'],['em-stairs','After'],['em-bedroom','After'],['em-bsmt-b','Before'],['em-bsmt-a','After']]},
+  {id:'oak',tab:'Stairs and floors',h:'Carpet up, oak underneath.',
+   p:'The carpet came off the stairs and the living room, and the tile came up in the dining room.',
+   li:['Oak stair treads with painted white risers','AZEK quarter round at the base of the stairs','Hardwood under the carpet and tile uncovered and finished'],
+   main:{k:'slide',b:'ba-st-b',a:'ba-st-a',r:'1100/1178',altB:'Before: a staircase covered in worn gold and rust carpet',altA:'After: the same staircase with oak treads and white risers'},
+   minis:[['oak-living-b','Before'],['oak-dining-b','Before'],['oak-floor','During']],
+   note:'The staircase photo was taken before the quarter round went on.'},
+  {id:'bath',tab:'Bathroom',h:'An old stall shower, rebuilt in tile.',
+   li:['Taken down to the studs, with new water lines and shower valve','Large-format tile walls and a mosaic floor','New vanity, mirror and lighting'],
+   main:{k:'duo',b:'bathg-b',a:'shower-grey'},
+   minis:[['bathg-d1','During'],['bathg-d2','During'],['bath-navy','After']]},
+  {id:'deck',tab:'Deck stairs',h:'Weathered deck stairs, rebuilt.',
+   p:'The old treads were grey, cracked and open underneath. The new stairs have fresh treads and closed, painted risers.',
+   main:{k:'clip',src:'deckst',alt:'Short video walking up to the rebuilt deck stairs'},
+   minis:[['deckst-b','Before'],['deckst-a','After']]},
+  {id:'entry',tab:'Back entry',h:'A back entry rebuilt from the slab up.',
+   p:'The old door and frame came out, the opening was cut back into the concrete and the floor was levelled before anything new went in.',
+   li:['New door, frame and threshold','Floor levelled and finished in plank flooring','New newel post and railing','Grab bars and a clear landing for the stair lift'],
+   main:{k:'duo',b:'entry-b',a:'entry-a1'},
+   minis:[['entry-d1','During'],['entry-d2','During'],['entry-d3','During'],['entry-a2','After']]},
+  {id:'sj',tab:'Den floor',town:'St. James',h:'From a bare concrete slab to a finished floor.',
+   p:'This den was down to concrete. We laid new vinyl plank flooring wall to wall, tight to the hearth and the baseboard heat.',
+   main:{k:'clip',src:'sj-floor',alt:'Short video of the finished vinyl plank floor in St. James'},
+   minis:[['sj-concrete','Before'],['sj-fireplace','Before']]}
+];
+let JOBLIST=[], jobIO=null;
+function clipBind(root){ const v=root.querySelector('video'), b=root.querySelector('button'); let userPaused=REDUCED;
+  const sync=()=>{ b.textContent=v.paused?'Play':'Pause'; };
+  v.addEventListener('play',sync); v.addEventListener('pause',sync);
+  b.onclick=()=>{ if(v.paused){ userPaused=false; v.play().catch(()=>{}); } else { userPaused=true; v.pause(); } };
+  if('IntersectionObserver' in window){ jobIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!userPaused) v.play().catch(()=>{}); } else v.pause(); }),{threshold:.5}); jobIO.observe(v); } }
+function jobShow(id){
+  const j=JOBS.find(x=>x.id===id)||JOBS[0], m=j.main, ix=n=>SHOTS.findIndex(s=>s[0]===n);
+  JOBLIST=[...(m.k==='duo'?[m.b,m.a]:[]),...j.minis.map(x=>x[0])].map(ix);
+  let pos=0;
+  const pic=(n,label)=>`<button type="button" data-p="${pos++}" aria-label="${esc(SHOTS[ix(n)][1])}"><img src="${IMG+n}-s.jpg" alt="" loading="lazy"><em>${label}</em></button>`;
+  let main='';
+  if(m.k==='slide') main=`<div class="cmp" style="--x:50%;aspect-ratio:${m.r||'1/1'}"><img src="${IMG+m.a}.jpg" alt="${esc(m.altA)}"><div class="cmp-top"><img src="${IMG+m.b}.jpg" alt="${esc(m.altB)}"></div><span class="tag l">Before</span><span class="tag r">After</span><i class="cmp-bar" aria-hidden="true"><b></b></i><input class="hp" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after"></div>`;
+  if(m.k==='duo') main=`<div class="duo">${pic(m.b,'Before')}${pic(m.a,'After')}</div>`;
+  if(m.k==='clip') main=`<div class="clip"><video muted loop playsinline preload="none" poster="${IMG+m.src}.jpg" aria-label="${esc(m.alt)}"><source src="${IMG+m.src}.mp4" type="video/mp4"></video><em>After</em><button type="button">Play</button></div>`;
+  $('job').innerHTML=`<div class="ba"><div>${main}</div><div>${j.town?`<span class="town">${j.town}</span>`:''}<h3>${j.h}</h3>${j.p?`<p class="lede" style="font-size:1.02rem;margin-top:12px">${j.p}</p>`:''}${j.li?`<ul>${j.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="mini">${j.minis.map(x=>pic(x[0],x[1])).join('')}</div>${j.note?`<p class="note">${j.note}</p>`:''}</div></div>`;
+  document.querySelectorAll('#jobtabs .chip').forEach(b=>{ const on=b.dataset.job===j.id; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  if(jobIO){ jobIO.disconnect(); jobIO=null; }
+  const c=$('job').querySelector('.cmp'); if(c) cmpBind(c);
+  const cl=$('job').querySelector('.clip'); if(cl) clipBind(cl);
+}
+$('jobtabs').innerHTML=JOBS.map(j=>`<button class="chip" data-job="${j.id}">${j.tab}</button>`).join('');
+$('jobtabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) jobShow(b.dataset.job); });
+$('job').addEventListener('click',e=>{ const b=e.target.closest('button[data-p]'); if(b) lbShow(JOBLIST[+b.dataset.p],JOBLIST); });
+jobShow('em');
 $('lb_x').onclick=()=>$('lb').classList.remove('on'); $('lb_p').onclick=()=>lbStep(-1); $('lb_n').onclick=()=>lbStep(1);
 $('lb').addEventListener('click',e=>{ if(e.target===$('lb')) $('lb').classList.remove('on'); });
 addEventListener('keydown',e=>{ if(!$('lb').classList.contains('on')) return; if(e.key==='Escape') $('lb').classList.remove('on'); if(e.key==='ArrowLeft') lbStep(-1); if(e.key==='ArrowRight') lbStep(1); });
@@ -904,22 +932,15 @@ $('cform').addEventListener('submit',async e=>{
 });
 
 /* ================= drag sliders (design concepts, before and after) ================= */
-document.querySelectorAll('.cmp').forEach(c=>{ const r=c.querySelector('input[type=range]'); let drag=false;
+function cmpBind(c){ const r=c.querySelector('input[type=range]'); let drag=false;
   const set=v=>{ v=Math.max(2,Math.min(98,v)); c.style.setProperty('--x',v+'%'); r.value=v; };
   const at=e=>{ const b=c.getBoundingClientRect(); set((e.clientX-b.left)/b.width*100); };
   c.addEventListener('pointerdown',e=>{ drag=true; try{c.setPointerCapture(e.pointerId)}catch(_){ } at(e); });
   c.addEventListener('pointermove',e=>{ if(drag) at(e); });
   ['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>{ drag=false; }));
   r.addEventListener('input',()=>set(+r.value));
-});
-
-/* ================= St. James floor clip: plays while on screen, with a pause button ================= */
-(function(){ const v=$('sj_v'), b=$('sj_b'); let userPaused=REDUCED;
-  const sync=()=>{ b.textContent=v.paused?'Play':'Pause'; };
-  v.addEventListener('play',sync); v.addEventListener('pause',sync);
-  b.onclick=()=>{ if(v.paused){ userPaused=false; v.play().catch(()=>{}); } else { userPaused=true; v.pause(); } };
-  if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!userPaused) v.play().catch(()=>{}); } else v.pause(); }),{threshold:.5}).observe(v);
-})();
+}
+cmpBind($('cmp'));
 
 /* ================= design studio, opened inside the page ================= */
 const STUDIO_URL='https://portal.nxt-gencontracting.com/studio/';

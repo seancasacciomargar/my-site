@@ -3,6 +3,8 @@
 // long-term rent estimate from RentCast, then asks Claude to write a
 // personalized comparison. Needs RENTCAST_API_KEY and ANTHROPIC_API_KEY in Vercel.
 
+import { blocked } from "./_guard.js";
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
 
@@ -12,6 +14,8 @@ export default async function handler(req, res) {
   if (addr.length < 10 || addr.length > 200 || !/[0-9]/.test(addr) || !/[a-z]{3,}/i.test(addr)) {
     return res.status(400).json({ error: "Enter a full street address" });
   }
+
+  if (await blocked(req, res, "rentcast", 2)) return;
 
   const rc = { "X-Api-Key": process.env.RENTCAST_API_KEY, Accept: "application/json" };
 

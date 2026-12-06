@@ -2,9 +2,9 @@
 // NXT-GEN project planner. A homeowner describes a project (and can add one photo);
 // Claude drafts a first scope of work, questions and permit notes as JSON.
 // It never gives prices or schedules. Needs ANTHROPIC_API_KEY in Vercel.
-// PLANNER_DB_URL and PLANNER_DB_KEY (optional) point at a counter that caps plans per day.
+// Daily caps and the own-pages-only check live in _guard.js.
 
-const ALLOWED_HOSTS = /(^|\.)seancasaccio\.com$|(^|\.)nxt-gencontracting\.com$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/;
+import { blocked } from "./_guard.js";
 
 const SYSTEM = `You are the project planner on the website of NXT-GEN Contracting, a licensed home improvement contractor on Long Island, New York (Suffolk and Nassau counties). The NXT-GEN team reviews every plan and gives all pricing after seeing the job. Refer to the company as NXT-GEN or "our team", never by a person's name.
 
@@ -28,27 +28,8 @@ Rules:
 - If the request is not about a home building, repair, remodeling or outdoor project, reply with exactly {"off_topic": true}.
 - Plain words a homeowner uses. Sentence case. No exclamation marks.`;
 
-// One shared counter for every visitor. Returns false once today's allowance is used.
-// If the counter cannot be reached the planner still works; the per-device limit still applies.
-async function underDailyCap() {
-  const url = process.env.PLANNER_DB_URL, key = process.env.PLANNER_DB_KEY;
-  if (!url || !key) return true;
-  try {
-    const r = await fetch(url + "/rest/v1/rpc/nxt_planner_take", {
-      method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: "{}", signal: AbortSignal.timeout(2500),
-    });
-    if (!r.ok) return true;
-    return (await r.json()) !== false;
-  } catch (e) { return true; }
-}
-
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
-
-  // Only our own pages may use the planner.
-  let host = "";
-  try { host = new URL(req.headers.origin || req.headers.referer || "").hostname; } catch (e) {}
-  if (!ALLOWED_HOSTS.test(host)) return res.status(403).json({ error: "Not allowed" });
 
   const b = req.body || {};
   // Spam traps: hidden field filled in, or sent faster than a person can type.
@@ -60,7 +41,7 @@ export default async function handler(req, res) {
   if (image && (!m || image.length > 2800000)) return res.status(400).json({ error: "That photo is too large. Try a smaller one." });
   if (text.length < 15 && !m) return res.status(400).json({ error: "Write a sentence or two about the project, or add a photo." });
 
-  if (!(await underDailyCap())) return res.status(429).json({ error: "The planner has reached its limit for today. Call or text (631) 316-7922 and our team will plan it with you." });
+  if (await blocked(req, res, "planner")) return;
 
   const content = [];
   if (m) content.push({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: m[1] } });

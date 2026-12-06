@@ -4,6 +4,8 @@
 // On Vercel, any file inside an "api" folder automatically becomes a live URL:
 //   https://yourdomain.com/api/value?address=...
 
+import { blocked } from "./_guard.js";
+
 export default async function handler(req, res) {
   const address = (req.query.address || "").toString().trim();
   // Must look like a street address (has a house number and a few words).
@@ -11,6 +13,8 @@ export default async function handler(req, res) {
   if (address.length < 10 || address.length > 200 || !/[0-9]/.test(address) || !/[a-z]{3,}/i.test(address)) {
     return res.status(400).json({ error: "Enter a full street address" });
   }
+
+  if (await blocked(req, res, "rentcast")) return;
 
   try {
     // Calls RentCast's AVM value endpoint. Your key is read from a SECRET

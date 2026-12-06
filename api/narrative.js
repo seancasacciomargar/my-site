@@ -3,6 +3,8 @@
 // personalized market analysis for the homeowner. Runs on YOUR server so your
 // Anthropic API key stays secret (set ANTHROPIC_API_KEY in Vercel settings).
 
+import { blocked } from "./_guard.js";
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "POST only" });
@@ -14,6 +16,8 @@ export default async function handler(req, res) {
   if (!address || !price) {
     return res.status(400).json({ error: "address and price required" });
   }
+
+  if (await blocked(req, res, "ai")) return;
 
   // Keep only what the model needs from the comps (max 6)
   const comps = (comparables || []).slice(0, 6).map((c) => ({

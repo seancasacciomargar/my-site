@@ -3,6 +3,8 @@
 // using RentCast's market-statistics endpoint. Only called when a visitor types
 // a ZIP (never on page load), and cached 7 days per ZIP at the CDN.
 
+import { blocked } from "./_guard.js";
+
 export default async function handler(req, res) {
   const zip = (req.query.zip || "").toString().trim();
   // Only real New York ZIPs (10000-14999). Anything else never reaches RentCast.
@@ -10,6 +12,8 @@ export default async function handler(req, res) {
     res.setHeader("Cache-Control", "s-maxage=2592000");
     return res.status(400).json({ error: "Enter a 5-digit New York ZIP" });
   }
+
+  if (await blocked(req, res, "rentcast")) return;
 
   try {
     const r = await fetch(

@@ -3,6 +3,8 @@
 // Real estate leads go to his Margar email, construction leads to his Gmail.
 // Needs RESEND_API_KEY in Vercel (send-only key for nxt-gencontracting.com).
 
+import { blocked } from "./_guard.js";
+
 const TO_REAL_ESTATE = "seancasaccio@margarrealty.com";
 const TO_CONSTRUCTION = "seancasaccio@gmail.com";
 const FROM = "Website Leads <leads@nxt-gencontracting.com>";
@@ -24,6 +26,9 @@ export default async function handler(req, res) {
 
   // Spam traps: hidden field filled in, or form sent faster than a person can type.
   if (b.website || (Number(b.t) && Number(b.t) < 2500)) return res.status(200).json({ ok: true });
+
+  // Stops a flood of form posts from filling the inbox or using up the email allowance.
+  if (await blocked(req, res, "lead")) return;
 
   const name = clean(b.name, 120);
   const phone = clean(b.phone, 40);

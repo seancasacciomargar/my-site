@@ -2,6 +2,8 @@
 // Takes the homeowner's selected renovations + home value and asks Claude to
 // write a short personalized renovation strategy. Needs ANTHROPIC_API_KEY in Vercel.
 
+import { blocked } from "./_guard.js";
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
 
@@ -9,6 +11,8 @@ export default async function handler(req, res) {
   if (!baseValue || !projects || !projects.length) {
     return res.status(400).json({ error: "baseValue and projects required" });
   }
+
+  if (await blocked(req, res, "ai")) return;
 
   const prompt = `You are writing a short renovation strategy for a homeowner on the website of Sean Casaccio, a Long Island real estate salesperson who is ALSO a licensed home improvement contractor (his crew does the work).
 
