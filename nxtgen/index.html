@@ -625,7 +625,7 @@ footer a{color:var(--ink)}
 <section class="band" id="ba" style="padding-top:0">
   <div class="wrap">
     <h2>Before and after.</h2>
-    <p class="lede">Eight real jobs, start to finish. Pick one.</p>
+    <p class="lede">Nine real jobs, start to finish. Pick one.</p>
     <div class="chips" id="jobtabs" role="group" aria-label="Choose a job" style="margin-top:20px"></div>
     <div id="job" aria-live="polite"></div>
   </div>
@@ -1050,7 +1050,7 @@ if('IntersectionObserver' in window&&!REDUCED){ new IntersectionObserver((es,o)=
 const SHOTS=[
   ['ext-shake-stone','Shake siding with a stone base and paver walk','Exterior'],['em-living','East Meadow: recessed lighting, paint and refinished hardwood','Interiors'],['kitchen-white','White shaker kitchen','Interiors'],['bath-shower-tub','Tile shower with glass and a soaking tub','Bathrooms'],
   ['ev-charger','EV charger installed beside the garage','Exterior'],['siding-split','Split-level: shake siding and roof','Exterior'],['bath-marble','Marble-look tile bathroom','Bathrooms'],['portico','New portico and front entry','Exterior'],
-  ['deck-stairs','Composite deck stairs with white risers and vinyl railings','Outdoor'],['patio-pavers','Paver patio with plantings','Outdoor'],['bar','Basement bar with reclaimed beams','Interiors'],['cape-dormers','Cape exterior with dormers','Exterior'],
+  ['deck-stairs','Composite deck stairs with white risers and vinyl railings','Outdoor'],['deck-stairs-side','Second set of stairs on the same deck','Outdoor'],['sid-close','New shake siding and window trim','Exterior'],['patio-pavers','Paver patio with plantings','Outdoor'],['bar','Basement bar with reclaimed beams','Interiors'],['cape-dormers','Cape exterior with dormers','Exterior'],
   ['em-stairs','East Meadow: refinished floors and staircase','Interiors'],['deck','Composite deck with vinyl railings','Outdoor'],['stairs-oak','Stair treads, risers and handrail','Interiors'],['ext-colonial','Siding, stonework and roofing','Exterior'],
   ['sj-floor','St. James: vinyl plank flooring','Interiors'],['shower-grey','Tile shower','Bathrooms'],['bedroom-warm','Bedroom flooring and paint','Interiors'],['siding-colonial','Colonial siding and trim','Exterior'],
   ['em-room','East Meadow: new closets, paint and hardwood','Interiors'],['deck-wood','Wood deck with built-in benches','Outdoor'],['room-lights','Recessed lighting, paint and flooring','Interiors'],['bath-vanity','Double vanity','Bathrooms'],
@@ -1068,6 +1068,7 @@ const SHOTS=[
   ['oak-dining-b','Before: tile in the dining room','Job'],
   ['bathg-b','Before: stall shower and pedestal sink','Job'],['bathg-d1','During: down to the studs, new water lines in','Job'],['bathg-d2','During: shower tile going in','Job'],
   ['deckst-b','Before: weathered deck stairs','Job'],
+  ['sid-strip1','Before: the old siding coming off','Job'],['sid-rot1','Rotted wood found behind the old siding','Job'],['sid-rot2','Rotted wood found behind the old siding','Job'],['sid-strip2','During: the side wall stripped','Job'],
   ['patio-b','Before: forms set and wire mesh laid','Job'],['slab-b','The slab from the other side','Job'],
   ['entry-b','Before: the old back entry floor','Job'],['entry-d1','During: the opening cut back into the concrete','Job'],['entry-d2','During: floor levelled','Job'],['entry-d3','During: new newel post','Job'],['entry-a1','After: back entry with new flooring and railing','Job'],
 ['sj-concrete','St. James, before: bare concrete','Job'],['sj-fireplace','St. James, before: the den with the old floor pulled up','Job']
@@ -1107,6 +1108,11 @@ const JOBS=[
    p:'The old treads were grey, cracked and open underneath. The new stairs have fresh treads and closed, painted risers.',
    main:{k:'clip',src:'deckst',alt:'Short video walking up to the rebuilt deck stairs'},
    minis:[['deckst-b','Before'],['deckst-a','After']]},
+  {id:'siding',tab:'Siding and rot repair',h:'Old siding off, rot repaired, new shake on.',
+   p:'When the old siding came off, the wood below a window was rotted through. We cut it out and reframed it before the new siding and trim went on. The roof was replaced on the same job.',
+   li:['Old siding stripped off','Rotted framing cut out and rebuilt','New shake siding with white window trim','New roof'],
+   main:{k:'duo',b:'sid-strip1',a:'sid-close'},
+   minis:[['sid-rot1','Rot found'],['sid-rot2','Rot found'],['sid-strip2','During'],['siding-split','After']]},
   {id:'patio',tab:'Concrete patio',h:'Bare ground to a finished patio.',
    p:'The site was excavated and graded, formed, and reinforced with welded wire mesh ahead of the pour. The slab was screeded and floated, then given a broom finish inside a hand-troweled border.',
    li:['Excavation and grading','Formwork and welded wire mesh reinforcement','Concrete placed, screeded and floated','Broom finish with a hand-troweled border'],
