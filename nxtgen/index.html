@@ -13,6 +13,13 @@
 <meta property="og:url" content="https://nxt-gencontracting.com/">
 <meta property="og:image" content="https://nxt-gencontracting.com/nxtgen/img/flip-aerial-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+// Visitor analytics (Vercel Web Analytics). This page shares a project with the real estate site,
+// so its views are recorded under /nxtgen/... to keep the two sites' numbers apart.
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+window.va('beforeSend',function(e){try{var u=new URL(e.url);if(u.pathname.indexOf('/nxtgen')!==0){u.pathname='/nxtgen'+(u.pathname==='/'?'':u.pathname);}e.url=u.toString();}catch(_){}return e;});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"NXT-GEN Contracting INC","url":"https://nxt-gencontracting.com/","telephone":"+1-631-316-7922","image":"https://nxt-gencontracting.com/nxtgen/img/flip-aerial-1.jpg","address":{"@type":"PostalAddress","addressLocality":"Bellport","addressRegion":"NY","addressCountry":"US"},"areaServed":["Suffolk County, NY","Nassau County, NY"]}</script>
 <meta name="theme-color" content="#EDF0EE">
 <link rel="icon" href="/nxtgen/img/mark-ink.png">
@@ -147,6 +154,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{min-height:42px;padding:0 15px;border-radius:21px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:600;font-size:.93rem}
 .chip:hover{border-color:var(--ink)} .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* Outside parts are tappable on the drawing on big screens; on phones the drawing is too small to tap, so they get buttons too. */
+.chip.ext{display:none}
+@media(max-width:900px){.chip.ext{display:inline-flex;align-items:center}}
 .part{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:sticky;top:84px}
 .part img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .part .in{padding:20px 22px 22px}
@@ -271,6 +281,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .pd-ctl button:disabled{opacity:.4;cursor:default}
 .pd-ctl #pd_play{background:var(--gold-solid);border-color:var(--gold-solid);color:var(--gold-ink);flex:1}
 .pd-ctl span{font-size:.82rem;color:var(--muted);min-width:52px;text-align:center}
+@media(max-width:360px){.pd-ctl{flex-wrap:wrap}.pd-ctl #pd_play{flex:1 1 100%}}
 .sample{font-size:.78rem;color:var(--muted);text-align:center;margin:10px auto 0;width:min(340px,100%)}
 .pd-steps{list-style:none;margin:22px 0 0;padding:0;counter-reset:pd;border-left:2px solid var(--line)}
 .pd-steps li{counter-increment:pd}
@@ -342,7 +353,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .field label{font-weight:600;font-size:.93rem}
 .field input,.field textarea{width:100%;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.hp{position:absolute;left:-9999px;width:1px;height:0;overflow:hidden}
 .ck{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.84rem;color:var(--muted);line-height:1.45;cursor:pointer}
 .ck input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--gold-solid)}
 .ok{color:#3E9B62;font-weight:650;margin-top:12px}
@@ -350,6 +361,8 @@ body.night .ok{color:#7FD49B}
 footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--muted);font-size:.9rem}
 footer .f{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer a{color:var(--ink)}
+/* Bigger touch areas for text links on phones */
+@media(hover:none),(max-width:900px){footer a,.start a:not(.btn),#contact a:not(.btn){display:inline-block;padding:9px 0;line-height:1.2}}
 .dock{position:fixed;left:10px;right:10px;bottom:10px;z-index:70;display:none;gap:8px;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--surface) 94%,transparent);
   border:1px solid var(--line);backdrop-filter:blur(10px);padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 .dock a{flex:1;min-height:46px;font-size:.93rem;padding:0 8px;white-space:nowrap}
@@ -396,7 +409,7 @@ footer a{color:var(--ink)}
 .mini button{position:relative;padding:0;border:0;background:none;border-radius:8px;overflow:hidden;cursor:zoom-in;aspect-ratio:1/1}
 .mini.two button{aspect-ratio:3/4}
 .mini img{width:100%;height:100%;object-fit:cover}
-.mini em,.clip em{position:absolute;left:6px;top:6px;padding:3px 8px;border-radius:10px;background:rgba(10,12,15,.74);color:#fff;font-size:.72rem;font-weight:600;font-style:normal}
+.mini em,.clip em{position:absolute;left:6px;top:6px;padding:3px 8px;border-radius:10px;background:rgba(10,12,15,.74);color:#fff;font-size:.78rem;font-weight:600;font-style:normal}
 .clip{margin:0 auto;position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111}
 .clip video{width:100%;height:100%;object-fit:cover;display:block}
 .clip em{left:12px;top:12px;font-size:.8rem;padding:5px 10px}
@@ -415,7 +428,7 @@ footer a{color:var(--ink)}
 .modal iframe{flex:1;width:100%;border:0;background:#0B0D10}
 .pulse{animation:pulse 1.2s ease-in-out 4}
 @keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--gold-solid) 45%,transparent)}}
-@media(max-width:900px){.concept{grid-template-columns:1fr}.follow .btn{flex:1 1 100%;justify-content:flex-start}.modal .mbar a{display:none}}
+@media(max-width:900px){.concept{grid-template-columns:1fr}.follow .btn{flex:1 1 100%;justify-content:flex-start}.follow .btn{min-width:0;flex-wrap:wrap;row-gap:2px;padding-top:8px;padding-bottom:8px}.modal .mbar a{display:none}}
 </style>
 </head>
 <body>
@@ -890,7 +903,7 @@ const PARTS={
 };
 $('houseExplore').innerHTML=houseSVG('he',true);
 const HE=$('he'); prepHouse(HE); paintHouse(HE,1);
-$('chips').innerHTML=[['kitchen','Kitchen'],['bath','Bathroom'],['bedroom','Bedroom'],['floors','Floors'],['finish','Paint, lighting and trim'],['patio','Patios and concrete'],['restore','Damage and restoration'],['sale','Ready to sell']].map(c=>`<button class="chip" data-part="${c[0]}">${c[1]}</button>`).join('');
+$('chips').innerHTML=[['roof','Roof'],['siding','Siding'],['windows','Windows and trim'],['entry','Front entry'],['addition','Additions'],['deck','Decks'],['outdoor','Pavers and landscaping'],['electric','EV chargers'],['basement','Basements']].map(c=>`<button class="chip ext" data-part="${c[0]}">${c[1]}</button>`).join('')+[['kitchen','Kitchen'],['bath','Bathroom'],['bedroom','Bedroom'],['floors','Floors'],['finish','Paint, lighting and trim'],['patio','Patios and concrete'],['restore','Damage and restoration'],['sale','Ready to sell']].map(c=>`<button class="chip" data-part="${c[0]}">${c[1]}</button>`).join('');
 function showPart(k){
   const p=PARTS[k]; if(!p) return;
   document.querySelectorAll('#services [data-part]').forEach(el=>el.classList.toggle('on',el.dataset.part===k));
@@ -1082,7 +1095,8 @@ const SHOTS=[
 ['sj-concrete','St. James, before: bare concrete','Job'],['sj-fireplace','St. James, before: the den with the old floor pulled up','Job']
 ];
 $('filters').innerHTML=['All','Exterior','Bathrooms','Interiors','Outdoor'].map((c,i)=>`<button class="chip${i?'':' on'}" data-cat="${c}">${c}</button>`).join('');
-$('grid').innerHTML=SHOTS.map((s,i)=>s[2]==='Job'?'':`<button class="shot" data-i="${i}" data-cat="${s[2]}"><img src="${IMG+s[0]}-s.jpg" alt="${esc(s[1])}" loading="lazy"><span>${esc(s[1])}</span></button>`).join('');
+const DIMS={"bar":[640,480],"bath-marble":[561,1100],"bath-navy":[640,850],"bath-shower-tub":[640,480],"bath-tile":[485,640],"bath-vanity":[640,480],"bed-hardwood":[640,748],"bedroom-grey":[640,725],"bedroom-warm":[640,848],"cape-dormers":[640,316],"closet":[640,480],"deck":[480,640],"deck-stairs":[480,640],"deck-stairs-side":[429,640],"deck-steps":[640,756],"deck-wood":[640,578],"deckst-a":[640,609],"em-bedroom":[640,469],"em-bsmt-a":[622,748],"em-living":[640,465],"em-room":[640,542],"em-stairs":[640,479],"entry-a2":[640,977],"ev-charger":[640,800],"ext-beige-deck":[640,422],"ext-cape-driveway":[527,640],"ext-colonial":[640,480],"ext-hiranch-sign":[572,640],"ext-shake-close":[482,640],"ext-shake-stone":[640,480],"fence-vinyl":[640,479],"flip-aerial-1":[640,480],"flip-aerial-2":[640,473],"hardwood":[640,480],"kitchen-white":[640,427],"lower-level":[640,471],"lvp-bedroom":[480,640],"oak-base1":[640,843],"oak-liv-a":[640,843],"oak-up2":[640,853],"office-floor":[532,1100],"patio-a":[550,640],"patio-pavers":[640,495],"paver-walk":[618,640],"portico":[484,640],"roof-work":[640,470],"room-hall":[640,475],"room-lights":[640,472],"shed-log":[640,455],"shower-grey":[633,1100],"sid-close":[482,640],"siding-colonial":[531,640],"siding-split":[640,576],"sj-floor":[619,1100],"slab-a":[573,640],"stairs":[480,640],"stairs-oak":[640,950]};
+$('grid').innerHTML=SHOTS.map((s,i)=>s[2]==='Job'?'':`<button class="shot" data-i="${i}" data-cat="${s[2]}"><img src="${IMG+s[0]}-s.jpg" alt="${esc(s[1])}"${DIMS[s[0]]?` width="${DIMS[s[0]][0]}" height="${DIMS[s[0]][1]}"`:''} loading="lazy" decoding="async"><span>${esc(s[1])}</span></button>`).join('');
 $('filters').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
   document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.shot').forEach(x=>x.classList.toggle('hide',b.dataset.cat!=='All'&&x.dataset.cat!==b.dataset.cat)); });
