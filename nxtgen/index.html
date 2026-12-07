@@ -990,7 +990,7 @@ function sendPlan(){
 }
 
 /* ================= portal preview ================= */
-const PD={i:0,auto:null,timers:[],seen:false};
+const PD={i:0,auto:null,timers:[],seen:false,inView:false,userPaused:false,idle:null};
 const PD_LINES=[['Demo and haul away',['Protect floors and the hallway','Remove tub, tile, vanity and toilet','Haul everything away']],['Walk-in shower: pan, tile, glass',['Frame the curb and niche','Waterproof the pan and walls','Set wall and floor tile','Install the glass']],['Vanity, top and faucet',['Set the vanity and top','Connect faucet and drains']],['Floor tile',['Level the floor','Set and grout the tile']],['Lighting and exhaust fan',['Wire the vanity light','Install a quiet exhaust fan']],['Paint and trim',['Patch and prime','Two coats of paint','New baseboard and casing']]];
 const PD_SELS=[['Shower wall tile',[['White subway','#EDEEEA',0],['Marble look','linear-gradient(135deg,#F4F2EE,#D9D6D0 45%,#F4F2EE)',1],['Grey stone','#8E9296',1]],0],['Vanity finish',[['White','#F3F3F1',0],['Navy','#26324A',0],['Walnut','#6B4A32',1]],-1],['Fixture finish',[['Chrome','linear-gradient(135deg,#F2F4F6,#AEB5BC)',0],['Brushed nickel','#B9B4AA',0],['Matte black','#1B1B1C',1]],-1]];
 const PD_DAYS=[['Day 1','bathg-b','Before we start. Walkthrough photos taken and the hallway protected.',['Floors and hallway protected'],1],['Day 2','bathg-d1','Demo is done. Down to the studs with new water lines in.',['Demo and haul away','Rough plumbing'],3],['Day 4','bathg-d2','Shower tile is going up.',['Waterproofing','Shower wall tile'],5],['Final day','shower-grey','Glass is in and the room is cleaned up. Ready for your walkthrough.',['Floor tile','Fixtures and glass','Final clean-up'],8]];
@@ -1024,7 +1024,10 @@ function pdShow(i){ PD.i=Math.max(0,Math.min(5,i)); $('pd_end').hidden=true;
   document.querySelectorAll('#pd_steps button').forEach(x=>x.classList.toggle('on',+x.dataset.i===PD.i));
   $('pd_pos').textContent=(PD.i+1)+' of 6'; $('pd_prev').disabled=PD.i===0; $('pd_next').disabled=PD.i===5; }
 function pdReset(){ pdSel=PD_SELS.map(x=>x[2]); pdDay=0; pdPay=PD_PAYS.map(x=>x[1]); pdOpenR=-1; $('pd_name').value=''; $('pd_ack').checked=false; $('pd_err').textContent=''; $('pd_signform').hidden=false; $('pd_signed').hidden=true; pdLines(); pdSels(); pdDays(); pdPays(); }
-function pdStop(){ PD.timers.forEach(clearTimeout); PD.timers=[]; if(PD.auto){ PD.auto=false; $('pd_play').textContent='Play the tour'; } }
+function pdStop(){ PD.timers.forEach(clearTimeout); PD.timers=[]; clearTimeout(PD.idle); if(PD.auto){ PD.auto=false; $('pd_play').textContent='Play the tour'; } }
+/* The tour plays on a loop by itself. Someone tapping around the sample job pauses it; it picks back up after 20 seconds of no taps.
+   The Pause button keeps it paused until they press Play or scroll away and come back. */
+function pdIdle(){ pdStop(); if(REDUCED) return; PD.idle=setTimeout(()=>{ if(PD.inView&&!PD.userPaused&&!PD.auto) pdPlay(); },20000); }
 const PD_ACT=[ /* what the tour does on each screen: [delay ms, action] */
   [[1400,()=>{ const b=$('pd_lines').querySelectorAll('.li')[1]; if(b) b.setAttribute('aria-expanded','true'); }]],
   [[700,()=>{ const n='Your Name'; [...n].forEach((c,k)=>PD.timers.push(setTimeout(()=>{ $('pd_name').value=n.slice(0,k+1); },k*90))); }],[1800,()=>{ $('pd_ack').checked=true; }],[2600,()=>pdSign('Your Name')]],
@@ -1034,13 +1037,13 @@ const PD_ACT=[ /* what the tour does on each screen: [delay ms, action] */
   [[1300,pdPayNow],[3400,pdPayNow]] ];
 const PD_LEN=[4200,5200,4600,6200,3800,6200];
 function pdTour(i){ if(!PD.auto) return; pdShow(i); PD_ACT[i].forEach(a=>PD.timers.push(setTimeout(()=>{ if(PD.auto) a[1](); },a[0])));
-  PD.timers.push(setTimeout(()=>{ if(!PD.auto) return; if(i<5) pdTour(i+1); else { PD.auto=false; $('pd_play').textContent='Replay the tour'; pdEnd(); } },PD_LEN[i])); }
-function pdPlay(){ pdStop(); pdReset(); PD.auto=true; $('pd_play').textContent='Pause'; pdTour(0); }
+  PD.timers.push(setTimeout(()=>{ if(!PD.auto) return; if(i<5) pdTour(i+1); else { pdEnd(); PD.timers.push(setTimeout(()=>{ if(PD.auto&&PD.inView) pdPlay(); },5600)); } },PD_LEN[i])); }
+function pdPlay(){ pdStop(); pdReset(); PD.auto=true; PD.userPaused=false; $('pd_play').textContent='Pause'; pdTour(0); }
 pdReset(); pdShow(0);
-$('pd_play').onclick=()=>{ if(PD.auto) pdStop(); else pdPlay(); };
-$('pd_prev').onclick=()=>{ pdStop(); pdShow(PD.i-1); }; $('pd_next').onclick=()=>{ pdStop(); pdShow(PD.i+1); };
-$('pd_steps').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ pdStop(); pdShow(+b.dataset.i); } });
-$('pd').addEventListener('pointerdown',pdStop); $('pd').addEventListener('keydown',pdStop);
+$('pd_play').onclick=()=>{ if(PD.auto){ pdStop(); PD.userPaused=true; } else pdPlay(); };
+$('pd_prev').onclick=()=>{ pdIdle(); pdShow(PD.i-1); }; $('pd_next').onclick=()=>{ pdIdle(); pdShow(PD.i+1); };
+$('pd_steps').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ pdIdle(); pdShow(+b.dataset.i); } });
+$('pd').addEventListener('pointerdown',pdIdle); $('pd').addEventListener('keydown',pdIdle);
 $('pd').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t) return;
   if(t.id==='pd_endx') $('pd_end').hidden=true;
   else if(t.parentNode.id==='pd_tabs') pdShow(+t.dataset.i);
@@ -1052,7 +1055,11 @@ $('pd').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t)
   else if(t.id==='pd_send') pdSend();
   else if(t.dataset.r){ pdOpenR=pdOpenR===+t.dataset.r?-1:+t.dataset.r; pdPays(); }
   else if(t.id==='pd_paybtn') pdPayNow(); });
-if('IntersectionObserver' in window&&!REDUCED){ new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting&&!PD.seen){ PD.seen=true; o.disconnect(); pdPlay(); } }),{threshold:.6}).observe($('pd')); }
+if('IntersectionObserver' in window&&!REDUCED){ new IntersectionObserver(es=>es.forEach(e=>{
+  const r=e.isIntersecting?e.intersectionRatio:0;
+  if(r>=.55){ PD.inView=true; PD.seen=true; if(!PD.auto&&!PD.userPaused) pdPlay(); }
+  else if(r===0){ PD.inView=false; if(PD.auto) pdStop(); clearTimeout(PD.idle); PD.userPaused=false; } /* fully off screen: stop, start fresh next time it comes into view */
+}),{threshold:[0,.55]}).observe($('pd')); }
 
 /* ================= design studio recording ================= */
 (function(){ const v=$('sd_v'), m=matchMedia('(max-width:700px)').matches, src=m?'studio-m':'studio-d', T=m?[0,3.67,10.49,14.76,24.6,35.7]:[0,4.28,14.06,18.55,28.62,41.83];
