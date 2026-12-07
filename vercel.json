@@ -1,58 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "nxt-gencontracting.com"
-        }
-      ],
-      "destination": "/nxtgen/index.html"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [
-        {
-          "type": "host",
-          "value": "nxt-gencontracting.com"
-        }
-      ],
-      "destination": "/nxtgen/robots.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [
-        {
-          "type": "host",
-          "value": "nxt-gencontracting.com"
-        }
-      ],
-      "destination": "/nxtgen/sitemap.xml"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "nxhost",
-          "value": "1"
-        }
-      ],
-      "destination": "/nxtgen/index.html"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [
-        {
-          "type": "query",
-          "key": "nxhost",
-          "value": "1"
-        }
-      ],
-      "destination": "/nxtgen/robots.txt"
-    },
-    {
       "source": "/:page(record|stories|pending|value|reno|build|process|team|quiz|buyers|contact)",
       "destination": "/index.html"
     }
