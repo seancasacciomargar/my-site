@@ -251,6 +251,10 @@ button,input,textarea,select{font:inherit;color:inherit}
 .pay button{background:none;border:0;color:#8FB3FF;font:inherit;font-size:.78rem;padding:6px 0 0;cursor:pointer;text-decoration:underline}
 .rcpt{margin-top:8px;padding:10px;border-radius:8px;background:#F4F1EA;color:#16191D;font-size:.8rem;display:grid;gap:3px}
 .rcpt b{font-size:.86rem}
+.pd-end{position:absolute;inset:0;z-index:3;background:#08090D;display:grid;animation:pdin .35s ease both}
+.pd-end[hidden]{display:none}
+.pd-end video{width:100%;height:100%;object-fit:cover;display:block}
+.pd-end button{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;background:none;border:1px solid #2B3A55;border-radius:20px;color:#C9D1DD;font:600 .82rem/1 inherit;padding:10px 16px;min-height:40px;cursor:pointer}
 .pbtn{display:block;width:100%;margin-top:10px;background:#D9AE55;color:#1A1405;border:0;border-radius:10px;padding:12px;font:700 .92rem/1 inherit;cursor:pointer}
 .pbtn:disabled{opacity:.6;cursor:default}
 .pd-ctl{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;width:min(340px,100%)}
@@ -502,18 +506,19 @@ footer a{color:var(--ink)}
     <div class="sdemo" id="sdemo">
       <div><div class="sd-frame" id="sd_frame">
         <div class="sd-bar" aria-hidden="true"><i></i><i></i><i></i><span>NXT-GEN design studio</span></div>
-        <video id="sd_v" muted loop playsinline preload="none" aria-label="Screen recording of the NXT-GEN design studio: a bathroom is laid out, shown in 3D, restyled with five looks, then given new shower tile and a new vanity"></video>
+        <video id="sd_v" muted loop playsinline preload="none" aria-label="Screen recording of the NXT-GEN design studio: a bathroom is laid out, shown in 3D, given new shower tile and a new vanity, restyled with complete looks, then turned into a photo of the finished room"></video>
         <div class="sd-prog" aria-hidden="true"><b id="sd_p"></b></div>
       </div><button type="button" class="sd-pp" id="sd_pp">Play</button></div>
       <div>
-        <h3>Watch a bathroom get designed in 40 seconds.</h3>
-        <p>This is a screen recording of our real design studio, the same one you can open below. Jump to any part.</p>
+        <h3>Watch a bathroom get designed in under a minute.</h3>
+        <p>This is a screen recording of our real design studio, the same one you can open below. The photo at the end is made by the studio from the 3D design. It takes about 20 seconds, and we shortened that wait here.</p>
         <ol class="sd-ch" id="sd_ch">
           <li><button type="button">Start with your room size</button></li>
           <li><button type="button">See it in 3D and look around</button></li>
           <li><button type="button">Set the layout</button></li>
-          <li><button type="button">Try five complete looks</button></li>
           <li><button type="button">Change any surface, with real products</button></li>
+          <li><button type="button">Try five complete looks</button></li>
+          <li><button type="button">See your design as a photo</button></li>
         </ol>
         <a class="btn gold" data-studio href="https://portal.nxt-gencontracting.com/studio/" target="_blank" rel="noopener">Try it yourself</a>
       </div>
@@ -586,6 +591,10 @@ footer a{color:var(--ink)}
           <div id="pd_pays"></div>
           <button class="pbtn" type="button" id="pd_paybtn">Pay securely online</button>
           <p style="color:#98A4B9;font-size:.8rem;margin-top:10px">Paying by Zelle, Venmo, check or cash? Those are recorded here with a receipt too.</p>
+        </div>
+        <div class="pd-end" id="pd_end" hidden>
+          <video id="pd_endv" muted playsinline preload="none" poster="/nxtgen/img/endcard.jpg" aria-label="NXT-GEN Contracting, Long Island, New York. 631-316-7922. nxt-gencontracting.com. Suffolk license HI-73351."></video>
+          <button type="button" id="pd_endx">Back to the sample job</button>
         </div>
       </div>
       <div class="pd-ctl"><button type="button" id="pd_prev" aria-label="Previous step">Back</button><span id="pd_pos" aria-live="polite">1 of 6</span><button type="button" id="pd_next" aria-label="Next step">Next</button><button type="button" id="pd_play">Play the tour</button></div>
@@ -852,7 +861,7 @@ buildTick();
 /* ================= what we build ================= */
 const VAL=(a,b,what)=>`On Long Island, homes with ${what} sold for about ${a}% to ${b}% more than similar homes without. <a href="https://seancasaccio.com/reno" target="_blank" rel="noopener">See the numbers for your town</a>`;
 const PARTS={
-  roof:{t:'Roofing',img:'roof-work',d:'New roofs, repairs and everything around them.',li:['Full roof replacement and repairs','Chimney restoration','Gutters','Storm damage repair'],f:VAL('0.7','1.3','a new roof')},
+  roof:{t:'Roofing',img:'flip-aerial-1',d:'New roofs, repairs and everything around them.',li:['Full roof replacement and repairs','Chimney restoration','Gutters','Storm damage repair'],f:VAL('0.7','1.3','a new roof')},
   siding:{t:'Siding',img:'siding-split',d:'The biggest change you can make to how a house looks from the street.',li:['Vinyl, shake and fiber cement siding','Stone and brick accents','Trim and caulking','Pressure washing'],f:VAL('1.8','2.7','new siding')},
   windows:{t:'Windows and trim',img:'ext-shake-close',d:'Tighter, quieter and better looking.',li:['Replacement windows','Exterior trim and casing','Interior trim and crown molding'],f:VAL('1.1','1.9','new windows')},
   entry:{t:'Front entry and portico',img:'portico',d:'A covered entry changes the whole front of a house.',li:['Porticos and covered entries','Front doors and sidelights','Steps, stairs and railings','Accessible entries and doorways']},
@@ -866,7 +875,7 @@ const PARTS={
   bedroom:{t:'Bedrooms and living rooms',img:'room-hall',d:'The rooms you spend the most time in, made to feel new.',li:['New flooring and refinished hardwood','Paint, trim and doors','Closets and built-ins','Recessed lighting and ceiling fans']},
   floors:{t:'Floors',img:'hardwood',d:'New floors or the ones you already have, brought back.',li:['Hardwood patching, sanding and refinishing','LVP and tile','Stair treads, risers and quarter round']},
   finish:{t:'Paint, lighting and trim',img:'room-lights',d:'The finish work that makes a room feel new.',li:['Interior painting','Recessed lighting','Trim and crown molding','Deep cleaning and restoration','Nicotine and odor remediation']},
-  patio:{t:'Patios, concrete and outdoor projects',p:'a patio, concrete or other outdoor project',img:'patio-a',tall:1,d:'The ground work outside the house, done properly from the base up.',li:['Concrete patios and slabs','Paver patios and walkways','Shed pads and sheds','Fencing'],f:'Every slab is formed and reinforced with wire mesh before the concrete is poured.'},
+  patio:{t:'Patios, concrete and outdoor projects',p:'a patio, concrete or other outdoor project',img:'patio-a',tall:1,d:'The ground work outside the house, done properly from the base up.',li:['Concrete patios and slabs','Paver patios and walkways','Custom-built sheds and shed pads','Fencing'],f:'Every slab is graded, formed and reinforced with welded wire mesh before the concrete is placed.'},
   restore:{t:'Damage repair and restoration',p:'damage repair or restoration work',img:'cam-a',d:'When something goes wrong in a house, we put it back. That includes repair work paid through a homeowner\'s insurance claim.',li:['Fire, smoke and puff-back damage','Water and storm damage','Deep cleaning, sealing, priming and repainting','Insurance repair work, built from your adjuster\'s scope'],f:'We repair the damage and document the work. Your claim itself stays between you and your insurance company.'},
   sale:{t:'Getting a home ready to sell',img:'ext-hiranch-sign',d:'Our owner is also a licensed real estate agent, so the work is planned around what buyers pay for.',li:['Estate clean-outs','Repairs and refresh before listing','Renovation planning for investors']}
 };
@@ -986,7 +995,8 @@ function pdSign(name){ const n=(name!=null?name:$('pd_name').value).trim();
 function pdSend(){ const t=$('pd_msg').value.trim(); if(!t) return; const d=document.createElement('div'); d.className='bub me'; d.textContent=t; const sm=document.createElement('small'); sm.textContent='You, just now'; d.appendChild(sm);
   $('pd_thread').appendChild(d); $('pd_msg').value=''; const p=$('pd_thread').parentNode; p.scrollTop=p.scrollHeight;
   if(!$('pd_note')){ const q=document.createElement('p'); q.id='pd_note'; q.style.cssText='color:#98A4B9;font-size:.8rem;margin-top:8px'; q.textContent='In your real portal this goes to our team, and we reply here and by email.'; $('pd_send').after(q); } }
-function pdShow(i){ PD.i=Math.max(0,Math.min(5,i));
+function pdEnd(){ const v=$('pd_endv'); if(!v.src) v.src=IMG+'endcard.mp4'; $('pd_end').hidden=false; if(REDUCED) return; try{ v.currentTime=0; }catch(e){} v.play().catch(()=>{}); }
+function pdShow(i){ PD.i=Math.max(0,Math.min(5,i)); $('pd_end').hidden=true;
   document.querySelectorAll('#pd .pane').forEach(x=>x.classList.toggle('on',+x.dataset.pane===PD.i));
   document.querySelectorAll('#pd_tabs button').forEach(x=>{ const on=+x.dataset.i===PD.i; x.classList.toggle('on',on); x.setAttribute('aria-selected',on); if(on){ const t=$('pd_tabs'); t.scrollLeft=x.offsetLeft-(t.clientWidth-x.offsetWidth)/2; } });
   document.querySelectorAll('#pd_steps button').forEach(x=>x.classList.toggle('on',+x.dataset.i===PD.i));
@@ -1002,7 +1012,7 @@ const PD_ACT=[ /* what the tour does on each screen: [delay ms, action] */
   [[1300,pdPayNow],[3400,pdPayNow]] ];
 const PD_LEN=[4200,5200,4600,6200,3800,6200];
 function pdTour(i){ if(!PD.auto) return; pdShow(i); PD_ACT[i].forEach(a=>PD.timers.push(setTimeout(()=>{ if(PD.auto) a[1](); },a[0])));
-  PD.timers.push(setTimeout(()=>{ if(!PD.auto) return; if(i<5) pdTour(i+1); else { PD.auto=false; $('pd_play').textContent='Replay the tour'; } },PD_LEN[i])); }
+  PD.timers.push(setTimeout(()=>{ if(!PD.auto) return; if(i<5) pdTour(i+1); else { PD.auto=false; $('pd_play').textContent='Replay the tour'; pdEnd(); } },PD_LEN[i])); }
 function pdPlay(){ pdStop(); pdReset(); PD.auto=true; $('pd_play').textContent='Pause'; pdTour(0); }
 pdReset(); pdShow(0);
 $('pd_play').onclick=()=>{ if(PD.auto) pdStop(); else pdPlay(); };
@@ -1010,7 +1020,8 @@ $('pd_prev').onclick=()=>{ pdStop(); pdShow(PD.i-1); }; $('pd_next').onclick=()=
 $('pd_steps').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ pdStop(); pdShow(+b.dataset.i); } });
 $('pd').addEventListener('pointerdown',pdStop); $('pd').addEventListener('keydown',pdStop);
 $('pd').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t) return;
-  if(t.parentNode.id==='pd_tabs') pdShow(+t.dataset.i);
+  if(t.id==='pd_endx') $('pd_end').hidden=true;
+  else if(t.parentNode.id==='pd_tabs') pdShow(+t.dataset.i);
   else if(t.classList.contains('li')) t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')!=='true');
   else if(t.dataset.go) pdShow(+t.dataset.go);
   else if(t.id==='pd_sign') pdSign();
@@ -1022,7 +1033,7 @@ $('pd').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t)
 if('IntersectionObserver' in window&&!REDUCED){ new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting&&!PD.seen){ PD.seen=true; o.disconnect(); pdPlay(); } }),{threshold:.6}).observe($('pd')); }
 
 /* ================= design studio recording ================= */
-(function(){ const v=$('sd_v'), m=matchMedia('(max-width:700px)').matches, src=m?'studio-m':'studio-d', T=m?[0,3.7,10.1,14.1,22.5]:[0,4.2,12.8,17,25.8];
+(function(){ const v=$('sd_v'), m=matchMedia('(max-width:700px)').matches, src=m?'studio-m':'studio-d', T=m?[0,3.67,10.49,14.76,24.6,35.7]:[0,4.28,14.06,18.55,28.62,41.83];
   if(m) $('sd_frame').classList.add('m'); v.poster=IMG+src+'.jpg'; v.src=IMG+src+'.mp4';
   const bs=[...$('sd_ch').querySelectorAll('button')], pp=$('sd_pp'); let userPaused=REDUCED;
   const mark=()=>{ let k=0; T.forEach((t,i)=>{ if(v.currentTime>=t-.05) k=i; }); bs.forEach((b,i)=>b.classList.toggle('on',i===k)); if(v.duration) $('sd_p').style.width=(v.currentTime/v.duration*100)+'%'; };
@@ -1046,7 +1057,7 @@ const SHOTS=[
   ['bath-navy','Bathroom vanity, lighting and paint','Bathrooms'],['ext-hiranch-sign','Siding and exterior refresh','Exterior'],['deck-steps','Deck stairs and railing','Outdoor'],
   ['bedroom-grey','Upstairs bedroom: flooring, paint and lighting','Interiors'],['bath-tile','Tiled shower and floor','Bathrooms'],['stairs','Oak stair treads','Interiors'],
   ['office-floor','Plank flooring and paint','Interiors'],['closet','Built-in closet','Interiors'],['lower-level','Lower level: LVP flooring and paint','Interiors'],
-  ['ext-shake-close','Shake siding over brick','Exterior'],['patio-a','New concrete patio','Outdoor'],['roof-work','Roof replacement under way','Exterior'],['shed-log','Log-sided shed on a gravel base','Outdoor'],['slab-a','Concrete slab, formed and poured','Outdoor'],['ext-beige-deck','Siding and a ground-level deck','Exterior'],['lvp-bedroom','LVP flooring','Interiors'],
+  ['ext-shake-close','Shake siding over brick','Exterior'],['patio-a','New concrete patio','Outdoor'],['roof-work','Roof replacement under way','Exterior'],['shed-log','Log-sided shed, built by our team','Outdoor'],['slab-a','Concrete slab, formed and poured','Outdoor'],['flip-aerial-1','Full house flip: new roof and siding, seen from above','Exterior'],['flip-aerial-2','The same flip from the street','Exterior'],['ext-beige-deck','The same flip from the back yard','Exterior'],['lvp-bedroom','LVP flooring','Interiors'],
   ['room-hall','Paint, trim and refinished floors','Interiors'],['ext-cape-driveway','Cape exterior refresh','Exterior'],
   /* 'Job' photos are shown only in the before-and-after section */
   ['em-bsmt-a','East Meadow: finished basement','Interiors'],['deckst-a','New deck stairs','Outdoor'],['bed-hardwood','Bedroom hardwood, refinished','Interiors'],['oak-liv-a','Living room hardwood, refinished','Interiors'],['oak-base1','Refinished hardwood and new baseboard','Interiors'],['oak-up2','Upstairs hardwood, refinished','Interiors'],['entry-a2','Back entry: new door, flooring and grab bar','Interiors'],
@@ -1096,8 +1107,8 @@ const JOBS=[
    main:{k:'clip',src:'deckst',alt:'Short video walking up to the rebuilt deck stairs'},
    minis:[['deckst-b','Before'],['deckst-a','After']]},
   {id:'patio',tab:'Concrete patio',h:'Bare ground to a finished patio.',
-   p:'The area was dug out and graded, forms were set and wire mesh went down before the pour.',
-   li:['Excavated and graded','Formed and reinforced with wire mesh','Poured and finished with a clean troweled border'],
+   p:'The site was excavated and graded, formed, and reinforced with welded wire mesh ahead of the pour. The slab was screeded and floated, then given a broom finish inside a hand-troweled border.',
+   li:['Excavation and grading','Formwork and welded wire mesh reinforcement','Concrete placed, screeded and floated','Broom finish with a hand-troweled border'],
    main:{k:'duo',b:'patio-b',a:'patio-a'},
    minis:[['slab-a','Another slab'],['slab-b','Another slab'],['patio-pavers','Paver patio']]},
   {id:'entry',tab:'Back entry',h:'A back entry rebuilt from the slab up.',
