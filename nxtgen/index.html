@@ -77,7 +77,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 .top nav a{text-decoration:none;font-weight:550;font-size:.95rem}
 .top nav a:hover{color:var(--gold)}
 .top .signin{border:1.5px solid var(--ink);border-radius:10px;padding:8px 14px}
-@media(max-width:880px){.top nav a:not(.signin){display:none}}
+.top nav a.studio{background:var(--gold-solid);border:1.5px solid var(--gold-solid);color:var(--gold-ink);border-radius:10px;padding:8px 14px;font-weight:650}
+.top nav a.studio:hover{background:#E8C273;border-color:#E8C273;color:var(--gold-ink)}
+.top .studio .sm{display:none}
+@media(max-width:880px){.top nav a:not(.signin):not(.studio){display:none}.top nav{gap:10px}}
+@media(max-width:520px){.top .studio .lg{display:none}.top .studio .sm{display:inline}.top .signin,.top nav a.studio{padding:8px 11px;font-size:.88rem}.top .signin .xs{display:none}}
 
 /* ---------- the build: a photoreal Long Island colonial that gets built as you scroll ---------- */
 .build{height:1300vh;position:relative}
@@ -468,6 +472,7 @@ footer a{color:var(--ink)}
     <a href="#portal">Client portal</a>
     <a href="#work">Recent work</a>
     <a href="#start">Contact</a>
+    <a class="studio" data-studio href="https://portal.nxt-gencontracting.com/studio/" target="_blank" rel="noopener"><span class="lg">Design studio</span><span class="sm">Studio</span></a>
     <a class="signin" href="https://portal.nxt-gencontracting.com/login" aria-label="Sign in to my project">Sign in<span class="xs"> to my project</span></a>
   </nav>
 </header>
