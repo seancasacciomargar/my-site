@@ -89,7 +89,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .media video.on{opacity:1}
 .media .fade{transition:opacity .45s ease}
 .media::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(8,10,13,.86) 0%,rgba(8,10,13,.55) 30%,rgba(8,10,13,0) 58%),linear-gradient(0deg,rgba(8,10,13,.7) 0%,rgba(8,10,13,0) 28%),linear-gradient(180deg,rgba(8,10,13,.55) 0%,rgba(8,10,13,0) 16%)}
+  background:radial-gradient(ellipse 62% 78% at 0% 100%,rgba(8,10,13,.92) 0%,rgba(8,10,13,.78) 38%,rgba(8,10,13,.4) 68%,rgba(8,10,13,0) 100%),linear-gradient(0deg,rgba(8,10,13,.55) 0%,rgba(8,10,13,0) 16%),linear-gradient(180deg,rgba(8,10,13,.5) 0%,rgba(8,10,13,0) 14%)}
 .panel{position:absolute;left:var(--pad);bottom:76px;width:min(540px,44vw);min-height:300px;z-index:2;color:#F2F4F6}
 .panel .lede,.step p{color:#C9D0D7}
 .intro,.step{position:absolute;inset:auto 0 0 0;transition:opacity .4s ease,transform .4s ease}
@@ -110,7 +110,12 @@ button,input,textarea,select{font:inherit;color:inherit}
 .rail{position:absolute;left:var(--pad);right:var(--pad);bottom:46px;display:flex;gap:6px;align-items:center;z-index:2}
 .rail i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden;position:relative}
 .rail i b{position:absolute;inset:0;background:var(--gold-solid);transform-origin:left;transform:scaleX(var(--f,0))}
-.scrollcue{position:absolute;right:var(--pad);bottom:66px;font-size:.9rem;color:#C9D0D7;display:flex;align-items:center;gap:8px;transition:opacity .3s;z-index:2}
+.playbtn{position:absolute;right:var(--pad);bottom:62px;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(10,12,15,.5);color:#F2F4F6;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);padding:0}
+.playbtn[hidden]{display:none}
+.playbtn:hover{border-color:var(--gold-solid)}
+.playbtn svg{width:16px;height:16px;fill:currentColor}
+.playbtn .pl,.playbtn.playing .pa{display:block}.playbtn .pa,.playbtn.playing .pl{display:none}
+.scrollcue{position:absolute;right:calc(var(--pad) + 58px);bottom:66px;font-size:.9rem;color:#C9D0D7;display:flex;align-items:center;gap:8px;transition:opacity .3s;z-index:2}
 .scrollcue span{width:22px;height:34px;border:1.5px solid #C9D0D7;border-radius:12px;position:relative}
 .scrollcue span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#C9D0D7;animation:cue 1.6s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
@@ -133,14 +138,15 @@ button,input,textarea,select{font:inherit;color:inherit}
   .step .how{margin-top:10px;font-size:.9rem}
   .rail{bottom:84px}
   .scrollcue{display:none}
+  .playbtn{right:10px;top:calc(58px + 50svh - 84px);bottom:auto;width:40px;height:40px}
   .concept-tag{top:calc(58px + 50svh - 26px);bottom:auto;font-size:.72rem}
   .ping{right:3%;top:70px;max-width:220px;padding:9px 10px}
   .signin{white-space:nowrap}
   .fin{margin-top:10px;gap:6px;flex-wrap:nowrap}
   .fin button{min-height:40px;font-size:.82rem;padding:0 10px 0 6px;gap:6px}
   .fin button i{width:20px;height:20px}
-  .step[data-i="9"] p,.step[data-i="9"] .n{display:none}
-  .step[data-i="9"] .row{margin-top:10px!important}
+  .step.last p,.step.last .n{display:none}
+  .step.last .row{margin-top:10px!important}
 }
 @media(max-height:620px) and (max-width:820px){.step .how,.intro .lede{display:none}}
 
@@ -392,7 +398,7 @@ footer a{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .build{height:auto}.stage{position:relative;height:100vh;height:100svh}
-  .rail,.scrollcue,.step{display:none}
+  .rail,.scrollcue,.step,.playbtn{display:none}
   *{transition:none!important;animation:none!important}
 }
 @media(max-width:399px){.signin .xs{display:none}}
@@ -489,7 +495,8 @@ footer a{color:var(--ink)}
     </div>
     <div class="ping" id="ping"><img src="/nxtgen/img/portico-s.jpg" alt=""><div><b>New in your portal</b><small>Final photos and your paid receipt</small></div></div>
     <div class="rail" id="rail" aria-hidden="true"></div>
-    <div class="scrollcue" id="cue" aria-hidden="true"><span></span>Scroll to build it</div>
+    <div class="scrollcue" id="cue" aria-hidden="true"><span></span>Watch it get built, or scroll to skip ahead</div>
+    <button type="button" class="playbtn playing" id="playbtn" hidden aria-label="Pause the film"><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z"/></svg></button>
     <div class="concept-tag">Concept renderings</div>
   </div>
 </section>
@@ -865,107 +872,161 @@ function paintHouse(svg,p){
 }
 
 /* ================= the build sequence =================
-   A photoreal grey-shake colonial goes from blueprint to front door as you scroll, then you walk inside.
-   Each part of the scroll is either a still (held, with a slow push-in) or a short AI-made clip that the scroll scrubs.
-   A clip that is not there yet (or a phone that will not play video) falls back to the two stills, revealed bottom to top. */
+   One continuous film: a blueprint becomes a grey-shake colonial while a drone circles it, then the camera walks through the
+   front door into the kitchen and it is built from the studs up.
+   The film plays by itself, like a video, and the page scrolls along with it. Scroll and you take over: the scroll position
+   says where the film should be and the film PLAYS to catch up, so the motion stays smooth; it only seeks when you scroll
+   back up or jump far. Stop scrolling and it carries on playing from there.
+   If the film cannot load or play (or the visitor asked for reduced motion) the page shows the same story as stills. */
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HERO='/nxtgen/hero/', SM=matchMedia('(max-width:820px)').matches, SZ=SM?'m':'d';
-const CLIPS=['o1','o2','o3','o4','ob','x2-siding','x3-finish','h6-walkin','h7-kitchen'];   /* clips that exist in /nxtgen/hero/<name>-<d|m>.mp4 */
-const SEGS=[ /* a drone circles the house while it is built, then comes down to the front door; each clip starts where the last one ended */
-  {a:0,   b:.04, hold:'s0-blueprint', fx:46},
-  {a:.04, b:.13, clip:'o1',        from:'s0-blueprint', to:'o-found', fx:46},
-  {a:.13, b:.22, clip:'o2',        from:'o-found',      to:'o-frame', fx:50},
-  {a:.22, b:.31, clip:'o3',        from:'o-frame',      to:'o-sheath', fx:50},
-  {a:.31, b:.40, clip:'o4',        from:'o-sheath',     to:'o-wrap', fx:50},
-  {a:.40, b:.46, clip:'ob',        from:'o-wrap',       to:'q-wrap', fx:48},
-  {a:.46, b:.55, clip:'x2-siding', from:'q-wrap',       to:'q-siding', fx:46},
-  {a:.55, b:.64, clip:'x3-finish', from:'q-siding',     to:'house', fx:46},
-  {a:.64, b:.67, hold:'house', fx:46},
-  {a:.67, b:.78, clip:'h6-walkin', from:'house',        to:'k-rough', fx:52},
-  {a:.78, b:.89, clip:'h7-kitchen',from:'k-rough',      to:'k-white', fx:58},
-  {a:.89, b:1.01,hold:'k-white', fx:58, kitchen:1}
+const T={"o1":0,"o2":7.812,"o3":15.438,"p4":23.25,"pb":31.208,"x2-siding":36.979,"x3-finish":44.792,"q1":52.75,"qA":60.708,"qB":68.667,"q3":76.625,"q4":84.583,"END":92.542};   /* where each clip starts in the film, in seconds (written by the build script) */
+const END=T.END-.06, HOUSE=T.q1, HOLD=2.6, U=END+HOLD;   /* HOUSE: the finished house, held for HOLD seconds before the walk to the door */
+/* one timeline u (seconds): the film, with the hold on the finished house spliced in. Scroll P0..P1 runs along it. */
+const P0=.025, P1=.9;
+const uOf=t=>t<=HOUSE?t:t+HOLD, filmT=u=>u<HOUSE?u:u<HOUSE+HOLD?HOUSE:Math.min(END,u-HOLD);
+const uFor=p=>p<=P0?0:p>=P1?U:U*(p-P0)/(P1-P0), pFor=u=>P0+(P1-P0)*clamp01(u/U);
+const CH=[ /* clip start, the still before and after it (used when the film is not available), and where a phone crops it (%) */
+  [0,'s0-blueprint','o-found',46],[T.o2,'o-found','o-frame',50],[T.o3,'o-frame','o-sheath',50],[T.p4,'o-sheath','o-wrap',50],[T.pb,'o-wrap','q-wrap',48],
+  [T['x2-siding'],'q-wrap','q-siding',46],[T['x3-finish'],'q-siding','house',46],[T.q1,'house','k-studs',52],[T.qA,'k-studs','k-drywall',56],[T.qB,'k-drywall','k-paint',56],[T.q3,'k-paint','k-cab',57],[T.q4,'k-cab','k-white',57]];
+const STEPS=[ /* [from, to] in film seconds, or 'house' / 'end' for the two holds */
+  [0,T.o2,'Step 1 of 5','Plan it and price it','Our team walks the job and measures everything. Then we draw it up and build a line-by-line estimate, with AI-assisted pricing checked by the owner.','For bathrooms and kitchens you can design the room yourself in our 3D studio first.'],
+  [T.o2,T.o3,'Step 2 of 5','Approve from your phone','Read the estimate in your portal, sign the agreement and pay the deposit online.','No printing, no scanning, no paper to lose.'],
+  [T.o3,T.p4,'Step 3 of 5','Build','The crew gets to work. Photos go up in your portal as each stage gets done.','Progress payments are tied to stages you can see.'],
+  [T.p4,T['x2-siding'],'Step 3 of 5','Wrapped and weather-tight','Roof on, windows in and every wall wrapped before any siding goes up.',''],
+  [T['x2-siding'],T['x3-finish'],'Step 3 of 5','Sided, course by course','New shake siding, corner boards and trim, installed by our own crew.',''],
+  [T['x3-finish'],HOUSE,'Step 4 of 5','Finish','Trim, paint, the walkway, the landscaping and a full clean-up. Then we walk it together.','Nothing is called done until you have seen it.'],
+  ['house',0,'Step 5 of 5','Done','Lights on. Your photos, agreement and paid receipts stay in your portal.','Need something later? Call or text us directly.'],
+  [HOUSE,T.qA,'Inside too','Step inside.','Kitchens, bathrooms, floors and basements. The inside gets the same care as the outside.',''],
+  [T.qA,T.q3,'Inside too','From the studs up.','Insulation and drywall, then paint, trim and hardwood floors, one stage at a time.',''],
+  [T.q3,END,'Inside too','Built the same way.','Cabinets, counters, tile, appliances and lighting, each stage photographed in your portal.',''],
+  ['end',0,'Your finishes','Make it yours.','Tap a finish to see it in this kitchen. In our design studio you can change every surface before anything is ordered.','']
 ];
-/* extra camera drift from the page where the footage itself holds still: [scroll, zoom, sideways %, up-down %] */
-const CAM=[[0,1.01,0,0],[.04,1.05,-1,.5],[.13,1.02,0,0],[.22,1.02,0,0],[.31,1.02,0,0],[.40,1.02,0,0],[.46,1.03,0,0],[.55,1.12,1.8,-1],[.64,1.04,0,0],[.67,1.01,0,0],[.78,1.03,0,0],[.89,1.02,-.5,0],[1.01,1.07,-1.5,0]];
-function cam(p){ let i=0; while(i<CAM.length-2&&p>CAM[i+1][0]) i++;
-  const P0=CAM[Math.max(0,i-1)],P1=CAM[i],P2=CAM[i+1],P3=CAM[Math.min(CAM.length-1,i+2)], t=clamp01((p-P1[0])/(P2[0]-P1[0]));
-  const cr=(a,b,c,d)=>{ const t2=t*t,t3=t2*t; return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3); };
-  const r=[1,2,3].map(k=>cr(P0[k],P1[k],P2[k],P3[k])); r[0]=Math.max(1.01,r[0],1+Math.abs(r[1])/40,1+Math.abs(r[2])/40); return r; }
-const STEPS=[
-  [.04,.13,'Step 1 of 5','Plan it and price it','Our team walks the job and measures everything. Then we draw it up and build a line-by-line estimate, with AI-assisted pricing checked by the owner.','For bathrooms and kitchens you can design the room yourself in our 3D studio first.'],
-  [.13,.22,'Step 2 of 5','Approve from your phone','Read the estimate in your portal, sign the agreement and pay the deposit online.','No printing, no scanning, no paper to lose.'],
-  [.22,.31,'Step 3 of 5','Build','The crew gets to work. Photos go up in your portal as each stage gets done.','Progress payments are tied to stages you can see.'],
-  [.31,.46,'Step 3 of 5','Wrapped and weather-tight','Roof on, windows in and the whole house wrapped before any siding goes up.',''],
-  [.46,.55,'Step 3 of 5','Sided, course by course','New shake siding, corner boards and trim, installed by our own crew.',''],
-  [.55,.64,'Step 4 of 5','Finish','Trim, paint, the walkway, the landscaping and a full clean-up. Then we walk it together.','Nothing is called done until you have seen it.'],
-  [.64,.67,'Step 5 of 5','Done','Lights on. Your photos, agreement and paid receipts stay in your portal.','Need something later? Call or text us directly.'],
-  [.67,.78,'Inside too','Step inside.','Kitchens, bathrooms, floors and basements. The inside gets the same care as the outside.',''],
-  [.78,.89,'Inside too','Built the same way.','Cabinets, counters, tile, floors and lighting, each stage photographed in your portal.',''],
-  [.89,1.01,'Your finishes','Make it yours.','Tap a finish to see it in this kitchen. In our design studio you can change every surface before anything is ordered.','']
-];
+const SU=STEPS.map(s=>s[0]==='house'?[HOUSE,HOUSE+HOLD]:s[0]==='end'?[U,U+1]:[s[0]<HOUSE?s[0]:s[0]+HOLD,s[1]<=HOUSE?s[1]:s[1]+HOLD]);
+const LAST=STEPS.length-1;
 const FIN=[['k-white','White','#F4F2EC'],['k-sage','Sage','#A9B5A0'],['k-navy','Navy','#22314A'],['k-oak','White oak','#C9A27A']];
-$('steps').innerHTML=STEPS.map((s,i)=>`<div class="step" data-i="${i}"><div class="n">${s[2]}</div><h2>${s[3]}</h2><p>${s[4]}</p>${s[5]?`<p class="how">${s[5]}</p>`:''}${i===9?`<div class="fin" id="fin">${FIN.map((f,k)=>`<button type="button" data-k="${f[0]}" class="${k?'':'on'}" aria-pressed="${k?'false':'true'}"><i style="--sw:${f[2]}"></i>${f[1]}</button>`).join('')}</div><div class="row" style="margin-top:14px"><a class="btn gold sm" data-studio data-room="kitchen" href="https://portal.nxt-gencontracting.com/studio/?kitchen=1" target="_blank" rel="noopener">Design your kitchen</a></div>`:''}</div>`).join('');
+$('steps').innerHTML=STEPS.map((s,i)=>`<div class="step${i===LAST?' last':''}" data-i="${i}"><div class="n">${s[2]}</div><h2>${s[3]}</h2><p>${s[4]}</p>${s[5]?`<p class="how">${s[5]}</p>`:''}${i===LAST?`<div class="fin" id="fin">${FIN.map((f,k)=>`<button type="button" data-k="${f[0]}" class="${k?'':'on'}" aria-pressed="${k?'false':'true'}"><i style="--sw:${f[2]}"></i>${f[1]}</button>`).join('')}</div><div class="row" style="margin-top:14px"><a class="btn gold sm" data-studio data-room="kitchen" href="https://portal.nxt-gencontracting.com/studio/?kitchen=1" target="_blank" rel="noopener">Design your kitchen</a></div>`:''}</div>`).join('');
 $('rail').innerHTML=STEPS.map(()=>'<i><b></b></i>').join('');
 const stepEls=[...document.querySelectorAll('.step')], railEls=[...document.querySelectorAll('#rail i')];
 document.body.classList.add('night'); document.querySelector('meta[name=theme-color]').content='#12151A';
 const stillURL=n=>HERO+'still/'+n+'-'+SZ+'.jpg';
 const IMGS={}; function still(n){ if(!IMGS[n]){ const im=new Image(); im.decoding='async'; im.src=stillURL(n); IMGS[n]=im; } return IMGS[n]; }
-['s0-blueprint','o-found','house'].forEach(still);
-addEventListener('load',()=>{ ['o-frame','o-sheath','o-wrap','q-wrap','q-siding','k-rough','k-white','k-sage','k-navy','k-oak'].forEach(still); });
-const HLA=$('hla'), HLB=$('hlb'), HLK=$('hlk'), MEDIA=$('media');
+const HLA=$('hla'), HLB=$('hlb'), HLK=$('hlk'), MEDIA=$('media'), BUILD=$('build'), PLAYBTN=$('playbtn');
 HLA.src=stillURL('s0-blueprint');
 function setSrc(el,n){ const u=stillURL(n); if(el.dataset.n!==n){ el.dataset.n=n; el.src=u; } }
-/* clips: one muted inline video per clip, made on demand; a phone that refuses to play video falls back to the stills */
-const VID={}; let videoOK=!REDUCED;
-function clip(name){
-  if(!CLIPS.includes(name)||!videoOK) return null;
-  if(VID[name]) return VID[name];
-  const v=document.createElement('video'); v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='auto'; v.src=HERO+name+'-'+SZ+'.mp4';
-  v.ready=false; v.want=null;
-  v.addEventListener('loadeddata',()=>{ v.ready=true; });
-  v.addEventListener('seeked',()=>{ if(v.want!=null&&Math.abs(v.currentTime-v.want)>.02){ const w=v.want; v.want=null; v.currentTime=w; } else v.want=null; });
-  MEDIA.insertBefore(v,HLK);
-  const p=v.play(); if(p&&p.then) p.then(()=>v.pause()).catch(()=>{ videoOK=false; });   /* wakes iOS so it will paint frames while paused */
-  VID[name]=v; return v;
+function heroP(){ const r=BUILD.getBoundingClientRect(), span=r.height-innerHeight; return clamp01(-r.top/Math.max(span,1)); }
+
+/* ---- the film ---- */
+const V=document.createElement('video'); let filmOn=false, canPlay=true, primed=false;
+const SAVE=!!(navigator.connection&&navigator.connection.saveData);
+if(!REDUCED&&!SAVE){
+  V.muted=true; V.playsInline=true; V.setAttribute('playsinline',''); V.setAttribute('muted',''); V.preload='auto'; V.disableRemotePlayback=true; V.src=HERO+'film-'+SZ+'.mp4';
+  V.addEventListener('loadeddata',()=>{ filmOn=true; V.classList.add('on'); idleAt=Math.max(idleAt,performance.now()+600); wake(); });
+  V.addEventListener('error',()=>{ filmOn=false; V.classList.remove('on'); setAuto(false); });
+  MEDIA.insertBefore(V,HLK);
 }
-function seek(v,t){ if(!v.duration) return; const want=Math.min(v.duration-.04,Math.max(0,t*v.duration)); if(v.seeking){ v.want=want; return; } if(Math.abs(v.currentTime-want)>.015) v.currentTime=want; }
+function tryPlay(){ if(!V.paused) return; const pr=V.play(); if(pr&&pr.catch) pr.catch(()=>{ canPlay=false; setAuto(false); }); }
+/* a phone in low-power mode only lets video play after a touch: the first touch tries again */
+function prime(){ if(primed||REDUCED||!filmOn) return; primed=true; if(canPlay) return; canPlay=true;
+  const pr=V.play(); if(pr&&pr.then) pr.then(()=>{ if(!auto) V.pause(); }).catch(()=>{ canPlay=false; }); }
+
+/* ---- you scroll: the film chases the scroll position ---- */
+function chase(u){
+  const want=Math.min(filmT(u),(V.duration||END)-.05), cur=V.currentTime, d=want-cur;
+  if(Math.abs(d)<.04){ if(!V.paused) V.pause(); return; }
+  if(d>0&&d<7&&canPlay){                              /* ahead of the picture: play forward, faster the further behind we are */
+    const r=Math.min(4,Math.max(.75,Math.round(d*1.5*4)/4));
+    if(V.playbackRate!==r) V.playbackRate=r;
+    if(!V.seeking) tryPlay();
+    return;
+  }
+  if(!V.paused) V.pause();
+  if(V.seeking) return;
+  if(d>=7) V.currentTime=canPlay?want-.9:want;        /* a big jump: land just before it and play in */
+  else V.currentTime=Math.abs(d)<.3||!canPlay&&d>0?want:cur+d*.35;   /* scrolling back up: glide there */
+}
+
+/* ---- nobody is scrolling: the film plays and the page follows it ---- */
+let auto=false, userPaused=false, lastDir=0, idleAt=performance.now()+2600, touching=false, ua=0, holdT0=0, expectY=-1;
+function setAuto(on){ if(auto===on) return; auto=on;
+  if(on){ ua=shownU(uFor(heroP())); if(ua>=HOUSE&&ua<HOUSE+HOLD) holdT0=performance.now()-(ua-HOUSE)*1000; V.playbackRate=1; }
+  document.documentElement.style.scrollBehavior=on?'auto':'';
+  btnState(); }
+function jump(y){ const h=document.documentElement; h.style.scrollBehavior='auto'; expectY=y; scrollTo(0,y); if(!auto) h.style.scrollBehavior=''; }
+function btnState(){ const playing=auto||(!userPaused&&filmOn&&canPlay&&lastDir>=0&&heroP()<P1); PLAYBTN.classList.toggle('playing',playing); PLAYBTN.setAttribute('aria-label',playing?'Pause the film':'Play the film'); PLAYBTN.hidden=!filmOn||!canPlay; }
+function autoStep(now){
+  if(ua<HOUSE){
+    if(V.playbackRate!==1) V.playbackRate=1; tryPlay();
+    ua=Math.max(ua,Math.min(V.currentTime,HOUSE));
+    if(V.currentTime>=HOUSE-.03){ V.pause(); ua=HOUSE; holdT0=now; }
+  } else if(ua<HOUSE+HOLD){
+    if(!V.paused) V.pause(); ua=Math.min(HOUSE+HOLD,HOUSE+(now-holdT0)/1000);
+  } else {
+    if(V.currentTime>=END||V.ended){ V.pause(); ua=U; }
+    else { if(V.playbackRate!==1) V.playbackRate=1; tryPlay(); ua=Math.max(ua,uOf(Math.max(V.currentTime,HOUSE+.001))); }
+  }
+  const r=BUILD.getBoundingClientRect(), span=r.height-innerHeight, y=Math.round(scrollY+r.top+pFor(ua)*span+(ua>=U?2:0));
+  if(Math.abs(scrollY-y)>=1) jump(y);
+  if(ua>=U){ lastDir=0; setAuto(false); userPaused=true; btnState(); }     /* the end: the kitchen, with the finishes to try */
+}
+function userActs(dir,real){ if(real) expectY=-1; if(dir) lastDir=dir; idleAt=performance.now()+1500; if(dir>0) userPaused=false; if(auto) setAuto(false); else btnState(); wake(); }
+addEventListener('wheel',e=>userActs(e.deltaY<0?-1:1,1),{passive:true});
+addEventListener('touchstart',()=>{ touching=true; prime(); userActs(0,1); },{passive:true});
+addEventListener('touchend',()=>{ touching=false; idleAt=performance.now()+1500; },{passive:true});
+addEventListener('touchcancel',()=>{ touching=false; },{passive:true});
+addEventListener('keydown',e=>{ const k=e.key; if(k==='ArrowDown'||k==='PageDown'||k===' '||k==='End') userActs(1,1); else if(k==='ArrowUp'||k==='PageUp'||k==='Home') userActs(-1,1); });
+let lastY=scrollY;
+addEventListener('scroll',()=>{ const y=scrollY, dy=y-lastY; lastY=y;
+  if(expectY>=0&&Math.abs(y-expectY)<=3) return;                    /* our own scrolling */
+  if(Math.abs(dy)>=1) userActs(dy<0?-1:1); else wake(); },{passive:true});
+PLAYBTN.addEventListener('click',()=>{ const playing=PLAYBTN.classList.contains('playing');
+  if(playing){ userPaused=true; setAuto(false); if(!V.paused) V.pause(); }
+  else { userPaused=false; lastDir=0; idleAt=0; if(heroP()>=P1){ jump(Math.round(scrollY+BUILD.getBoundingClientRect().top)); V.currentTime=0; } }
+  btnState(); wake(); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(!V.paused) V.pause(); setAuto(false); idleAt=performance.now()+800; } else wake(); });
+
+/* where the picture is right now on the timeline, so the words always match what is on screen */
+function shownU(u){ if(!filmOn) return u; const t=V.currentTime; if(Math.abs(t-filmT(u))<.12) return u;
+  return t>=END-.1?U-.01 : t<HOUSE?t : uOf(t); }
+function stillsAt(u){ const t=filmT(u); let i=0; while(i<CH.length-1&&t>=CH[i+1][0]) i++;
+  const c=CH[i], t1=i<CH.length-1?CH[i+1][0]:END, x=clamp01((t-c[0])/(t1-c[0])), e=x*x*(3-2*x);
+  setSrc(HLA,c[1]); setSrc(HLB,c[2]); HLB.style.opacity=1; HLB.style.setProperty('--m0',(e*125-25)+'%'); HLB.style.setProperty('--m1',(e*125)+'%'); still((CH[i+1]||c)[2]); }
 let finPick='k-white';
 $('steps').addEventListener('click',e=>{ const b=e.target.closest('#fin button'); if(!b) return; finPick=b.dataset.k;
   document.querySelectorAll('#fin button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
   still(finPick); HLK.style.opacity=0; setTimeout(()=>{ setSrc(HLK,finPick); HLK.onload=()=>{ HLK.style.opacity=finPick==='k-white'?0:1; }; if(HLK.complete) HLK.style.opacity=finPick==='k-white'?0:1; },HLK.style.opacity==='1'?200:0); });
-let pNow=0, pTarget=0, lastDrawn=-1, raf=0;
-function heroP(){ const sec=$('build'), r=sec.getBoundingClientRect(), span=r.height-innerHeight; return clamp01(-r.top/Math.max(span,1)); }
-function draw(p){
-  const s=SEGS.find(x=>p>=x.a&&p<x.b)||SEGS[SEGS.length-1], t=clamp01((p-s.a)/(s.b-s.a));
-  MEDIA.style.setProperty('--fx',(s.fx||50)+'%');
-  let shown=null;
-  const c=cam(p); MEDIA.style.setProperty('--z',c[0].toFixed(4)); MEDIA.style.setProperty('--px',c[1].toFixed(3)+'%'); MEDIA.style.setProperty('--py',c[2].toFixed(3)+'%');
-  if(s.hold){ setSrc(HLA,s.hold); HLB.style.opacity=0; }
-  else {
-    const v=clip(s.clip);
-    setSrc(HLA,s.from); setSrc(HLB,s.to);
-    if(v&&v.ready){ seek(v,t); shown=v; HLB.style.opacity=0; }
-    else { const e=t*t*(3-2*t); HLB.style.opacity=1; HLB.style.setProperty('--m0',(e*125-25)+'%'); HLB.style.setProperty('--m1',(e*125)+'%'); }
-    /* warm up the next clip while this one plays */
-    const nx=SEGS[SEGS.indexOf(s)+1]; if(nx&&nx.clip&&t>.4) clip(nx.clip);
+
+let lastKey='', raf=0, heroSeen=true;
+function frame(now){ raf=0; now=now||performance.now();
+  if(!heroSeen&&filmOn){ if(!V.paused) V.pause(); return; }   /* scrolled past: leave the film where it is */
+  const p=heroP(), uScroll=REDUCED?HOUSE+HOLD/2:uFor(p);
+  if(filmOn&&!REDUCED){
+    if(!auto&&!userPaused&&canPlay&&heroSeen&&!touching&&lastDir>=0&&p<P1&&now>idleAt&&!document.hidden&&Math.abs(filmT(uScroll)-V.currentTime)<.25) setAuto(true);
+    if(auto) autoStep(now); else chase(uScroll);
+  } else stillsAt(uScroll);
+  const u=auto?ua:shownU(uScroll), endOn=!auto&&p>=P1-.002&&u>=U-.05, key=u.toFixed(3)+(endOn?p.toFixed(4):'')+(filmOn?1:0);
+  if(key!==lastKey){ lastKey=key;
+    const t=filmT(u); let i=0; while(i<CH.length-1&&t>=CH[i+1][0]) i++; MEDIA.style.setProperty('--fx',CH[i][3]+'%');
+    if(filmOn) HLB.style.opacity=0;
+    HLK.style.display=u>=U-.05?'':'none';
+    if(!REDUCED){
+      const introOn=u<2.4;
+      $('intro').classList.toggle('off',!introOn); $('cue').style.opacity=introOn?1:0;
+      stepEls.forEach((el,k)=>el.classList.toggle('on',!introOn&&(k===LAST?u>=U-.05:u>=SU[k][0]&&u<Math.min(SU[k][1],U-.05))));
+      railEls.forEach((el,k)=>el.style.setProperty('--f',k===LAST?(u>=U-.05?clamp01((p-P1)/(1-P1)+.04):0):clamp01((u-SU[k][0])/(SU[k][1]-SU[k][0]))));
+      $('ping').classList.toggle('on',u>HOUSE+.3&&u<HOUSE+HOLD);
+    }
   }
-  for(const k in VID) VID[k].classList.toggle('on',VID[k]===shown);
-  HLK.style.display=s.kitchen?'':'none';
-  if(REDUCED) return;
-  const introOn=p<.045;
-  $('intro').classList.toggle('off',!introOn);
-  $('cue').style.opacity=introOn?1:0;
-  stepEls.forEach((el,i)=>el.classList.toggle('on',!introOn&&p>=STEPS[i][0]&&p<STEPS[i][1]));
-  railEls.forEach((el,i)=>el.style.setProperty('--f',clamp01((p-STEPS[i][0])/(Math.min(STEPS[i][1],1)-STEPS[i][0]))));
-  $('ping').classList.toggle('on',p>.645&&p<.67);
+  /* keep running while the film is playing, catching up, or waiting to start by itself */
+  const waiting=filmOn&&!REDUCED&&!userPaused&&canPlay&&lastDir>=0&&p<P1;
+  if(!REDUCED&&heroSeen&&filmOn&&(auto||waiting||!V.paused||V.seeking||Math.abs(filmT(uScroll)-V.currentTime)>.04)) raf=requestAnimationFrame(frame);
 }
-function loop(){ raf=0; pNow+= (pTarget-pNow)*(SM?.16:.11); if(Math.abs(pTarget-pNow)<.0004) pNow=pTarget;
-  if(Math.abs(pNow-lastDrawn)>.0002){ lastDrawn=pNow; draw(pNow); }
-  if(pNow!==pTarget) raf=requestAnimationFrame(loop); }
-function kick(){ if(REDUCED) return; pTarget=heroP(); if(!raf) raf=requestAnimationFrame(loop); }
-addEventListener('scroll',kick,{passive:true});
-addEventListener('resize',()=>{ lastDrawn=-1; kick(); });
-pNow=pTarget=REDUCED?.655:heroP(); draw(pNow);
+function wake(){ if(!raf) raf=requestAnimationFrame(frame); }
+addEventListener('resize',()=>{ lastKey=''; wake(); });
+if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ heroSeen=e.isIntersecting; if(heroSeen) wake(); else { if(!V.paused) V.pause(); setAuto(false); } })).observe(BUILD);
+['o-found','house'].forEach(still);
+addEventListener('load',()=>{ if(!filmOn) CH.forEach(c=>still(c[2])); FIN.forEach(f=>still(f[0])); });
+btnState(); frame();
 
 /* ================= what we build ================= */
 const VAL=(a,b,what)=>`On Long Island, homes with ${what} sold for about ${a}% to ${b}% more than similar homes without. <a href="https://seancasaccio.com/reno" target="_blank" rel="noopener">See the numbers for your town</a>`;
