@@ -920,9 +920,16 @@ function heroP(){ const r=BUILD.getBoundingClientRect(), span=r.height-innerHeig
 const V=document.createElement('video'); let filmOn=false, canPlay=true, primed=false;
 const SAVE=!!(navigator.connection&&navigator.connection.saveData);
 if(!REDUCED&&!SAVE){
-  V.muted=true; V.playsInline=true; V.setAttribute('playsinline',''); V.setAttribute('muted',''); V.preload='auto'; V.disableRemotePlayback=true; V.src=HERO+'film-d.mp4';
+  V.muted=true; V.playsInline=true; V.setAttribute('playsinline',''); V.setAttribute('muted',''); V.preload='auto'; V.disableRemotePlayback=true;
+  /* the sharpest file this device plays smoothly: HEVC at 1440p on computers and 1080p on phones, else H.264 at 1080p, which everything plays */
+  const BASE='film-d.mp4', HI=SM?['film-mh.mp4','video/mp4; codecs="hvc1.1.6.L120.B0"',1920,1080,36e5]:['film-hd.mp4','video/mp4; codecs="hvc1.1.6.L150.B0"',2560,1440,66e5];
+  let usingHi=false; const HI_READY=false;
+  (async()=>{ let f=BASE;
+    try{ if(HI_READY&&V.canPlayType(HI[1])&&navigator.mediaCapabilities){ const r=await navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:HI[1],width:HI[2],height:HI[3],bitrate:HI[4],framerate:24}}); if(r.supported&&r.smooth){ f=HI[0]; usingHi=true; } } }catch(e){}
+    V.src=HERO+f; })();
   V.addEventListener('loadeddata',()=>{ filmOn=true; V.classList.add('on'); idleAt=Math.max(idleAt,performance.now()+600); wake(); });
-  V.addEventListener('error',()=>{ filmOn=false; V.classList.remove('on'); setAuto(false); });
+  V.addEventListener('error',()=>{ if(usingHi){ usingHi=false; V.src=HERO+BASE; return; }   /* the sharper file would not play after all */
+    filmOn=false; V.classList.remove('on'); setAuto(false); });
   MEDIA.insertBefore(V,HLK);
 }
 function tryPlay(){ if(!V.paused) return; const pr=V.play(); if(pr&&pr.catch) pr.catch(()=>{ canPlay=false; setAuto(false); }); }
