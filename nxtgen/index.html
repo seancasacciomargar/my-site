@@ -879,7 +879,7 @@ function paintHouse(svg,p){
    back up or jump far. Stop scrolling and it carries on playing from there.
    If the film cannot load or play (or the visitor asked for reduced motion) the page shows the same story as stills. */
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HERO='/nxtgen/hero/', SM=matchMedia('(max-width:820px)').matches, SZ=SM?'m':'d';
+const HERO='/nxtgen/hero/', SM=matchMedia('(max-width:820px)').matches, SZ=SM&&(window.devicePixelRatio||1)<2?'m':'d';   /* phones have sharp screens: they get the full-size pictures too */
 const T={"o1":0,"o2":7.812,"o3":15.438,"p4":23.25,"pb":31.208,"x2-siding":36.979,"x3-finish":44.792,"q1":52.75,"qA":60.708,"qB":68.667,"q3":76.625,"q4":84.583,"END":92.542};   /* where each clip starts in the film, in seconds (written by the build script) */
 const END=T.END-.06, HOUSE=T.q1, HOLD=2.6, U=END+HOLD;   /* HOUSE: the finished house, held for HOLD seconds before the walk to the door */
 /* one timeline u (seconds): the film, with the hold on the finished house spliced in. Scroll P0..P1 runs along it. */
@@ -920,7 +920,7 @@ function heroP(){ const r=BUILD.getBoundingClientRect(), span=r.height-innerHeig
 const V=document.createElement('video'); let filmOn=false, canPlay=true, primed=false;
 const SAVE=!!(navigator.connection&&navigator.connection.saveData);
 if(!REDUCED&&!SAVE){
-  V.muted=true; V.playsInline=true; V.setAttribute('playsinline',''); V.setAttribute('muted',''); V.preload='auto'; V.disableRemotePlayback=true; V.src=HERO+'film-'+SZ+'.mp4';
+  V.muted=true; V.playsInline=true; V.setAttribute('playsinline',''); V.setAttribute('muted',''); V.preload='auto'; V.disableRemotePlayback=true; V.src=HERO+'film-d.mp4';
   V.addEventListener('loadeddata',()=>{ filmOn=true; V.classList.add('on'); idleAt=Math.max(idleAt,performance.now()+600); wake(); });
   V.addEventListener('error',()=>{ filmOn=false; V.classList.remove('on'); setAuto(false); });
   MEDIA.insertBefore(V,HLK);
