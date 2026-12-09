@@ -101,7 +101,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 /* the ratings sit under the build the whole way down, and light up gold with the house at the end */
 .trust{position:absolute;left:var(--pad);bottom:38px;display:flex;align-items:center;gap:30px;font-size:1.02rem;font-weight:550;color:var(--ink);white-space:nowrap}
 .trust .t5,.trust .tb{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
-.trust .tb:hover>span{text-decoration:underline}
+.trust .tb:hover>span,.trust .t5:hover>span:last-child{text-decoration:underline}
+.trust.foot{position:static;flex-wrap:wrap;gap:12px 30px;margin-bottom:26px;white-space:normal}
 .trust .stars{display:flex;gap:2px}
 .trust svg{width:19px;height:19px;fill:var(--gold-solid);transition:fill .5s,filter .5s}
 .trust b{font-weight:800}
@@ -400,6 +401,7 @@ footer a{color:var(--ink)}
   .intro.off{opacity:1;transform:none;pointer-events:auto}
   .rail,.scrollcue{display:none}
   .trust{position:static;grid-column:1/-1;margin-top:18px;flex-wrap:wrap}
+  .trust.foot{margin-top:0}
   *{transition:none!important;animation:none!important}
 }
 @media(max-width:399px){.signin .xs{display:none}}
@@ -495,7 +497,7 @@ footer a{color:var(--ink)}
       <div class="ping" id="ping"><img src="/nxtgen/img/portico-s.jpg" alt=""><div><b>New in your portal</b><small>Final photos and your paid receipt</small></div></div>
     </div>
     <div class="trust" id="trust">
-      <span class="t5"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg></span><span><b>5-star</b><span class="r"> rated</span> on Google</span></span>
+      <a class="t5" href="https://g.page/r/CSR5E81CeHT-EBM" target="_blank" rel="noopener" aria-label="5-star rated on Google. Opens our Google profile in a new tab."><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg></span><span><b>5-star</b><span class="r"> rated</span> on Google</span></a>
       <a class="tb" href="https://www.bbb.org/us/ny/bellport/profile/residential-general-contractor/nxt-gen-contracting-inc-0121-87178727" target="_blank" rel="noopener" aria-label="A+ rating with the Better Business Bureau. Opens our BBB profile in a new tab."><b>A+</b><span class="lg">rating with the Better Business Bureau</span><span class="sm">BBB rating</span></a>
     </div>
     <div class="rail" id="rail" aria-hidden="true"></div>
@@ -748,6 +750,10 @@ footer a{color:var(--ink)}
 </main>
 
 <footer>
+  <div class="wrap"><div class="trust foot" id="trustf">
+<a class="t5" href="https://g.page/r/CSR5E81CeHT-EBM" target="_blank" rel="noopener" aria-label="5-star rated on Google. Opens our Google profile in a new tab."><span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg></span><span><b>5-star</b><span class="r"> rated</span> on Google</span></a>
+<a class="tb" href="https://www.bbb.org/us/ny/bellport/profile/residential-general-contractor/nxt-gen-contracting-inc-0121-87178727" target="_blank" rel="noopener" aria-label="A+ rating with the Better Business Bureau. Opens our BBB profile in a new tab."><b>A+</b><span class="lg">rating with the Better Business Bureau</span><span class="sm">BBB rating</span></a>
+</div></div>
   <div class="wrap f">
     <div>
       <b style="color:var(--ink)">NXT-GEN Contracting INC</b><br>
@@ -758,7 +764,7 @@ footer a{color:var(--ink)}
       <a href="https://www.instagram.com/nxtgencontractingli" target="_blank" rel="noopener">Instagram @nxtgencontractingli</a> &middot;
       <a href="https://www.tiktok.com/@nxtgencontractinginc" target="_blank" rel="noopener">TikTok @nxtgencontractinginc</a> &middot;
       <a href="https://www.linkedin.com/company/nxt-gen-contracting" target="_blank" rel="noopener">LinkedIn</a><br>
-      <a href="https://g.page/r/CSR5E81CeHT-EBM/review" target="_blank" rel="noopener">5-star rated on Google</a> &middot; <a href="https://portal.nxt-gencontracting.com/login">Client portal</a> &middot; <a href="https://portal.nxt-gencontracting.com/privacy">Privacy</a>
+      <a href="https://g.page/r/CSR5E81CeHT-EBM/review" target="_blank" rel="noopener">Leave us a Google review</a> &middot; <a href="https://portal.nxt-gencontracting.com/login">Client portal</a> &middot; <a href="https://portal.nxt-gencontracting.com/privacy">Privacy</a>
     </div>
   </div>
   <div class="wrap" style="margin-top:18px;font-size:.8rem;max-width:1240px">
@@ -929,6 +935,7 @@ function buildTick(){
   railEls.forEach((el,i)=>el.style.setProperty('--f',clamp01((p-STEPS[i][0])/(Math.min(STEPS[i][1],1)-STEPS[i][0]))));
   $('ping').classList.toggle('on',p>.93);
 }
+if('IntersectionObserver' in window) new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('lit'); o.disconnect(); } }),{threshold:.6}).observe($('trustf')); else $('trustf').classList.add('lit');
 let ticking=false;
 addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(()=>{ buildTick(); ticking=false; }); } },{passive:true});
 addEventListener('resize',()=>{ lastP=-1; buildTick(); });
