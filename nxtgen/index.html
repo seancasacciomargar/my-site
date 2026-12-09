@@ -141,6 +141,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hs .g-dim > *{stroke:var(--blue)} .hs .g-dim text{stroke:none;fill:var(--blue);font:600 13px Archivo,sans-serif;font-variation-settings:var(--tight)}
 .hs .fill-wall{fill:var(--h-wall);stroke:none} .hs .fill-roof{fill:var(--h-roof);stroke:none} .hs .fill-trim{fill:var(--h-trim);stroke:none}
 .hs .fill-door{fill:var(--h-door);stroke:none} .hs .fill-green{fill:var(--h-green);stroke:none} .hs .fill-paper{fill:var(--paper);stroke:none}
+.hs .g-wrap .sheet{fill:#FBFCFB;stroke:none} .hs .g-wrap line{stroke:var(--muted);stroke-width:.8}
+.hs .g-wrap text{fill:#16191D;font:800 10.8px Archivo,sans-serif;font-variation-settings:var(--wide);letter-spacing:-.01em}
+.hs .g-wrap image,.hs .g-wrap text{opacity:.88} .hs .g-wrap .roll{fill:#FBFCFB;stroke:#16191D;stroke-width:1.2;opacity:0}
 .hs .g-skin .glass{fill:var(--paper);fill-opacity:var(--t,0)}
 .hs .glow{fill:#F6C768}
 .hs .stamp rect{fill:none;stroke:var(--gold);stroke-width:2.4} .hs .stamp text{fill:var(--gold);font:800 21px Archivo,sans-serif;font-variation-settings:var(--wide);letter-spacing:.02em}
@@ -773,6 +776,13 @@ function houseSVG(id,interactive){
   const wins=[[214,356,60,62],[466,356,60,62],[214,248,60,58],[340,248,60,58],[466,248,60,58]];
   const roof='166,226 574,226 546,146 194,146', wing='560,330 694,330 712,372 560,372', gable='316,364 370,334 424,364';
   let studs='',sid='',shin='',raft='',bal='',pav='';
+  /* house wrap: three sheets rolled out left to right, printed with the NXT-GEN mark, with the window and door openings cut out */
+  const logo=p=>`<image href="/nxtgen/img/mark-ink.png" x="${p[0]}" y="${p[1]}" width="25.4" height="12"/><text x="${p[0]+29}" y="${p[1]+10.1}">NXT-GEN</text>`;
+  const hole=w=>`M${w[0]} ${w[1]}v${w[3]}h${w[2]}v${-w[3]}z`;
+  const sheet=(n,a,b,x,y,w,h,holes,logos,seam)=>`<g data-a="${a}" data-b="${b}" data-wipe="${id}w${n}r" data-ww="${w}"><g clip-path="url(#${id}w${n})"><path class="sheet" fill-rule="evenodd" d="M${x} ${y}h${w}v${h}h${-w}z${holes.map(hole).join('')}"/>${logos.map(logo).join('')}${seam}</g><rect class="roll" x="${x-3}" y="${y-4}" width="6" height="${h+8}" rx="3"/></g>`;
+  const wrap=sheet(1,.6,.63,180,339,380,113,[wins[0],wins[1],[350,376,40,76]],[[256,342.500],[388,342.500],[222,429],[432,429]],ln(180,339,560,339))+
+             sheet(2,.622,.652,180,226,380,113,wins.slice(2),[[256,231],[388,231],[190,316],[322,316],[454,316]],'')+
+             sheet(3,.645,.665,560,372,144,80,[[586,392,92,60]],[[590,376]],ln(560,372,704,372));
   for(let x=180;x<=560;x+=19){ studs+=ln(x,232,x,330)+ln(x,342,x,446); }
   for(let x=578;x<=704;x+=18) studs+=ln(x,378,x,446);
   for(let i=0;i<=16;i++) raft+=ln(166+i*25.5,226,194+i*22,146);
@@ -787,7 +797,8 @@ function houseSVG(id,interactive){
   const shrubs=[[204,456,15],[236,458,13],[300,457,14],[438,457,14],[474,458,13],[534,456,15]];
   let s=`<svg class="hs" id="${id}" viewBox="40 96 730 462" role="img" aria-label="${interactive?'A finished house. Choose a part to see what we build there.':'A house being drawn and built, one stage at a time.'}">
   <defs><clipPath id="${id}r"><polygon points="${roof}"/><polygon points="${wing}"/></clipPath>
-  <filter id="${id}g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>`;
+  <filter id="${id}g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+  ${[[180,339,113],[180,226,113],[560,372,80]].map((c,i)=>`<clipPath id="${id}w${i+1}"><rect id="${id}w${i+1}r" x="${c[0]}" y="${c[1]}" width="0" height="${c[2]}"/></clipPath>`).join('')}</defs>`;
   // colour fills sit under the linework
   s+=G('fade g-fill',.74,.84,
     `<polygon class="fill-roof" points="${roof}"/><polygon class="fill-roof" points="${wing}"/><rect class="fill-roof" x="468" y="116" width="26" height="30"/>
@@ -806,9 +817,10 @@ function houseSVG(id,interactive){
   s+=G('fade stamp',.34,.4,`<g transform="rotate(-7 640 190)"><rect x="566" y="158" width="170" height="62" rx="8"/><text x="651" y="186" text-anchor="middle">Approved</text><text class="s2" x="651" y="207" text-anchor="middle">signed from your phone</text></g>`,'.62,.72');
   s+=G('draw g-found',.34,.46,rc(180,452,380,18)+rc(560,452,144,18));
   s+=G('draw thin g-frame',.46,.6,studs+ln(180,226,560,226)+ln(180,232,560,232)+ln(180,330,560,330)+ln(180,336,560,336)+ln(180,342,560,342)+ln(180,446,560,446)+ln(560,372,704,372)+ln(560,378,704,378)+ln(560,446,704,446)+raft,'.68,.78');
+  s+=G('fade g-wrap',.598,.602,wrap,'.74,.8');
   s+=G('draw g-roof',.56,.66,`<polygon points="${roof}"/><polygon points="${wing}"/>${rc(468,116,26,30)}`);
   s+=`<g clip-path="url(#${id}r)">`+G('draw thin g-shin',.6,.68,shin)+`</g>`;
-  s+=G('draw thin g-sid',.64,.74,sid);
+  s+=G('draw thin g-sid',.665,.74,sid);
   s+=G('draw g-skin',.62,.74,rc(180,226,380,226)+rc(560,372,144,80)+winFrames+rc(350,376,40,76,'glass')+rc(586,392,92,60,'glass'));
   s+=G('fade g-fill',.74,.84,rc(350,376,40,76,'fill-door')+rc(586,392,92,60,'fill-trim'));
   s+=G('draw g-finish',.76,.88,
@@ -845,6 +857,8 @@ function paintHouse(svg,p){
     let t=clamp01((p-g.dataset.a)/(g.dataset.b-g.dataset.a));
     if(g.dataset.out){ const o=g.dataset.out.split(','); t*=1-clamp01((p-o[0])/(o[1]-o[0])); }
     g.style.setProperty('--t',t.toFixed(3));
+    if(g.dataset.wipe){ const w=g.dataset.ww*t, r=g._r||(g._r=svg.querySelector('#'+g.dataset.wipe)), roll=g.lastElementChild;   /* the wrap unrolls */
+      r.setAttribute('width',w.toFixed(1)); roll.setAttribute('transform','translate('+w.toFixed(1)+' 0)'); roll.style.opacity=t>0&&t<1?1:0; }
   });
 }
 
