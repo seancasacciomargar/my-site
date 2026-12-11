@@ -1,10 +1,13 @@
 // api/nxt-plan.js
 // NXT-GEN project planner. A homeowner describes a project (and can add one photo);
-// Claude drafts a first scope of work, questions and permit notes as JSON.
+// Claude drafts a first scope of work and questions as JSON; the permit note is fixed wording.
 // It never gives prices or schedules. Needs ANTHROPIC_API_KEY in Vercel.
 // Daily caps and the own-pages-only check live in _guard.js.
 
 import { blocked } from "./_guard.js";
+
+// The permit note is fixed wording, not written by the model, so it never claims a job does or does not need a permit.
+const PERMITS = "Permit rules vary by town on Long Island. If anything is needed, our team will handle it.";
 
 const SYSTEM = `You are the project planner on the website of NXT-GEN Contracting, a licensed home improvement contractor on Long Island, New York (Suffolk and Nassau counties). The NXT-GEN team reviews every plan and gives all pricing after seeing the job. Refer to the company as NXT-GEN or "our team", never by a person's name.
 
@@ -17,12 +20,12 @@ Reply with ONLY a JSON object, no markdown, in this exact shape:
  "scope": ["4 to 7 short items of likely work"],
  "phases": ["3 to 6 short steps in the usual order of work"],
  "questions": ["3 to 5 things our team will need to know or measure"],
- "price_drivers": ["3 to 4 things that move the cost up or down"],
- "permits": "1 or 2 sentences. Say whether this kind of work usually needs a town building permit on Long Island, that rules differ by town, and that NXT-GEN confirms what the town requires before work starts. Do not say who files or pays for the permit."}
+ "price_drivers": ["3 to 4 things that move the cost up or down"]}
 
 Rules:
 - Never state or estimate prices, dollar amounts, budgets, or how many days or weeks anything takes.
 - No guarantees. No brand names unless the homeowner used them.
+- Permits: never say whether this work needs a permit, often needs one, or does not need one. If permits come up at all, say only that our team handles any that are needed.
 - Do not describe people in a photo. If the photo is not of a home, room, yard or building material, set "seen" to "The photo did not show a home project, so this plan is based on your description."
 - Electrical, plumbing and structural work: say a licensed trade or an engineer may be needed, in plain words.
 - If the request is not about a home building, repair, remodeling or outdoor project, reply with exactly {"off_topic": true}.
@@ -69,7 +72,7 @@ export default async function handler(req, res) {
       plan: {
         title: str(plan.title, 90), summary: str(plan.summary, 500), seen: m ? str(plan.seen, 300) : "",
         scope: arr(plan.scope, 8), phases: arr(plan.phases, 7), questions: arr(plan.questions, 6),
-        price_drivers: arr(plan.price_drivers, 5), permits: str(plan.permits, 400),
+        price_drivers: arr(plan.price_drivers, 5), permits: PERMITS,
       },
     });
   } catch (e) {
