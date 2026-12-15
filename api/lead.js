@@ -49,9 +49,11 @@ export default async function handler(req, res) {
   const source = clean(b.source, 200);
   const page = clean(b.page, 60);
   const type = TYPES[b.type] ? b.type : "other";
-  // Which site sent it, and an optional photo from the NXT-GEN project planner.
+  // Which site sent it, and up to 5 optional photos from the NXT-GEN project planner.
   const site = b.site === "nxtgen" ? "the NXT-GEN site" : "seancasaccio.com";
-  const pm = typeof b.photo === "string" && b.photo.length < 2800000 ? b.photo.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/) : null;
+  // "photos" is the list; an older copy of the page sends one as "photo". The portal takes under 4 MB in all.
+  const photos = (Array.isArray(b.photos) ? b.photos : [b.photo]).filter((p) => typeof p === "string" && p.length < 2800000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p)).slice(0, 5);
+  while (photos.length > 1 && photos.reduce((n, p) => n + p.length, 0) > 3600000) photos.pop();
 
   if (!name) return res.status(400).json({ error: "Please add your name." });
   if (!phone && !email) return res.status(400).json({ error: "Please add a phone number or email so Sean can reach you." });
@@ -88,14 +90,14 @@ export default async function handler(req, res) {
         reply_to: email || undefined,
         subject: `[${t.group}] New lead: ${name} (${t.label})`,
         text,
-        html: pm ? html.replace(/<\/div>$/, `<p style="color:#666">Their photo is attached.</p></div>`) : html,
-        attachments: pm ? [{ filename: "project-photo.jpg", content: pm[1] }] : undefined,
+        html: photos.length ? html.replace(/<\/div>$/, `<p style="color:#666">${photos.length > 1 ? `Their ${photos.length} photos are attached.` : "Their photo is attached."}</p></div>`) : html,
+        attachments: photos.length ? photos.map((p, i) => ({ filename: `project-photo${photos.length > 1 ? "-" + (i + 1) : ""}.jpg`, content: p.slice(23) })) : undefined,
       }),
     });
     if (!r.ok) return res.status(502).json({ error: "Couldn't send right now. Please call or text (631) 316-7922." });
     // A plan from the NXT-GEN planner is also filed in the portal's Website leads list, where Sean
     // approves or dismisses it. The email above has already gone, so a failure here loses nothing.
-    if (portalPlan) await fileInPortal({ name, phone, email, message: clean(b.words, 1200), plan: b.plan, photo: pm ? b.photo : null, sms_ok: smsOk, sms_text: smsOk ? clean(b.sms_text, 400) : "" });
+    if (portalPlan) await fileInPortal({ name, phone, email, message: clean(b.words, 1200), plan: b.plan, photos, sms_ok: smsOk, sms_text: smsOk ? clean(b.sms_text, 400) : "" });
     return res.status(200).json({ ok: true });
   } catch (e) {
     return res.status(500).json({ error: "Couldn't send right now. Please call or text (631) 316-7922." });

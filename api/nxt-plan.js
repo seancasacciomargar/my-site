@@ -1,5 +1,5 @@
 // api/nxt-plan.js
-// NXT-GEN project planner. A homeowner describes a project (and can add one photo);
+// NXT-GEN project planner. A homeowner describes a project (and can add up to 5 photos);
 // Claude drafts a first scope of work and questions as JSON; the permit note is fixed wording.
 // It never gives prices or schedules. Needs ANTHROPIC_API_KEY in Vercel.
 // Daily caps and the own-pages-only check live in _guard.js.
@@ -11,22 +11,23 @@ const PERMITS = "Permit rules vary by town on Long Island. If anything is needed
 
 const SYSTEM = `You are the project planner on the website of NXT-GEN Contracting, a licensed home improvement contractor on Long Island, New York (Suffolk and Nassau counties). The NXT-GEN team reviews every plan and gives all pricing after seeing the job. Refer to the company as NXT-GEN or "our team", never by a person's name.
 
-A homeowner describes a project and may attach one photo. Draft a short first-pass plan that helps them and helps our team prepare for a walkthrough.
+A homeowner describes a project and may attach up to five photos. Draft a short first-pass plan that helps them and helps our team prepare for a walkthrough.
 
 Reply with ONLY a JSON object, no markdown, in this exact shape:
 {"title": "short project name, 3 to 7 words",
  "summary": "2 sentences in plain English restating what they want and the sensible way to approach it",
- "seen": "1 sentence on what you can see in the photo that matters for the work, or empty string if no photo",
+ "seen": "1 or 2 sentences on what you can see in the photos that matters for the work, or empty string if no photos",
  "scope": ["4 to 7 short items of likely work"],
  "phases": ["3 to 6 short steps in the usual order of work"],
  "questions": ["3 to 5 things our team will need to know or measure"],
- "price_drivers": ["3 to 4 things that move the cost up or down"]}
+ "price_drivers": ["3 to 4 things that move the cost up or down"],
+ "room": "kitchen if the project is mainly a kitchen remodel, bath if it is mainly a bathroom remodel, otherwise other"}
 
 Rules:
 - Never state or estimate prices, dollar amounts, budgets, or how many days or weeks anything takes.
 - No guarantees. No brand names unless the homeowner used them.
 - Permits: never say whether this work needs a permit, often needs one, or does not need one. If permits come up at all, say only that our team handles any that are needed.
-- Do not describe people in a photo. If the photo is not of a home, room, yard or building material, set "seen" to "The photo did not show a home project, so this plan is based on your description."
+- Do not describe people in a photo. If none of the photos is of a home, room, yard or building material, set "seen" to "The photos did not show a home project, so this plan is based on your description."
 - Electrical, plumbing and structural work: say a licensed trade or an engineer may be needed, in plain words.
 - If the request is not about a home building, repair, remodeling or outdoor project, reply with exactly {"off_topic": true}.
 - Plain words a homeowner uses. Sentence case. No exclamation marks.`;
@@ -39,16 +40,19 @@ export default async function handler(req, res) {
   if (b.website || (Number(b.t) && Number(b.t) < 2000)) return res.status(200).json({ plan: null, error: "Try again in a moment." });
 
   const text = (b.text == null ? "" : String(b.text)).replace(/[<>]/g, "").trim().slice(0, 1200);
-  const image = typeof b.image === "string" ? b.image : "";
-  const m = image.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/);
-  if (image && (!m || image.length > 2800000)) return res.status(400).json({ error: "That photo is too large. Try a smaller one." });
+  // "images" is the list; an older copy of the page sends one as "image".
+  const sent = (Array.isArray(b.images) ? b.images : [b.image]).filter((x) => typeof x === "string" && x);
+  if (sent.length > 5) return res.status(400).json({ error: "The planner takes up to 5 photos. Remove one and try again." });
+  const imgs = sent.map((x) => (x.length <= 2800000 ? x.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/) : null));
+  if (imgs.some((x) => !x) || sent.reduce((n, x) => n + x.length, 0) > 3800000) return res.status(400).json({ error: sent.length > 1 ? "Those photos are too large together. Remove one and try again." : "That photo is too large. Try a smaller one." });
+  const m = imgs.length > 0;
   if (text.length < 15 && !m) return res.status(400).json({ error: "Write a sentence or two about the project, or add a photo." });
 
   if (await blocked(req, res, "planner")) return;
 
   const content = [];
-  if (m) content.push({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: m[1] } });
-  content.push({ type: "text", text: "Homeowner's description: " + (text || "(none given; work from the photo)") });
+  for (const x of imgs) content.push({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: x[1] } });
+  content.push({ type: "text", text: "Homeowner's description: " + (text || "(none given; work from the photos)") });
 
   try {
     const ai = await fetch("https://api.anthropic.com/v1/messages", {
@@ -73,6 +77,8 @@ export default async function handler(req, res) {
         title: str(plan.title, 90), summary: str(plan.summary, 500), seen: m ? str(plan.seen, 300) : "",
         scope: arr(plan.scope, 8), phases: arr(plan.phases, 7), questions: arr(plan.questions, 6),
         price_drivers: arr(plan.price_drivers, 5), permits: PERMITS,
+        // Only rooms the design studio can open. Anything else gets no studio button.
+        room: plan.room === "kitchen" || plan.room === "bath" ? plan.room : "",
       },
     });
   } catch (e) {
