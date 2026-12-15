@@ -2,7 +2,7 @@
 // vercel.json rewrites cannot do this because a real /index.html (the real estate site) exists,
 // and existing files win over rewrites. This runs first, only on the paths below.
 // /testimonials is the NXT-GEN reviews page; vercel.json leaves that path out of its send-everything-home redirect.
-export const config = { matcher: ["/", "/robots.txt", "/sitemap.xml", "/testimonials"] };
+export const config = { runtime: "nodejs", matcher: ["/", "/robots.txt", "/sitemap.xml", "/testimonials"] };
 
 const NXT = { "/": "/nxtgen/index.html", "/robots.txt": "/nxtgen/robots.txt", "/sitemap.xml": "/nxtgen/sitemap.xml", "/testimonials": "/nxtgen/testimonials.html" };
 const pass = () => new Response(null, { headers: { "x-middleware-next": "1" } });
