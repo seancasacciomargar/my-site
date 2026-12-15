@@ -80,9 +80,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 .top nav a.studio{background:var(--gold-solid);border:1.5px solid var(--gold-solid);color:var(--gold-ink);border-radius:10px;padding:8px 14px;font-weight:650}
 .top nav a.studio:hover{background:#E8C273;border-color:#E8C273;color:var(--gold-ink)}
 .top .studio .sm{display:none}
-/* six links fit beside the two buttons only on wide screens: a little tighter below 1280px, and below 1100px the links move to the strip under the header */
-@media(max-width:1279px){.top nav{gap:14px}.top .signin .xs{display:none}}
-@media(max-width:1100px){.top nav a:not(.signin):not(.studio){display:none}.top nav{gap:10px}}
+/* seven links fit beside the two buttons only on wide screens: a little tighter below 1360px, and below 1180px the links move to the strip under the header */
+@media(max-width:1359px){.top nav{gap:14px}.top .signin .xs{display:none}}
+@media(max-width:1180px){.top nav a:not(.signin):not(.studio){display:none}.top nav{gap:10px}}
 @media(max-width:520px){.top .studio .lg{display:none}.top .studio .sm{display:inline}.top .signin,.top nav a.studio{padding:8px 11px;font-size:.88rem}.top .signin .xs{display:none}}
 
 /* ---------- the build: one sticky drawing that gets built as you scroll ---------- */
@@ -463,9 +463,14 @@ footer a{color:var(--ink)}
 .rev figcaption{margin-top:8px;font-size:.88rem;color:var(--muted)}
 .rev figcaption b{color:var(--ink)}
 .part .rev{margin-top:18px}
+.revgroup{margin-top:34px;font-size:1.05rem}
+.revlist{columns:2;column-gap:clamp(28px,5vw,64px);margin-top:18px}
+.revlist .rev{break-inside:avoid;margin:0 0 30px;display:inline-block;width:100%}
+.revlist blockquote p+p{margin-top:.7em}
+@media(max-width:820px){.revlist{columns:1}}
 /* phones have no room for the header links, so a strip of them slides in under the header once the opening is passed */
 .tabs{display:none}
-@media(max-width:1100px){
+@media(max-width:1180px){
   .tabs{display:flex;position:fixed;left:0;right:0;top:var(--hh,62px);z-index:59;gap:4px;padding:6px calc(var(--pad) - 8px);overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .3s,visibility .3s}
   .tabs::-webkit-scrollbar{display:none}
   body.past .tabs{transform:none;visibility:visible}
@@ -525,13 +530,14 @@ footer a{color:var(--ink)}
     <a href="#tools">Plan a project</a>
     <a href="#portal">Client portal</a>
     <a href="#ba">Before and after</a>
+    <a href="#reviews">Reviews</a>
     <a href="#work">Recent work</a>
     <a href="#start">Contact</a>
     <a class="studio" data-studio href="https://portal.nxt-gencontracting.com/studio/" target="_blank" rel="noopener"><span class="lg">Design studio</span><span class="sm">Studio</span></a>
     <a class="signin" href="https://portal.nxt-gencontracting.com/login" aria-label="Sign in to my project">Sign in<span class="xs"> to my project</span></a>
   </nav>
 </header>
-<nav class="tabs" id="tabs" aria-label="Sections of this page"><a href="#services">What we build</a><a href="#tools">Plan a project</a><a href="#portal">Client portal</a><a href="#ba">Before and after</a><a href="#work">Recent work</a><a href="#start">Contact</a></nav>
+<nav class="tabs" id="tabs" aria-label="Sections of this page"><a href="#services">What we build</a><a href="#tools">Plan a project</a><a href="#portal">Client portal</a><a href="#ba">Before and after</a><a href="#reviews">Reviews</a><a href="#work">Recent work</a><a href="#start">Contact</a></nav>
 
 <main id="top">
 
@@ -735,9 +741,23 @@ footer a{color:var(--ink)}
 <section class="band" id="ba" style="padding-top:0">
   <div class="wrap">
     <h2>Before and after.</h2>
-    <p class="lede">Nine real jobs, start to finish. Pick one, then drag across the photo or press play to take it from the first day to the last.</p>
+    <p class="lede">Ten real jobs, start to finish. Pick one, then drag across the photo or press play to take it from the first day to the last.</p>
     <div class="chips" id="jobtabs" role="group" aria-label="Choose a job" style="margin-top:20px"></div>
     <div id="job" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ reviews ============ -->
+<section class="band" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <h2>Reviews.</h2>
+    <p class="lede">Rated 5.0 on Google. These are our customers' own words, taken from our Google profile.</p>
+    <h3 class="revgroup">Google reviews</h3>
+    <div class="revlist" id="revlist"></div>
+    <div class="row" style="margin-top:28px">
+      <a class="btn gold" href="https://g.page/r/CSR5E81CeHT-EBM" target="_blank" rel="noopener">Read every review on Google</a>
+      <a class="btn" href="https://g.page/r/CSR5E81CeHT-EBM/review" target="_blank" rel="noopener">Leave us a review</a>
+    </div>
   </div>
 </section>
 
@@ -1039,11 +1059,19 @@ const REVIEWS={
   carla:{who:'Carla C.',job:'paint, flooring and carpet',q:"He did an amazing job painting, updating the flooring in my kitchen, and installing brand-new carpet in my basement. Everything came out beautiful, and I’m so happy with how everything turned out!"},
   carla2:{who:'Carla C.',job:'paint, flooring and carpet',q:"I can be very indecisive when it comes to choosing colors and materials, and he took the time to show me so many different options without ever making me feel rushed or pressured."},
   mike:{who:'Mike T.',job:'flood restoration',q:"NXT-Gen Contracting took on a complete restoration of my home after it suffered extensive flooding, and I cannot say enough good things about the work they did. … You would never know what the house looked like before."},
-  janet:{who:'Janet',job:'a recent customer',q:"The work was done on time, he kept us in the know with daily updates and pictures! They were so considerate of our property and the clean up was better then when they started."}};
+  ron2:{who:'Ron S.',job:'kitchen renovation',q:"If you're looking for quality work, a fantastic crew, and an owner who truly stands behind his work, look no further."}};
+/* The reviews section: each Google review at more length. Paragraphs are word for word; an ellipsis paragraph marks where one was left out. */
+const REV_LONG=[
+  ['ron',["We couldn't be happier with our kitchen renovation! The construction crew was hardworking, respectful, and attentive to every detail. They took a lot of pride in their work, kept everything organized and super clean.","A special thank-you to Sean, the owner, who was wonderful to work with. He was responsive, accommodating, professional, and genuinely cared about making sure we were happy with the results. It's very obvious that customer satisfaction and quality workmanship are extremely important to him.","…","Don't want to leave out that we came in at budget!!! No extra surprises - should have stared with that lol!"]],
+  ['mike',["NXT-Gen Contracting took on a complete restoration of my home after it suffered extensive flooding, and I cannot say enough good things about the work they did. The house had to be completely gutted, right down to the studs and subfloor, and the entire project was coordinated from start to finish. They brought in licensed electricians, plumbers, and HVAC technicians, along with their own crews to handle the insulation, sheetrock, painting, and all the finishing work.","From the initial demolition to the final details, the entire process was handled with an incredible level of professionalism, coordination, and attention to detail. The quality of the workmanship truly exceeded my expectations. They went above and beyond, and the end result is absolutely beautiful. You would never know what the house looked like before."]],
+  ['nick',["I cannot recommend NXT-GEN Contracting enough! They did an absolutely unbelievable job preparing my mother’s home for sale, and the transformation was incredible.","…","They took a property that needed a significant amount of work and completely transformed it into a clean, fresh, market-ready home. Their attention to detail and quality of work were exceptional, and they handled everything professionally from start to finish.","What I appreciated most was that they understood the goal of getting the property into the best possible condition to sell and they delivered exactly that. The difference was night and day."]],
+  ['carla',["From start to finish, the entire experience was wonderful! He did an amazing job painting, updating the flooring in my kitchen, and installing brand-new carpet in my basement. Everything came out beautiful, and I’m so happy with how everything turned out!","What really stood out to me was his patience, professionalism, and willingness to go above and beyond. I can be very indecisive when it comes to choosing colors and materials, and he took the time to show me so many different options without ever making me feel rushed or pressured. He was incredibly understanding and always available to answer any questions I had, no matter the time of day."]],
+  ['kim',["He did such a great job at my mom’s house that I ended up hiring him to do work on mine too! He refreshed my kitchen cabinets with a new color, added a beautiful backsplash, and updated the fixtures, completely changing the look of my kitchen. His crew works insanely fast but is also very thorough, and the quality of their work really shows. He’s patient, easy to work with, and always willing to answer any questions. I’m so happy with everything he’s done and will keep him in mind for future projects!"]]];
 const revHTML=k=>{ const r=REVIEWS[k]; return r?`<figure class="rev"><span class="stars" role="img" aria-label="5 out of 5 stars">${STAR.repeat(5)}</span><blockquote>${esc(r.q)}</blockquote><figcaption><b>${r.who}</b>, ${r.job}. <a href="${GREV}" target="_blank" rel="noopener">Read the full review on Google</a></figcaption></figure>`:''; };
-/* which review goes with which service card, and with which kind of plan. Kinds with no matching review show the general one on a plan and nothing on a card. */
+/* which review goes with which service card, and with which kind of plan. Kinds with no matching review show a general line on a plan and nothing on a card. */
 const REV_PART={kitchen:'ron',floors:'carla',finish:'carla2',basement:'carla',restore:'mike',sale:'nick'};
 const REV_PLAN={kitchen:'ron',floors:'carla',paint:'carla2',basement:'carla',damage:'mike',sale:'nick'};
+$('revlist').innerHTML=REV_LONG.map(([k,ps])=>{ const r=REVIEWS[k]; return `<figure class="rev"><span class="stars" role="img" aria-label="5 out of 5 stars">${STAR.repeat(5)}</span><blockquote>${ps.map(t=>`<p>${esc(t)}</p>`).join('')}</blockquote><figcaption><b>${r.who}</b>, ${r.job}</figcaption></figure>`; }).join('');
 const INTRO={kitchen:'kitchen',bath:'bath',floors:'floor',bedroom:'floor',roof:'exterior',siding:'exterior',windows:'exterior',entry:'exterior',addition:'exterior'};
 function showPart(k){
   const p=PARTS[k]; if(!p) return;
@@ -1101,7 +1129,7 @@ function renderPlan(d){
     <div class="cols"><div><h4>What our team will ask you</h4><ul>${list(d.questions)}</ul></div><div><h4>What moves the price</h4><ul>${list(d.price_drivers)}</ul></div></div>
     ${d.permits?`<div><h4>Permits</h4><p>${esc(d.permits)}</p></div>`:''}
     ${STUDIO_ROOM[d.room]?`<div class="tostudio"><div><h4>${STUDIO_ROOM[d.room].h}</h4><p>${STUDIO_ROOM[d.room].p}</p></div><a class="btn gold" data-studio href="${STUDIO_ROOM[d.room].u}" target="_blank" rel="noopener">See it in the design studio</a></div>`:''}
-    ${revHTML(REV_PLAN[d.job]||'janet')}
+    ${revHTML(REV_PLAN[d.job]||'ron2')}
     <div style="border:1.5px solid var(--gold-solid);border-radius:14px;padding:18px">
       <h4 style="font-size:1.05rem;color:var(--ink)">Send this plan to our team for a real price</h4>
       <div class="field"><label for="s_name">Your name</label><input id="s_name" autocomplete="name"></div>
@@ -1281,7 +1309,10 @@ const JOBS=[
   {id:'oak',tab:'Stairs and floors',h:'Carpet up, oak brought back.',
    p:'Carpet came off the stairs, the living room and the bedrooms upstairs, and the tile came up in the dining room. The hardwood underneath was patched, sanded and refinished.',
    li:['Oak stair treads with painted white risers','AZEK quarter round at the base of the stairs','Hardwood patched, sanded and refinished, upstairs and down','New white baseboard'],
-   fr:[['ba-st-b','b','The stairs under worn gold and rust carpet'],['ba-st-a','a','The same stairs: oak treads and white risers'],['oak-liv-b','b','Gold carpet in the living room'],['oak-liv-a','a','Living room hardwood, refinished'],['oak-bed-b','b','Blue carpet in the bedroom'],['bed-hardwood','a','Bedroom hardwood, refinished'],['oak-dining-b','b','Tile in the dining room'],['oak-d1','d','Hardwood patched and filled'],['oak-d2','d','Sanded to bare wood'],['oak-qr','a','AZEK quarter round at the base of the stairs']]},
+   fr:[['ba-st-b','b','The stairs under worn gold and rust carpet'],['ba-st-a','a','The same stairs: oak treads and white risers'],['oak-qr','a','AZEK quarter round at the base of the stairs'],['oak-liv-b','b','Gold carpet in the living room'],['oak-liv-a','a','Living room hardwood, refinished'],['oak-bed-b','b','Blue carpet in the bedroom'],['bed-hardwood','a','Bedroom hardwood, refinished'],['oak-dining-b','b','Tile in the dining room'],['oak-d1','d','Hardwood patched and filled'],['oak-d2','d','Sanded to bare wood'],['oak-base2','a','Refinished hardwood and new white baseboard'],['oak-base1','a','Refinished hardwood, wall to wall']]},
+  {id:'lr',tab:'Living room',h:'A worn-out living room, made new.',
+   li:['Walls and ceiling painted','New plank flooring','New radiator cover and baseboard','New light fixture'],
+   fr:[['ba-lr-b','b','Stained floor and marked-up walls'],['ba-lr-a','a','The same room: new plank flooring, fresh paint and a new radiator cover']]},
   {id:'cam',tab:'Restoration',h:'A tired house, cleaned up and made bright again.',
    p:'Not every job is a gut renovation. This one was a deep clean and restoration, then primer and fresh paint from the ceilings down.',
    li:['Deep cleaning and restoration throughout','Walls and ceilings primed and painted','Kitchen cabinets and walls repainted'],
