@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reviews and job photos by project type | NXT-GEN Contracting</title>
-<meta name="description" content="Read NXT-GEN Contracting's Google reviews and see photos of finished jobs, filtered by the kind of project: kitchens, bathrooms, siding, roofing, flooring, concrete and more.">
+<meta name="description" content="Read NXT-GEN Contracting's Google reviews and direct customer feedback, with photos of kitchens, bathrooms, siding, roofing, flooring, concrete and more.">
 <link rel="canonical" href="https://nxt-gencontracting.com/testimonials">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NXT-GEN Contracting">
 <meta property="og:title" content="Reviews and job photos by project type | NXT-GEN Contracting">
-<meta property="og:description" content="Our Google reviews and photos of finished jobs, matched to the kind of project you are planning.">
+<meta property="og:description" content="Our Google reviews, direct customer feedback and finished-job photos, matched to the kind of project you are planning.">
 <meta property="og:url" content="https://nxt-gencontracting.com/testimonials">
 <meta property="og:image" content="https://nxt-gencontracting.com/nxtgen/img/flip-aerial-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -190,7 +190,7 @@ footer a{color:var(--ink)}
       <div class="gscore"><b>5.0</b><span class="stars" id="g_stars" role="img" aria-label="5 out of 5 stars"></span><span>on Google</span></div>
       <div>
         <h2>Google reviews</h2>
-        <p>Every Google review so far is five stars, as of December 2026. The reviews on this page are our customers' own words, taken from our Google profile and quoted word for word.</p>
+        <p>Every Google review so far is five stars, as of December 2026. Google reviews are quoted word for word from our profile. Reviews sent directly to us appear separately under “From our clients.”</p>
         <div class="row">
           <a class="btn gold" id="g_all" target="_blank" rel="noopener">Read every review on Google</a>
           <a class="btn" id="g_new" target="_blank" rel="noopener">Leave us a review</a>
@@ -253,7 +253,16 @@ const STUDIO={kitchen:'https://portal.nxt-gencontracting.com/studio/?kitchen=1&r
 const shotsOf=k=>{ const p=PROOF[k]; return [...new Set([...p.shots,...Object.values(p.sub||{}).flatMap(o=>o.shots||[])])].map(shotIx).filter(i=>i>=0); };
 const longHTML=([k,ps])=>{ const r=REVIEWS[k]; return `<figure class="rev">${STARS}<blockquote>${ps.map(t=>`<p>${esc(t)}</p>`).join('')}</blockquote><figcaption><b>${esc(r.who)}</b>, ${esc(r.job)}. <a href="${GREV}" target="_blank" rel="noopener">See it on Google</a></figcaption></figure>`; };
 const shortHTML=k=>{ const r=REVIEWS[k]; return `<figure class="rev">${STARS}<blockquote>${esc(r.q)}</blockquote><figcaption><b>${esc(r.who)}</b>, ${esc(r.job)}. <a href="${GREV}" target="_blank" rel="noopener">Read the full review on Google</a></figcaption></figure>`; };
-const clientHTML=r=>`<figure class="rev">${STARS}<blockquote>${r.q.map(t=>`<p>${esc(t)}</p>`).join('')}</blockquote><figcaption><b>${esc(r.who)}</b>, ${esc(r.job)}</figcaption></figure>`;
+const clientDateFormat=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+const clientHTML=r=>{
+  const details=clientReviewDetails(r)||{}, rating=details.rating;
+  const stars=Number.isInteger(rating)&&rating>=1&&rating<=5
+    ?`<span class="stars" role="img" aria-label="${rating} out of 5 stars">${STAR.repeat(rating)}</span>`:'';
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(details.date||'')?new Date(details.date+'T00:00:00Z'):null;
+  const dated=date&&!Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===details.date
+    ?`<br><time datetime="${esc(details.date)}">${esc(clientDateFormat.format(date))}</time>`:'';
+  return `<figure class="rev">${stars}<blockquote>${r.q.map(t=>`<p>${esc(t)}</p>`).join('')}</blockquote><figcaption><b>${esc(r.who)}</b>, ${esc(r.job)}${dated}</figcaption></figure>`;
+};
 const list=(items,html)=>`<div class="revlist${items.length<2?' one':items.length===2?' two':''}">${items.map(html).join('')}</div>`;
 const shotHTML=i=>{ const s=SHOTS[i], d=DIMS[s[0]]; return `<button class="shot" data-i="${i}"><img src="${IMG+s[0]}-s.jpg" alt="${esc(s[1])}"${d?` width="${d[0]}" height="${d[1]}"`:''} loading="lazy" decoding="async"><span>${esc(s[1])}</span></button>`; };
 const cta=t=>{ const n=t&&t.n, room=t&&t.studio&&STUDIO[t.studio];
@@ -265,14 +274,14 @@ function show(k,fromClick){
   const t=tradeOf(k); CUR=t?t.k:null;
   document.querySelectorAll('#filters .chip').forEach(b=>{ const on=b.dataset.k===(CUR||''); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
     if(on){ const c=$('filters'); c.scrollTo({left:b.offsetLeft-(c.clientWidth-b.offsetWidth)/2,behavior:'auto'}); } });
-  const longs=longReviewsFor(CUR), clients=CLIENT_REVIEWS.filter(r=>!CUR||(r.trades||[]).includes(CUR));
+  const longs=longReviewsFor(CUR), clients=clientReviewsFor(CUR,'');
   let h='';
   if(!t){
     LIST=[];
     h=`<h2>All reviews</h2><p class="sub">Every review we show, in full. Pick a job type above to narrow it down.</p>
       <h3 class="revgroup">Google reviews</h3>${list(longs,longHTML)}
       ${clients.length?`<h3 class="revgroup">From our clients <small>Sent to us directly</small></h3>${list(clients,clientHTML)}`:''}
-      <div class="block"><h2>Browse by job type</h2><div class="tiles">${TRADES.map(x=>{ const sh=shotsOf(x.k), nr=longReviewsFor(x.k).length+CLIENT_REVIEWS.filter(r=>(r.trades||[]).includes(x.k)).length;
+      <div class="block"><h2>Browse by job type</h2><div class="tiles">${TRADES.map(x=>{ const sh=shotsOf(x.k), nr=longReviewsFor(x.k).length+clientReviewsFor(x.k,'').length;
         return `<button class="tile" data-k="${x.k}"><img src="${IMG+SHOTS[sh[0]][0]}-s.jpg" alt="" loading="lazy"><div><b>${esc(label(x))}</b><small>${nr?nr+(nr===1?' review, ':' reviews, '):''}${sh.length} photos</small></div></button>`; }).join('')}</div></div>`;
   } else {
     LIST=shotsOf(t.k);
