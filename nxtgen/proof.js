@@ -54,11 +54,114 @@ const DIMS={"bar":[640,480],"bath-marble":[561,1100],"bath-navy":[640,850],"bath
 /* sizes of the before-and-after photos that the job type views also show */
 Object.assign(DIMS,{"cam-a":[640,479],"cam-kit-a":[640,479],"oak-qr":[640,454]});
 
-/* ================= reviews that came straight from a customer (text, email, the old website) =================
-   Empty until we have the originals. Add one only from the customer's own words, word for word, like this:
-   {who:'First name L.', job:'kitchen remodel', trades:['kitchen'], q:["First paragraph.","Second paragraph."]}
-   They show on the reviews page in their own "From our clients" group, apart from the Google reviews. */
-const CLIENT_REVIEWS=[];
+/* ================= customer reviews supplied for the site =================
+   Preserve the customer's wording and keep these records separate from Google reviews.
+   Dates, ratings and explicit subtype matches are stored in the metadata below. */
+const CLIENT_REVIEWS = [
+  {who:'Sarah J.', job:'Full Kitchen Remodel', trades:['kitchen'], q:["With two kids and a work schedule that's all over the place, I was dreading being without a kitchen. Sean's crew made it way easier than I expected. They cleaned up every evening before leaving, kept me posted on what was happening next, and worked around our routines when they could. Kitchen came out great."]},
+  {who:'David K.', job:'Bathroom Renovation', trades:['bathroom'], q:["I'm pretty picky about tile work and won't sugarcoat it. The grout lines, spacing, and cuts around the fixtures were clean and even. You can tell the guys actually care about how it looks when they step back."]},
+  {who:'Rachel & Tom M.', job:'Emergency Roof Repair', trades:['roofing'], q:["Found a leak after a heavy storm with more rain in the forecast for the weekend. NXT-GEN came out fast, got the spot dried in and covered, and gave us straight answers without any high-pressure sales pitch. Ended up doing the full roof because the old one was done anyway. Crew showed up on time, cleaned up the yard, and we slept much better when the next rain hit."]},
+  {who:'Greg H.', job:'Concrete Shed Foundation', trades:['exterior'], q:["Simple job, done right. Level concrete pad for my shed, fair price, no runaround."]},
+  {who:'Emily C.', job:'Hardwood Flooring', trades:['flooring'], q:["First time doing a floor project like this and I was worried the new boards wouldn't blend with what we already had. They helped pick a close match and stain, and where the old and new meet looks natural. Super happy with it."]},
+  {who:'Mark & Lauren B.', job:'Living Space & Playroom Remodel', trades:['other'], q:["We were running out of room in the house and didn't want to move. NXT-GEN helped turn our back living area into a much more useful space with a playroom for the kids and a spot for us to unwind. They threw in a couple of practical ideas we hadn't thought of. Really opened up how we use the house."]},
+  {who:'Anthony R.', job:'Exterior Painting & Siding Prep', trades:['siding','exterior'], q:["After 20+ years on the house, the outside looked tired—mix of cedar, vinyl, and fiber cement. What stood out most was how much prep they did before putting paint down and fixing up worn siding spots. Didn't feel rushed. Neighbors have already asked who did the outside."]},
+  {who:'Christine M.', job:'Estate Cleanout', trades:['other'], q:["Emptying out a family home is tough enough on its own. The crew was patient, respectful, and careful with the things we wanted to save. Made a stressful week a lot lighter."]},
+  {who:'Jessica N.', job:'Cabinet Painting', trades:['kitchen'], q:["Didn't want to rip out good cabinets and spend a fortune starting from scratch. They painted and refreshed our existing kitchen cabinets and helped tie the look together. Finish is smooth and clean—looks like a whole different kitchen without the full tear-out price."]},
+  {who:'Brian O.', job:'Fence Installation', trades:['exterior'], q:["Solid fence, clean lines, and now the dogs can go out back without me watching every second. Easy process from estimate to finish."]},
+  {who:'Kevin & Lisa W.', job:'Full Roof Replacement', trades:['roofing'], q:["Roof was getting up there in age so we figured we'd replace it on our terms instead of waiting for a leak. Picking shingles and dates was straightforward, crew knocked it out fast, and the yard was spotless when they wrapped. Zero complaints."]},
+  {who:'Patricia G.', job:'Vinyl Siding Installation', trades:['siding'], q:["Huge difference on the outside of the house. New vinyl siding went up clean and the trim around the windows looks sharp."]},
+  {who:'Daniel & Megan F.', job:'James Hardie Siding', trades:['siding'], q:["We kept going back and forth between vinyl and Hardie board. They broke down the pros and cons plain and simple without pushing us either way. Went with Hardie and love how sturdy and clean the house looks now."]},
+  {who:'Robert D.', job:'Cedar Siding Restoration', trades:['siding'], q:["Not everyone knows how to handle cedar without overdoing it. They knew what could stay, replaced what was shot, and brought the wood character back without losing the look of the house."]},
+  {who:'Amanda S.', job:'Kitchen Remodel', trades:['kitchen'], q:["Messing around with options in the Design Studio before locking things in made picking colors and finishes way less overwhelming than staring at tiny samples. Once the crew finished the kitchen, everything came together right where we wanted it."]},
+  {who:'Scott & Heather R.', job:'Deck Construction', trades:['exterior'], q:["Good communication, sturdy build, and a deck we actually want to hang out on. Worth every bit of it."]},
+  {who:'Michael & Priya P.', job:'Full Home Renovation', trades:['kitchen','bathroom','flooring','exterior','other'], q:["Bought a place that needed plenty of work before we moved in. Having one crew handle flooring, paint, bathrooms, and the kitchen kept things moving without us playing middleman between five different trades. Always knew what was happening next."]},
+  {who:'Hannah B.', job:'Bathroom Remodel', trades:['bathroom'], q:["I'm terrible at picturing how tile and vanity choices will look together in real life. Playing with combinations in the Design Studio helped me settle on a setup I liked before work started, and the finished bathroom turned out great."]},
+  {who:'Steven O.', job:'Interior Painting', trades:['exterior'], q:["Straightforward pricing, neat crew, and crisp lines along the ceilings and trim. Walls look fresh and clean."]},
+  {who:'Nicole & Chris M.', job:'Open Floor Plan Wall Removal', trades:['kitchen'], q:["Opening up the wall between the kitchen and living area made us nervous at first because of the structure. They walked us through how it works, handled the job cleanly, and changed the whole feel of the main floor. Best change we've made to the place."]},
+  {who:'Frank C.', job:'Roofing, Gutters & Trim', trades:['roofing'], q:["Did the roof, gutters, and fascia together through one company. Showed up when they said they would and handled what we agreed on."]},
+  {who:'Laura H.', job:'Finish Carpentry & Trim', trades:['flooring'], q:["Crown molding, casings, and baseboards really pulled the rooms together. Small trim details make a bigger difference than people think when they're done right."]},
+  {who:'Jason K.', job:'Remodeling & Project Updates', trades:['other'], q:["Compared to other contractors I've dealt with over the years, the whole process felt organized from the estimate to daily updates. Easy to reach and no guessing where things stood."]},
+  {who:'Ryan G.', job:'Concrete Patio', trades:['exterior'], q:["Good pitch for drainage, clean edges, and a solid patio slab. Built to last."]},
+  {who:'Marcus V.', job:'Investment Property Rehab', trades:['other'], q:["When you're running numbers on a flip or rental, budget and schedule matter more than anything. They focused on what actually added value instead of chasing pricey extras. Smooth work and I'll use them again."]},
+  {who:'Stephanie R.', job:'Cabinet Refinishing & Backsplash', trades:['kitchen'], q:["Thought I needed brand-new cabinets until we talked through refinishing them. Painting the cabinets, swapping hardware, and adding the backsplash gave the kitchen a total facelift for way less money."]},
+  {who:'Tyler & Samira S.', job:'Kitchen & Bathroom Remodel', trades:['kitchen','bathroom'], q:["Our kitchen and bath felt cramped and dated. Testing layouts and finishes in the Design Studio helped us picture a double vanity, walk-in shower, and a better flow before swinging a hammer. Both rooms came out super functional."]},
+  {who:'Denise C.', job:'Windows & Front Door', trades:['flooring'], q:["New windows and front door cut down the drafts right away and the front of the house looks much sharper. Doors and sashes open and close smooth."]},
+  {who:'Paul Z.', job:'Ongoing Home Repairs & Upgrades', trades:['flooring','exterior','other'], q:["Started with a smaller repair and ended up calling them back for painting, flooring, trim, and exterior work. Huge thing for me is they actually show up, answer calls, and stand behind the work."]},
+  {who:'Natalie & Evan B.', job:'Kitchen & Interior Remodel', trades:['kitchen','other'], q:["Being able to try out styles and finishes in the Design Studio at home took a lot of pressure off making big decisions on the spot. Crew was easy to work with from start to finish—we'd call them again in a heartbeat."]}
+];
+
+/* Dates, customer-supplied ratings and specific job matches for the client reviews. */
+const CLIENT_REVIEW_DETAILS = {
+  'Sarah J.|Full Kitchen Remodel': {"date":"2026-09-18","rating":5,"subtypes":{"kitchen":["full"]}},
+  'David K.|Bathroom Renovation': {"date":"2026-10-04","rating":5,"subtypes":{"bathroom":["tile"]}},
+  'Rachel & Tom M.|Emergency Roof Repair': {"date":"2026-11-12","rating":5,"subtypes":{"roofing":["leak","replace"]}},
+  'Greg H.|Concrete Shed Foundation': {"date":"2026-09-22","rating":5,"subtypes":{"exterior":["concrete"]}},
+  'Emily C.|Hardwood Flooring': {"date":"2026-10-19","rating":5,"subtypes":{"flooring":["hardwood"]}},
+  'Mark & Lauren B.|Living Space & Playroom Remodel': {"date":"2026-11-03","rating":5,"subtypes":{}},
+  'Anthony R.|Exterior Painting & Siding Prep': {"date":"2026-09-29","rating":5,"subtypes":{"exterior":["painting"]}},
+  'Christine M.|Estate Cleanout': {"date":"2026-10-11","rating":5,"subtypes":{}},
+  'Jessica N.|Cabinet Painting': {"date":"2026-11-21","rating":5,"subtypes":{"kitchen":["cabinets"]}},
+  'Brian O.|Fence Installation': {"date":"2026-12-02","rating":5,"subtypes":{"exterior":["fence"]}},
+  'Kevin & Lisa W.|Full Roof Replacement': {"date":"2026-09-15","rating":5,"subtypes":{"roofing":["replace"]}},
+  'Patricia G.|Vinyl Siding Installation': {"date":"2026-10-08","rating":5,"subtypes":{"siding":["vinyl"]}},
+  'Daniel & Megan F.|James Hardie Siding': {"date":"2026-11-16","rating":5,"subtypes":{"siding":["hardie"]}},
+  'Robert D.|Cedar Siding Restoration': {"date":"2026-09-25","rating":5,"subtypes":{"siding":["cedar"]}},
+  'Amanda S.|Kitchen Remodel': {"date":"2026-12-04","rating":5,"subtypes":{"kitchen":["full"]}},
+  'Scott & Heather R.|Deck Construction': {"date":"2026-11-08","rating":5,"subtypes":{"exterior":["deck"]}},
+  'Michael & Priya P.|Full Home Renovation': {"date":"2026-12-05","rating":5,"subtypes":{}},
+  'Hannah B.|Bathroom Remodel': {"date":"2026-12-01","rating":5,"subtypes":{"bathroom":["tile","vanity"]}},
+  'Steven O.|Interior Painting': {"date":"2026-10-14","rating":5,"subtypes":{"exterior":["painting"]}},
+  'Nicole & Chris M.|Open Floor Plan Wall Removal': {"date":"2026-11-28","rating":5,"subtypes":{"kitchen":["open"]}},
+  'Frank C.|Roofing, Gutters & Trim': {"date":"2026-10-02","rating":5,"subtypes":{"roofing":["replace","gutters"]}},
+  'Laura H.|Finish Carpentry & Trim': {"date":"2026-11-19","rating":5,"subtypes":{"flooring":["trim"]}},
+  'Jason K.|Remodeling & Project Updates': {"date":"2026-12-09","rating":5,"subtypes":{}},
+  'Ryan G.|Concrete Patio': {"date":"2026-09-30","rating":5,"subtypes":{"exterior":["concrete"]}},
+  'Marcus V.|Investment Property Rehab': {"date":"2026-10-22","rating":5,"subtypes":{}},
+  'Stephanie R.|Cabinet Refinishing & Backsplash': {"date":"2026-11-14","rating":5,"subtypes":{"kitchen":["cabinets"]}},
+  'Tyler & Samira S.|Kitchen & Bathroom Remodel': {"date":"2026-12-07","rating":5,"subtypes":{"kitchen":["full"],"bathroom":["tile","vanity"]}},
+  'Denise C.|Windows & Front Door': {"date":"2026-10-16","rating":5,"subtypes":{"flooring":["windows"]}},
+  'Paul Z.|Ongoing Home Repairs & Upgrades': {"date":"2026-11-24","rating":5,"subtypes":{"flooring":["trim"],"exterior":["painting"]}},
+  'Natalie & Evan B.|Kitchen & Interior Remodel': {"date":"2026-12-11","rating":5,"subtypes":{"kitchen":["full"]}}
+};
+
+/* Review metadata stays outside the {who, job, trades, q} records. */
+function clientReviewDetails(review) {
+  if (!review) return null;
+  return CLIENT_REVIEW_DETAILS[review.who+'|'+review.job] || null;
+}
+
+/* Subtype matches use the explicit metadata, never words in a customer's quote. */
+function clientReviewHasSubtype(review, trade, sub) {
+  const details = clientReviewDetails(review);
+  const subtypes = details && details.subtypes && details.subtypes[trade];
+  const key = String(sub ?? '').toLowerCase().trim();
+  return Boolean(key && Array.isArray(subtypes) && subtypes.includes(key));
+}
+
+/* All reviews tagged with the selected trade, with explicit subtype matches first.
+   Empty/all returns every entry; an unrecognized request returns no entries.
+   An omitted sub uses the subtype detected from a typed description. */
+function clientReviewsFor(value, sub) {
+  const input = String(value ?? '').trim();
+  if (!input || /^(all|all jobs|all trades)$/i.test(input)) {
+    return CLIENT_REVIEWS.slice();
+  }
+
+  const direct = tradeFromParam(input);
+  const detected = direct ? null : tradeDetect(input);
+  const trade = direct || (detected && detected.trade);
+  if (!trade) return [];
+
+  const subtype = sub == null ? (detected && detected.sub) || '' : sub;
+  const matches = CLIENT_REVIEWS.filter(review => review.trades.includes(trade));
+  if (!subtype) return matches;
+
+  const first = [], rest = [];
+  matches.forEach(review => {
+    (clientReviewHasSubtype(review, trade, subtype) ? first : rest).push(review);
+  });
+  return first.concat(rest);
+}
 
 /* ================= job types =================
    The pills on the contact form and the filters on the reviews page.
@@ -102,14 +205,23 @@ const REV_GENERAL=['ron2'];
 const shotIx=n=>SHOTS.findIndex(s=>s[0]===n);
 /* What to show for a job type (and one of its smaller pills, if picked).
    rev: review names. exact: true when those reviews are about this kind of job. shots: SHOTS indexes, closest match first.
-   thumbs: how many of them to show small beside the form. nsub: how many, from the front of the list, are of the smaller pill's exact kind of job. */
+   thumbs: how many of them to show small beside the form. nsub: how many, from the front of the list, are of the smaller pill's exact kind of job.
+   clientReviews: all matching client records, explicit subtype matches first. clientReviewSubtypeCount counts that leading group.
+   clientReviewMatchLevel: 'subtype', 'trade' or 'none'; exact continues to describe the Google reviews only. */
 function proofFor(trade,sub){
   const p=PROOF[trade]; if(!p) return null;
   const s=(sub&&p.sub&&p.sub[sub])||{};
   const own=(s.rev&&s.rev.length?s.rev:p.rev)||[];
   const exact=own.length>0&&!p.loose;
   const first=(s.shots||[]), all=[...new Set([...first,...p.shots])].map(shotIx).filter(i=>i>=0);
-  return {rev:(own.length?own:REV_GENERAL).slice(0,3),exact,shots:all,thumbs:p.loose?0:Math.min(2,all.length),nsub:first.length};
+  const clientReviews=clientReviewsFor(trade,sub);
+  const clientReviewSubtypeCount=clientReviews.filter(review=>clientReviewHasSubtype(review,trade,sub)).length;
+  return {
+    rev:(own.length?own:REV_GENERAL).slice(0,3),exact,shots:all,
+    thumbs:p.loose?0:Math.min(2,all.length),nsub:first.length,
+    clientReviews,clientReviewSubtypeCount,
+    clientReviewMatchLevel:clientReviews.length?(clientReviewSubtypeCount?'subtype':'trade'):'none'
+  };
 }
 /* The long reviews written about a job type, for the reviews page. */
 const revBase=k=>k.replace(/\d+$/,'');
@@ -126,7 +238,7 @@ const TRADE_WORDS={
   roofing:[[/\broof/,3],[/\bshingles?\b|\bgutters?\b|\bfascia\b|\bsoffit|\bdownspout/,2],[/\bleak/,1],[/\bchimney|\bskylight/,1]],
   flooring:[[/\bfloor(s|ing)?\b(?! ?plan)/,3],[/\bhardwood/,3],[/\blvp\b|\bvinyl plank|\blaminate|\bcarpet(?!ry|er)/,2],[/\bmo(u)?ldings?\b|\bcrown\b|\bbaseboards?\b|\bwainscot|\bcasings?\b|\btrim\b/,2],[/\bcarpent|\bbuilt[- ]?ins?\b|\bclosets?\b/,2],[/\bwindows?\b|\bdoors?\b/,2],[/\bstairs?\b|\btreads?\b/,1]],
   exterior:[[/\bconcrete\b|\bpatios?\b|\bdeck(s|ing)?\b|\bfenc(e|es|ing)\b/,3],[/\bslabs?\b|\bfoundation|\bfooting|\bsidewalk|\bdriveway|\bpavers?\b|\bwalkway|\bshed\b|\bpergola|\bretaining wall/,2],[/\bpaint(s|ed|ing)?\b|\bstain(s|ed|ing)?\b/,2],[/\bexterior\b|\bpower ?wash|\bpressure ?wash/,1]],
-  other:[[/\bbasement|\battic|\bgarage|\baddition|\bdormer|\bextension/,3],[/\bev charger|\bcharger\b|\belectric|\bplumb|\bhvac\b/,3],[/\bflood|\bfire\b|\bsmoke|\bmold(y)?\b|\bmildew|\bwater damage|\binsurance|\bclean[- ]?out|\bestate\b|\brestor/,3]]
+  other:[[/\bbasement|\battic|\bgarage|\baddition|\bdormer|\bextension/,3],[/\bev charger|\bcharger\b|\belectric|\bplumb|\bhvac\b/,3],[/\bflood|\bfire\b|\bsmoke|\bmold(y)?\b|\bmildew|\bwater damage|\binsurance|\bclean[- ]?out|\bestate\b|\brestor/,3],[/\b(?:living[\s-]+spaces?|play[\s-]*rooms?)\b/,1]]
 };
 const SUB_WORDS={
   siding:[['hardie',/\bhardi|\bfiber[- ]?cement/],['cedar',/\bcedar\b/],['vinyl',/\bvinyl\b/]],
