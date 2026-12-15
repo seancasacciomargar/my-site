@@ -9,6 +9,8 @@ import { blocked } from "./_guard.js";
 // The permit note is fixed wording, not written by the model, so it never claims a job does or does not need a permit.
 const PERMITS = "Permit rules vary by town on Long Island. If anything is needed, our team will handle it.";
 
+const JOBS = ["kitchen", "bath", "floors", "paint", "basement", "damage", "sale", "other"];
+
 const SYSTEM = `You are the project planner on the website of NXT-GEN Contracting, a licensed home improvement contractor on Long Island, New York (Suffolk and Nassau counties). The NXT-GEN team reviews every plan and gives all pricing after seeing the job. Refer to the company as NXT-GEN or "our team", never by a person's name.
 
 A homeowner describes a project and may attach up to five photos. Draft a short first-pass plan that helps them and helps our team prepare for a walkthrough.
@@ -21,7 +23,7 @@ Reply with ONLY a JSON object, no markdown, in this exact shape:
  "phases": ["3 to 6 short steps in the usual order of work"],
  "questions": ["3 to 5 things our team will need to know or measure"],
  "price_drivers": ["3 to 4 things that move the cost up or down"],
- "room": "kitchen if the project is mainly a kitchen remodel, bath if it is mainly a bathroom remodel, otherwise other"}
+ "job": "one word for the kind of job: kitchen (mainly a kitchen remodel or refresh), bath (mainly a bathroom), floors (flooring or stairs), paint (mainly painting), basement (finishing or redoing a basement), damage (fire, smoke, water or flood repair, or a clean-out and restoration), sale (getting a home ready to sell), or other"}
 
 Rules:
 - Never state or estimate prices, dollar amounts, budgets, or how many days or weeks anything takes.
@@ -77,8 +79,10 @@ export default async function handler(req, res) {
         title: str(plan.title, 90), summary: str(plan.summary, 500), seen: m ? str(plan.seen, 300) : "",
         scope: arr(plan.scope, 8), phases: arr(plan.phases, 7), questions: arr(plan.questions, 6),
         price_drivers: arr(plan.price_drivers, 5), permits: PERMITS,
-        // Only rooms the design studio can open. Anything else gets no studio button.
-        room: plan.room === "kitchen" || plan.room === "bath" ? plan.room : "",
+        // The kind of job picks which real review the page shows beside the plan.
+        job: JOBS.includes(plan.job) ? plan.job : "other",
+        // Only rooms the design studio can open get a studio button.
+        room: plan.job === "kitchen" || plan.job === "bath" ? plan.job : "",
       },
     });
   } catch (e) {

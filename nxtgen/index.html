@@ -80,7 +80,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 .top nav a.studio{background:var(--gold-solid);border:1.5px solid var(--gold-solid);color:var(--gold-ink);border-radius:10px;padding:8px 14px;font-weight:650}
 .top nav a.studio:hover{background:#E8C273;border-color:#E8C273;color:var(--gold-ink)}
 .top .studio .sm{display:none}
-@media(max-width:880px){.top nav a:not(.signin):not(.studio){display:none}.top nav{gap:10px}}
+/* six links fit beside the two buttons only on wide screens: a little tighter below 1280px, and below 1100px the links move to the strip under the header */
+@media(max-width:1279px){.top nav{gap:14px}.top .signin .xs{display:none}}
+@media(max-width:1100px){.top nav a:not(.signin):not(.studio){display:none}.top nav{gap:10px}}
 @media(max-width:520px){.top .studio .lg{display:none}.top .studio .sm{display:inline}.top .signin,.top nav a.studio{padding:8px 11px;font-size:.88rem}.top .signin .xs{display:none}}
 
 /* ---------- the build: one sticky drawing that gets built as you scroll ---------- */
@@ -426,6 +428,51 @@ footer a{color:var(--ink)}
 .cmp .cmp-bar b::before{left:11px;transform:rotate(45deg)} .cmp .cmp-bar b::after{right:11px;transform:rotate(-135deg)}
 .cmp:has(input:focus-visible){outline:3px solid var(--gold-solid);outline-offset:3px}
 @media(min-width:821px){#job{min-height:640px}}
+/* a job as a timeline: every photo in order, and you drag (or play) from the first to the last */
+.tl{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#0C0E11;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.tl.drag{cursor:grabbing}
+.tl .fr{position:absolute;inset:0;visibility:hidden}
+.tl .fr .bg{position:absolute;left:-8%;top:-8%;width:116%;height:116%;object-fit:cover;filter:blur(22px) brightness(.5);pointer-events:none}
+.tl .fr .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.tl .edge{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:var(--gold-solid);box-shadow:0 0 14px 1px rgba(217,174,85,.9);opacity:0;pointer-events:none}
+.tl .stg,.tl .cnt,.tl .tip{position:absolute;top:12px;padding:5px 11px;border-radius:14px;background:rgba(10,12,15,.74);color:#fff;font-size:.82rem;font-weight:650;pointer-events:none}
+.tl .stg{left:12px} .tl .stg.a{background:var(--gold-solid);color:var(--gold-ink)}
+.tl .cnt{right:12px;font-weight:550;font-variant-numeric:tabular-nums}
+.tl .tip{top:auto;bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap;transition:opacity .4s}
+.tl.used .tip{opacity:0}
+.tl:has(input:focus-visible){outline:3px solid var(--gold-solid);outline-offset:3px}
+.tlbar{display:flex;align-items:center;gap:14px;margin-top:10px}
+.tlplay{flex:none;min-width:92px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;font-weight:650;font-size:.93rem;cursor:pointer}
+.tlplay:hover{background:var(--ink);color:var(--paper)}
+.tltrack{position:relative;flex:1;height:44px;margin:0 13px;touch-action:none;cursor:pointer;--p:0}
+.tltrack::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line)}
+.tltrack .fill{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;width:calc(var(--p)*100%);background:var(--gold-solid)}
+.tltrack i{position:absolute;top:50%;left:calc(var(--i)*100%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--paper);border:2px solid var(--muted)}
+.tltrack i.d{background:var(--muted)} .tltrack i.a{border-color:var(--gold-solid)} .tltrack i.a.on{background:var(--gold-solid)} .tltrack i.on{border-color:var(--gold-solid)}
+.tltrack .knob{position:absolute;top:50%;left:calc(var(--p)*100%);width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--gold-solid);border:2.5px solid var(--paper);box-shadow:0 4px 12px -3px rgba(0,0,0,.55)}
+.tlcap{margin-top:4px;min-height:2.9em;color:var(--muted);font-size:.95rem}
+.tlcap b{color:var(--ink)}
+.tlkey{display:flex;gap:16px;flex-wrap:wrap;margin-top:2px;font-size:.8rem;color:var(--muted)}
+.tlkey span{display:inline-flex;align-items:center;gap:6px}
+.tlkey i{width:10px;height:10px;border-radius:50%;border:2px solid var(--muted)} .tlkey i.d{background:var(--muted)} .tlkey i.a{border-color:var(--gold-solid);background:var(--gold-solid)}
+/* a real review, shown where it matches the job someone is looking at */
+.rev{margin:0;padding:4px 0 4px 16px;border-left:3px solid var(--gold-solid)}
+.rev .stars{display:flex;gap:2px}
+.rev .stars svg{width:15px;height:15px;fill:var(--gold-solid)}
+.rev blockquote{margin:8px 0 0;font-size:1.02rem;line-height:1.5}
+.rev figcaption{margin-top:8px;font-size:.88rem;color:var(--muted)}
+.rev figcaption b{color:var(--ink)}
+.part .rev{margin-top:18px}
+/* phones have no room for the header links, so a strip of them slides in under the header once the opening is passed */
+.tabs{display:none}
+@media(max-width:1100px){
+  .tabs{display:flex;position:fixed;left:0;right:0;top:var(--hh,62px);z-index:59;gap:4px;padding:6px calc(var(--pad) - 8px);overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .3s,visibility .3s}
+  .tabs::-webkit-scrollbar{display:none}
+  body.past .tabs{transform:none;visibility:visible}
+  .tabs a{flex:none;display:flex;align-items:center;min-height:36px;padding:0 12px;border-radius:18px;text-decoration:none;white-space:nowrap;font-size:.88rem;font-weight:600;color:var(--muted)}
+  .tabs a.on{background:var(--ink);color:var(--paper)}
+  .band{scroll-margin-top:112px}
+}
 .ba{display:grid;grid-template-columns:6fr 5fr;gap:clamp(20px,3.4vw,52px);align-items:center;margin-top:clamp(28px,4vw,48px)}
 .ba.flip{grid-template-columns:5fr 6fr}
 .ba .cmp{aspect-ratio:1/1}
@@ -449,7 +496,7 @@ footer a{color:var(--ink)}
 .clip video{width:100%;height:100%;object-fit:cover;display:block}
 .clip em{left:12px;top:12px;font-size:.8rem;padding:5px 10px}
 .clip button{position:absolute;right:10px;bottom:10px;min-width:64px;min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.5);background:rgba(10,12,15,.72);color:#fff;font:600 .82rem/1 inherit;cursor:pointer}
-@media(max-width:820px){.ba,.ba.flip{grid-template-columns:1fr}.clip{width:min(74%,290px)}}
+@media(max-width:820px){.ba,.ba.flip{grid-template-columns:1fr}.clip{width:min(74%,290px)}.tl{aspect-ratio:4/5}}
 .follow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
 .follow p{color:var(--muted);margin-right:6px}
 .follow .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-right:8px;flex:none}
@@ -477,12 +524,14 @@ footer a{color:var(--ink)}
     <a href="#services">What we build</a>
     <a href="#tools">Plan a project</a>
     <a href="#portal">Client portal</a>
+    <a href="#ba">Before and after</a>
     <a href="#work">Recent work</a>
     <a href="#start">Contact</a>
     <a class="studio" data-studio href="https://portal.nxt-gencontracting.com/studio/" target="_blank" rel="noopener"><span class="lg">Design studio</span><span class="sm">Studio</span></a>
     <a class="signin" href="https://portal.nxt-gencontracting.com/login" aria-label="Sign in to my project">Sign in<span class="xs"> to my project</span></a>
   </nav>
 </header>
+<nav class="tabs" id="tabs" aria-label="Sections of this page"><a href="#services">What we build</a><a href="#tools">Plan a project</a><a href="#portal">Client portal</a><a href="#ba">Before and after</a><a href="#work">Recent work</a><a href="#start">Contact</a></nav>
 
 <main id="top">
 
@@ -686,7 +735,7 @@ footer a{color:var(--ink)}
 <section class="band" id="ba" style="padding-top:0">
   <div class="wrap">
     <h2>Before and after.</h2>
-    <p class="lede">Nine real jobs, start to finish. Pick one.</p>
+    <p class="lede">Nine real jobs, start to finish. Pick one, then drag across the photo or press play to take it from the first day to the last.</p>
     <div class="chips" id="jobtabs" role="group" aria-label="Choose a job" style="margin-top:20px"></div>
     <div id="job" aria-live="polite"></div>
   </div>
@@ -931,6 +980,7 @@ function buildTick(){
   let p=REDUCED?1:warp(clamp01(-r.top/Math.max(span,1)));
   const past=r.bottom<innerHeight*0.6;
   document.body.classList.toggle('night',REDUCED||p>.9||past);
+  document.body.classList.toggle('past',past);
   document.querySelector('meta[name=theme-color]').content=document.body.classList.contains('night')?'#12151A':'#EDF0EE';
   if(Math.abs(p-lastP)<.0008) return; lastP=p;
   paintHouse(HB,p);
@@ -944,6 +994,11 @@ function buildTick(){
   $('ping').classList.toggle('on',p>.93);
 }
 if('IntersectionObserver' in window) new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('lit'); o.disconnect(); } }),{threshold:.6}).observe($('trustf')); else $('trustf').classList.add('lit');
+const TABS=$('tabs'), tabOf={}; TABS.querySelectorAll('a').forEach(a=>tabOf[a.getAttribute('href').slice(1)]=a);
+const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('.top').offsetHeight+'px'); hh(); addEventListener('resize',hh);
+if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const a=tabOf[e.target.id]; if(!a||a.classList.contains('on')) return;
+    TABS.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a)); TABS.scrollTo({left:a.offsetLeft-(TABS.clientWidth-a.offsetWidth)/2,behavior:REDUCED?'auto':'smooth'}); }),{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(tabOf).forEach(id=>{ const el=$(id); if(el) io.observe(el); }); }
 let ticking=false;
 addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(()=>{ buildTick(); ticking=false; }); } },{passive:true});
 addEventListener('resize',()=>{ lastP=-1; buildTick(); });
@@ -973,11 +1028,27 @@ const PARTS={
 $('houseExplore').innerHTML=houseSVG('he',true);
 const HE=$('he'); prepHouse(HE); paintHouse(HE,1);
 $('chips').innerHTML=[['roof','Roof'],['siding','Siding'],['windows','Windows and trim'],['entry','Front entry'],['addition','Additions'],['deck','Decks'],['outdoor','Pavers and landscaping'],['electric','EV chargers'],['basement','Basements']].map(c=>`<button class="chip ext" data-part="${c[0]}">${c[1]}</button>`).join('')+[['kitchen','Kitchen'],['bath','Bathroom'],['bedroom','Bedroom'],['floors','Floors'],['finish','Paint, lighting and trim'],['patio','Patios and concrete'],['restore','Damage and restoration'],['sale','Ready to sell']].map(c=>`<button class="chip" data-part="${c[0]}">${c[1]}</button>`).join('');
+/* Real reviews from our Google profile, quoted word for word (an ellipsis marks where a longer review is cut). Never edit the wording.
+   Each is shown next to the kind of job it was written about. */
+const GREV='https://g.page/r/CSR5E81CeHT-EBM';
+const STAR='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg>';
+const REVIEWS={
+  ron:{who:'Ron S.',job:'kitchen renovation',q:"We couldn't be happier with our kitchen renovation! The construction crew was hardworking, respectful, and attentive to every detail. … Don't want to leave out that we came in at budget!!! No extra surprises"},
+  kim:{who:'Kimberly C.',job:'kitchen refresh',q:"He refreshed my kitchen cabinets with a new color, added a beautiful backsplash, and updated the fixtures, completely changing the look of my kitchen. His crew works insanely fast but is also very thorough, and the quality of their work really shows."},
+  nick:{who:'Nicholas C.',job:'getting a home ready to sell',q:"They took a property that needed a significant amount of work and completely transformed it into a clean, fresh, market-ready home. … they understood the goal of getting the property into the best possible condition to sell and they delivered exactly that."},
+  carla:{who:'Carla C.',job:'paint, flooring and carpet',q:"He did an amazing job painting, updating the flooring in my kitchen, and installing brand-new carpet in my basement. Everything came out beautiful, and I’m so happy with how everything turned out!"},
+  carla2:{who:'Carla C.',job:'paint, flooring and carpet',q:"I can be very indecisive when it comes to choosing colors and materials, and he took the time to show me so many different options without ever making me feel rushed or pressured."},
+  mike:{who:'Mike T.',job:'flood restoration',q:"NXT-Gen Contracting took on a complete restoration of my home after it suffered extensive flooding, and I cannot say enough good things about the work they did. … You would never know what the house looked like before."},
+  janet:{who:'Janet',job:'a recent customer',q:"The work was done on time, he kept us in the know with daily updates and pictures! They were so considerate of our property and the clean up was better then when they started."}};
+const revHTML=k=>{ const r=REVIEWS[k]; return r?`<figure class="rev"><span class="stars" role="img" aria-label="5 out of 5 stars">${STAR.repeat(5)}</span><blockquote>${esc(r.q)}</blockquote><figcaption><b>${r.who}</b>, ${r.job}. <a href="${GREV}" target="_blank" rel="noopener">Read the full review on Google</a></figcaption></figure>`:''; };
+/* which review goes with which service card, and with which kind of plan. Kinds with no matching review show the general one on a plan and nothing on a card. */
+const REV_PART={kitchen:'ron',floors:'carla',finish:'carla2',basement:'carla',restore:'mike',sale:'nick'};
+const REV_PLAN={kitchen:'ron',floors:'carla',paint:'carla2',basement:'carla',damage:'mike',sale:'nick'};
 const INTRO={kitchen:'kitchen',bath:'bath',floors:'floor',bedroom:'floor',roof:'exterior',siding:'exterior',windows:'exterior',entry:'exterior',addition:'exterior'};
 function showPart(k){
   const p=PARTS[k]; if(!p) return;
   document.querySelectorAll('#services [data-part]').forEach(el=>el.classList.toggle('on',el.dataset.part===k));
-  $('part').innerHTML=`<img${p.tall?' class="tall"':''} src="${IMG+p.img}.jpg" alt="NXT-GEN project: ${esc(p.t)}" loading="lazy"><div class="in"><h3>${p.t}</h3><p style="color:var(--muted);margin-top:6px">${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul>${p.f?`<p class="fact">${p.f}</p>`:''}<div class="row" style="margin-top:18px"><button class="btn gold sm" onclick="planFor('${k}')">Plan this project</button>${INTRO[k]?`<a class="btn sm" data-studio href="https://portal.nxt-gencontracting.com/studio/intro/?room=${INTRO[k]}&set=clip&from=website">See it come together</a>`:''}<a class="btn sm" href="sms:+16313167922?&body=${encodeURIComponent('Hi, I have a question about '+p.t.toLowerCase()+': ')}">Text us about it</a></div></div>`;
+  $('part').innerHTML=`<img${p.tall?' class="tall"':''} src="${IMG+p.img}.jpg" alt="NXT-GEN project: ${esc(p.t)}" loading="lazy"><div class="in"><h3>${p.t}</h3><p style="color:var(--muted);margin-top:6px">${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul>${p.f?`<p class="fact">${p.f}</p>`:''}${revHTML(REV_PART[k])}<div class="row" style="margin-top:18px"><button class="btn gold sm" onclick="planFor('${k}')">Plan this project</button>${INTRO[k]?`<a class="btn sm" data-studio href="https://portal.nxt-gencontracting.com/studio/intro/?room=${INTRO[k]}&set=clip&from=website">See it come together</a>`:''}<a class="btn sm" href="sms:+16313167922?&body=${encodeURIComponent('Hi, I have a question about '+p.t.toLowerCase()+': ')}">Text us about it</a></div></div>`;
 }
 $('services').addEventListener('click',e=>{ const a=e.target.closest('#part [data-studio]'); if(a){ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); studioOpen(a); return; } const t=e.target.closest('[data-part]'); if(t) showPart(t.dataset.part); });
 $('services').addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('hot')){ e.preventDefault(); showPart(e.target.dataset.part); } });
@@ -1030,6 +1101,7 @@ function renderPlan(d){
     <div class="cols"><div><h4>What our team will ask you</h4><ul>${list(d.questions)}</ul></div><div><h4>What moves the price</h4><ul>${list(d.price_drivers)}</ul></div></div>
     ${d.permits?`<div><h4>Permits</h4><p>${esc(d.permits)}</p></div>`:''}
     ${STUDIO_ROOM[d.room]?`<div class="tostudio"><div><h4>${STUDIO_ROOM[d.room].h}</h4><p>${STUDIO_ROOM[d.room].p}</p></div><a class="btn gold" data-studio href="${STUDIO_ROOM[d.room].u}" target="_blank" rel="noopener">See it in the design studio</a></div>`:''}
+    ${revHTML(REV_PLAN[d.job]||'janet')}
     <div style="border:1.5px solid var(--gold-solid);border-radius:14px;padding:18px">
       <h4 style="font-size:1.05rem;color:var(--ink)">Send this plan to our team for a real price</h4>
       <div class="field"><label for="s_name">Your name</label><input id="s_name" autocomplete="name"></div>
@@ -1200,76 +1272,110 @@ const lbVisible=()=>LBL||[...document.querySelectorAll('.shot:not(.hide)')].map(
 function lbShow(i,list){ if(list!==undefined) LBL=list; LB=i; $('lb_i').src=IMG+SHOTS[i][0]+'.jpg'; $('lb_i').alt=SHOTS[i][1]; $('lb_c').textContent=SHOTS[i][1]; $('lb').classList.add('on'); $('lb_x').focus(); }
 function lbStep(d){ const v=lbVisible(); lbShow(v[(v.indexOf(LB)+d+v.length)%v.length]); }
 $('grid').addEventListener('click',e=>{ const b=e.target.closest('.shot'); if(b) lbShow(+b.dataset.i,null); });
-/* ================= before and after: one job at a time ================= */
+/* ================= before and after: each job is a timeline you drag or play ================= */
+/* fr: the job's photos in story order. [file, stage, caption, clip]. Stage b = before, d = during, a = after. clip = a short video. */
 const JOBS=[
   {id:'em',tab:'Whole house',town:'East Meadow',h:'A whole house, taken apart and put back better.',
    li:['New closets framed, hung and trimmed','Walls patched and painted throughout','Recessed lighting in place of old fixtures','Hardwood floors and the staircase refinished','Plank flooring and built-in shelving in the bedroom','Basement finished with new walls, lighting and plank flooring'],
-   main:{k:'slide',b:'ba-em-b',a:'ba-em-a',altB:'Before: the room mid-renovation with patched walls, open closet framing, wires hanging from the ceiling and a worn floor',altA:'After: the same room finished with grey walls, new closet doors, recessed lights, white trim and refinished hardwood'},
-   minis:[['em-closets','During'],['em-living','After'],['em-stairs','After'],['em-bedroom','After'],['em-bsmt-b','Before'],['em-bsmt-a','After']]},
+   fr:[['ba-em-b','d','Mid-renovation: walls patched, closets framed, wires hanging'],['ba-em-a','a','The same room, finished: new closet doors, recessed lights and refinished hardwood'],['em-closets','d','Closets framed and walls patched'],['em-living','a','Recessed lighting, paint and refinished hardwood'],['em-stairs','a','Refinished floors and staircase'],['em-bedroom','a','Plank flooring and built-in shelves'],['em-bsmt-b','b','The basement, stripped to the framing'],['em-bsmt-a','a','The basement, finished']]},
   {id:'oak',tab:'Stairs and floors',h:'Carpet up, oak brought back.',
    p:'Carpet came off the stairs, the living room and the bedrooms upstairs, and the tile came up in the dining room. The hardwood underneath was patched, sanded and refinished.',
    li:['Oak stair treads with painted white risers','AZEK quarter round at the base of the stairs','Hardwood patched, sanded and refinished, upstairs and down','New white baseboard'],
-   main:{k:'slide',b:'ba-st-b',a:'ba-st-a',r:'1100/1178',altB:'Before: a staircase covered in worn gold and rust carpet',altA:'After: the same staircase with oak treads and white risers'},
-   minis:[['oak-liv-b','Before'],['oak-liv-a','After'],['oak-bed-b','Before'],['bed-hardwood','After'],['oak-dining-b','Before'],['oak-d1','During'],['oak-d2','During'],['oak-qr','After']]},
+   fr:[['ba-st-b','b','The stairs under worn gold and rust carpet'],['ba-st-a','a','The same stairs: oak treads and white risers'],['oak-liv-b','b','Gold carpet in the living room'],['oak-liv-a','a','Living room hardwood, refinished'],['oak-bed-b','b','Blue carpet in the bedroom'],['bed-hardwood','a','Bedroom hardwood, refinished'],['oak-dining-b','b','Tile in the dining room'],['oak-d1','d','Hardwood patched and filled'],['oak-d2','d','Sanded to bare wood'],['oak-qr','a','AZEK quarter round at the base of the stairs']]},
   {id:'cam',tab:'Restoration',h:'A tired house, cleaned up and made bright again.',
    p:'Not every job is a gut renovation. This one was a deep clean and restoration, then primer and fresh paint from the ceilings down.',
    li:['Deep cleaning and restoration throughout','Walls and ceilings primed and painted','Kitchen cabinets and walls repainted'],
    note:'We also take on fire, smoke, water and storm damage repairs, including work paid through an insurance claim.',
-   main:{k:'duo',b:'cam-b',a:'cam-a'},
-   minis:[['cam-d','During'],['cam-kit-b','Before'],['cam-kit-b2','Before'],['cam-kit-a','After']]},
+   fr:[['cam-b','b','The living room'],['cam-d','d','Floors covered, walls primed'],['cam-a','a','Cleaned, primed and painted'],['cam-kit-b','b','The kitchen'],['cam-kit-b2','b','The kitchen from the other side'],['cam-kit-a','a','Kitchen cabinets and walls repainted']]},
   {id:'bath',tab:'Bathroom',h:'An old stall shower, rebuilt in tile.',
    li:['Taken down to the studs, with new water lines and shower valve','Large-format tile walls and a mosaic floor','New vanity, mirror and lighting'],
-   main:{k:'duo',b:'bathg-b',a:'shower-grey'},
-   minis:[['bathg-d1','During'],['bathg-d2','During'],['bath-navy','After']]},
+   fr:[['bathg-b','b','Stall shower and pedestal sink'],['bathg-d1','d','Down to the studs, new water lines in'],['bathg-d2','d','Shower tile going in'],['shower-grey','a','The tile shower'],['bath-navy','a','Vanity, lighting and paint']]},
   {id:'deck',tab:'Deck stairs',h:'Weathered deck stairs, rebuilt.',
    p:'The old treads were grey, cracked and open underneath. The new stairs have fresh treads and closed, painted risers.',
-   main:{k:'clip',src:'deckst',alt:'Short video walking up to the rebuilt deck stairs'},
-   minis:[['deckst-b','Before'],['deckst-a','After']]},
+   fr:[['deckst-b','b','Weathered deck stairs'],['deckst-a','a','New deck stairs'],['deckst','a','A walk up the rebuilt stairs',1]]},
   {id:'siding',tab:'Siding and rot repair',town:'Huntington',h:'Old siding off, rot repaired, new shake on.',
    p:'When the old siding came off, the wood below a window was rotted through. We cut it out and reframed it before the new siding and trim went on. The whole house and the detached garage were wrapped in insulated house wrap before the new shake went on, and the roof was replaced on the same job.',
    li:['Old siding stripped off','Rotted framing cut out and rebuilt','Insulated house wrap on the house and garage','New shake siding with white window trim','Garage re-sided to match','New roof'],
-   main:{k:'duo',b:'sid-strip1',a:'sid-close'},
-   minis:[['sid-rot1','Rot found'],['sid-rot2','Rot found'],['sid-frame','During'],['sid-strip2','During'],['hunt-wrap','During'],['hunt-wrap2','During'],['hunt-shake','During'],['hunt-garage-wrap','During'],['hunt-garage-a','After'],['siding-split','After']]},
+   fr:[['sid-strip1','b','The old siding coming off'],['sid-rot1','d','Rotted wood found behind the old siding'],['sid-rot2','d','More rot below the window'],['sid-frame','d','The rotted wood cut away down to the framing'],['sid-strip2','d','The side wall stripped'],['hunt-wrap','d','The front wrapped in insulated house wrap'],['hunt-wrap2','d','House wrap taped and fastened around the windows'],['hunt-shake','d','New shake going on from pump-jack staging'],['sid-close','a','New shake siding and window trim'],['hunt-garage-wrap','d','The detached garage stripped and wrapped'],['hunt-garage-a','a','The garage re-sided in shake to match the house'],['siding-split','a','Shake siding and a new roof']]},
   {id:'patio',tab:'Concrete patio',h:'Bare ground to a finished patio.',
    p:'The site was excavated and graded, formed, and reinforced with welded wire mesh ahead of the pour. The slab was screeded and floated, then given a broom finish inside a hand-troweled border.',
    li:['Excavation and grading','Formwork and welded wire mesh reinforcement','Concrete placed, screeded and floated','Broom finish with a hand-troweled border'],
-   main:{k:'duo',b:'patio-b',a:'patio-a'},
-   minis:[['slab-a','Another slab'],['slab-b','Another slab'],['patio-pavers','Paver patio']]},
+   fr:[['patio-b','b','Forms set and wire mesh laid'],['patio-a','a','The finished concrete patio']],
+   more:[['slab-a','Another slab'],['slab-b','Another slab'],['patio-pavers','Paver patio']]},
   {id:'entry',tab:'Back entry',h:'A back entry rebuilt from the slab up.',
    p:'The old door and frame came out, the opening was cut back into the concrete and the floor was levelled before anything new went in.',
    li:['New door, frame and threshold','Floor levelled and finished in plank flooring','New newel post and railing','Grab bars and a clear landing for the stair lift'],
-   main:{k:'duo',b:'entry-b',a:'entry-a1'},
-   minis:[['entry-d1','During'],['entry-d2','During'],['entry-d3','During'],['entry-a2','After']]},
+   fr:[['entry-b','b','The old back entry floor'],['entry-d1','d','The opening cut back into the concrete'],['entry-d2','d','Floor levelled'],['entry-d3','d','New newel post'],['entry-a1','a','New flooring and railing'],['entry-a2','a','New door, flooring and grab bar']]},
   {id:'sj',tab:'Den floor',town:'St. James',h:'From a bare concrete slab to a finished floor.',
    p:'This den was down to concrete. We laid new vinyl plank flooring wall to wall, tight to the hearth and the baseboard heat.',
-   main:{k:'clip',src:'sj-floor',alt:'Short video of the finished vinyl plank floor in St. James'},
-   minis:[['sj-concrete','Before'],['sj-fireplace','Before']]}
+   fr:[['sj-concrete','b','Bare concrete'],['sj-fireplace','b','The den with the old floor pulled up'],['sj-floor','a','The finished vinyl plank floor',1]]}
 ];
-let JOBLIST=[], jobIO=null;
-function clipBind(root){ const v=root.querySelector('video'), b=root.querySelector('button'); let userPaused=REDUCED;
-  const sync=()=>{ b.textContent=v.paused?'Play':'Pause'; };
-  v.addEventListener('play',sync); v.addEventListener('pause',sync);
-  b.onclick=()=>{ if(v.paused){ userPaused=false; v.play().catch(()=>{}); } else { userPaused=true; v.pause(); } };
-  if('IntersectionObserver' in window){ jobIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!userPaused) v.play().catch(()=>{}); } else v.pause(); }),{threshold:.5}); jobIO.observe(v); } }
+const STG={b:'Before',d:'During',a:'After'};
+let JOBLIST=[], TL=null, tlSeen=false;
+/* One timeline. pos runs from 0 to the last photo; between two whole numbers the next photo wipes in from the left behind a gold line. */
+function tlMake(root,fr){
+  const N=fr.length, stage=root.querySelector('.tl'), els=[...stage.querySelectorAll('.fr')], edge=stage.querySelector('.edge'), track=root.querySelector('.tltrack'),
+        ticks=[...track.querySelectorAll('i')], range=stage.querySelector('input'), btn=root.querySelector('.tlplay'), cap=root.querySelector('.tlcap'), stg=stage.querySelector('.stg'), cnt=stage.querySelector('.cnt');
+  let pos=0, shown=-1, raf=0, timer=0, playing=false, dead=false;
+  const load=k=>{ const el=els[k]; if(!el||el.dataset.on) return; el.dataset.on=1; el.querySelectorAll('[data-s]').forEach(i=>{ i.src=i.dataset.s; }); };
+  const draw=()=>{
+    const i=Math.min(N-1,Math.floor(pos)), f=pos-i; load(i); load(i+1); load(i+2);
+    els.forEach((el,k)=>{ const vis=k===i||(k===i+1&&f>0); el.style.visibility=vis?'visible':'hidden'; el.style.clipPath=k===i+1?`inset(0 ${(100-f*100).toFixed(2)}% 0 0)`:''; });
+    edge.style.left=(f*100).toFixed(2)+'%'; edge.style.opacity=f>.004&&f<.996?1:0;
+    track.style.setProperty('--p',(N>1?pos/(N-1):0).toFixed(4));
+    const cur=Math.round(pos);
+    if(cur!==shown){ shown=cur; const x=fr[cur];
+      stg.textContent=STG[x[1]]; stg.className='stg '+x[1]; cnt.textContent=(cur+1)+' of '+N;
+      cap.innerHTML=`<b>${STG[x[1]]}.</b> ${esc(x[2])}`; range.value=cur; range.setAttribute('aria-valuetext',`${STG[x[1]]}: ${x[2]} (photo ${cur+1} of ${N})`);
+      ticks.forEach((t,k)=>t.classList.toggle('on',k<=cur)); }
+    els.forEach((el,k)=>{ const v=el.querySelector('video'); if(!v) return; if(k===cur&&pos===cur&&!REDUCED){ if(v.paused) v.play().catch(()=>{}); } else if(!v.paused) v.pause(); });
+  };
+  const stop=()=>{ cancelAnimationFrame(raf); clearTimeout(timer); raf=0; };
+  const to=(target,ms,done)=>{ stop(); target=Math.max(0,Math.min(N-1,target)); const from=pos, t0=performance.now();
+    if(REDUCED||ms<=0||from===target){ pos=target; draw(); if(done) done(); return; }
+    const step=now=>{ if(dead) return; const k=Math.min(1,(now-t0)/ms), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; pos=from+(target-from)*e; draw(); if(k<1) raf=requestAnimationFrame(step); else { raf=0; if(done) done(); } };
+    raf=requestAnimationFrame(step); };
+  const label=()=>{ btn.textContent=playing?'Pause':(Math.round(pos)>=N-1?'Play again':'Play'); };
+  const pause=()=>{ playing=false; stop(); label(); };
+  const next=()=>{ if(!playing||dead) return; const cur=Math.round(pos); if(cur>=N-1){ playing=false; label(); return; } to(cur+1,REDUCED?0:1150,()=>{ timer=setTimeout(next,fr[cur+1][3]?3600:1250); }); };
+  const play=()=>{ stage.classList.add('used'); if(Math.round(pos)>=N-1){ pos=0; draw(); } playing=true; label(); timer=setTimeout(next,pos===Math.round(pos)?350:0); };
+  btn.onclick=()=>{ playing?pause():play(); };
+  /* drag across the photo: one photo's width moves one photo along */
+  let d=null;
+  stage.addEventListener('pointerdown',e=>{ if(e.button) return; pause(); d={x:e.clientX,p:pos,w:stage.getBoundingClientRect().width}; stage.classList.add('drag','used'); try{stage.setPointerCapture(e.pointerId)}catch(_){ } });
+  stage.addEventListener('pointermove',e=>{ if(!d) return; pos=Math.max(0,Math.min(N-1,d.p+(e.clientX-d.x)/d.w)); draw(); });
+  ['pointerup','pointercancel'].forEach(n=>stage.addEventListener(n,()=>{ if(!d) return; const moved=pos-d.p; d=null; stage.classList.remove('drag');
+    to(Math.abs(moved)<.02?Math.round(pos):moved>.15?Math.ceil(pos):moved<-.15?Math.floor(pos):Math.round(pos),260,label); }));
+  /* or drag the knob along the track, or tap a dot */
+  let td=false; const at=e=>{ const r=track.getBoundingClientRect(); pos=Math.max(0,Math.min(N-1,(e.clientX-r.left)/r.width*(N-1))); draw(); };
+  track.addEventListener('pointerdown',e=>{ if(e.button) return; pause(); td=true; stage.classList.add('used'); try{track.setPointerCapture(e.pointerId)}catch(_){ } at(e); });
+  track.addEventListener('pointermove',e=>{ if(td) at(e); });
+  ['pointerup','pointercancel'].forEach(n=>track.addEventListener(n,()=>{ if(!td) return; td=false; to(Math.round(pos),220,label); }));
+  range.addEventListener('input',()=>{ pause(); stage.classList.add('used'); to(+range.value,300,label); });
+  draw(); label(); setTimeout(()=>{ if(!dead) els.forEach((_,k)=>load(k)); },1800);
+  return {kill(){ dead=true; stop(); els.forEach(el=>{ const v=el.querySelector('video'); if(v) v.pause(); }); }, pause, demo(){ if(pos===0&&!playing&&N>1&&!REDUCED) to(1,1300,label); }};
+}
 function jobShow(id){
-  const j=JOBS.find(x=>x.id===id)||JOBS[0], m=j.main, ix=n=>SHOTS.findIndex(s=>s[0]===n);
-  JOBLIST=[...(m.k==='duo'?[m.b,m.a]:[]),...j.minis.map(x=>x[0])].map(ix);
-  let pos=0;
-  const pic=(n,label)=>`<button type="button" data-p="${pos++}" aria-label="${esc(SHOTS[ix(n)][1])}"><img src="${IMG+n}-s.jpg" alt="" loading="lazy"><em>${label}</em></button>`;
-  let main='';
-  if(m.k==='slide') main=`<div class="cmp" style="--x:50%;aspect-ratio:${m.r||'1/1'}"><img src="${IMG+m.a}.jpg" alt="${esc(m.altA)}"><div class="cmp-top"><img src="${IMG+m.b}.jpg" alt="${esc(m.altB)}"></div><span class="tag l">Before</span><span class="tag r">After</span><i class="cmp-bar" aria-hidden="true"><b></b></i><input class="hp" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after"></div>`;
-  if(m.k==='duo') main=`<div class="duo${j.id==='cam'?' wide':''}">${pic(m.b,'Before')}${pic(m.a,'After')}</div>`;
-  if(m.k==='clip') main=`<div class="clip"><video muted loop playsinline preload="none" poster="${IMG+m.src}.jpg" aria-label="${esc(m.alt)}"><source src="${IMG+m.src}.mp4" type="video/mp4"></video><em>After</em><button type="button">Play</button></div>`;
-  $('job').innerHTML=`<div class="ba"><div>${main}</div><div>${j.town?`<span class="town">${j.town}</span>`:''}<h3>${j.h}</h3>${j.p?`<p class="lede" style="font-size:1.02rem;margin-top:12px">${j.p}</p>`:''}${j.li?`<ul>${j.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="mini">${j.minis.map(x=>pic(x[0],x[1])).join('')}</div>${j.note?`<p class="note">${j.note}</p>`:''}</div></div>`;
+  const j=JOBS.find(x=>x.id===id)||JOBS[0], fr=j.fr, N=fr.length, ix=n=>SHOTS.findIndex(s=>s[0]===n);
+  if(TL) TL.kill();
+  JOBLIST=(j.more||[]).map(x=>ix(x[0]));
+  const frame=(x,k)=>`<div class="fr"><img class="bg" data-s="${IMG+x[0]}.jpg" alt="">${x[3]?`<video class="ph" muted loop playsinline preload="none" poster="${IMG+x[0]}.jpg" aria-label="${esc(x[2])}"><source src="${IMG+x[0]}.mp4" type="video/mp4"></video>`:`<img class="ph" data-s="${IMG+x[0]}.jpg" alt="${esc(STG[x[1]]+': '+x[2])}">`}</div>`;
+  const used=[...new Set(fr.map(x=>x[1]))];
+  const tl=`<div class="tl">${fr.map(frame).join('')}<i class="edge" aria-hidden="true"></i><span class="stg"></span><span class="cnt"></span><span class="tip" aria-hidden="true">Drag across the photo</span><input class="hp" type="range" min="0" max="${N-1}" step="1" value="0" aria-label="Move through the photos of this job, from before to after"></div>
+    <div class="tlbar"><button type="button" class="tlplay">Play</button><div class="tltrack" aria-hidden="true"><span class="fill"></span>${fr.map((x,k)=>`<i class="${x[1]}" style="--i:${N>1?(k/(N-1)).toFixed(4):0}"></i>`).join('')}<span class="knob"></span></div></div>
+    <p class="tlcap" aria-live="polite"></p>
+    <div class="tlkey" aria-hidden="true">${['b','d','a'].filter(k=>used.includes(k)).map(k=>`<span><i class="${k}"></i>${STG[k]}</span>`).join('')}</div>`;
+  $('job').innerHTML=`<div class="ba"><div>${tl}</div><div>${j.town?`<span class="town">${j.town}</span>`:''}<h3>${j.h}</h3>${j.p?`<p class="lede" style="font-size:1.02rem;margin-top:12px">${j.p}</p>`:''}${j.li?`<ul>${j.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${j.more?`<div class="mini">${j.more.map((x,k)=>`<button type="button" data-p="${k}" aria-label="${esc(SHOTS[ix(x[0])][1])}"><img src="${IMG+x[0]}-s.jpg" alt="" loading="lazy"><em>${x[1]}</em></button>`).join('')}</div>`:''}${j.note?`<p class="note">${j.note}</p>`:''}</div></div>`;
   document.querySelectorAll('#jobtabs .chip').forEach(b=>{ const on=b.dataset.job===j.id; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
-  if(jobIO){ jobIO.disconnect(); jobIO=null; }
-  const c=$('job').querySelector('.cmp'); if(c) cmpBind(c);
-  const cl=$('job').querySelector('.clip'); if(cl) clipBind(cl);
+  TL=tlMake($('job'),fr);
+  if(tlSeen) setTimeout(()=>TL&&TL.demo(),450);
 }
 $('jobtabs').innerHTML=JOBS.map(j=>`<button class="chip" data-job="${j.id}">${j.tab}</button>`).join('');
 $('jobtabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) jobShow(b.dataset.job); });
 $('job').addEventListener('click',e=>{ const b=e.target.closest('button[data-p]'); if(b) lbShow(JOBLIST[+b.dataset.p],JOBLIST); });
 jobShow('em');
+/* the first time the timeline scrolls into view it plays its first step by itself, to show that it moves; it pauses when scrolled away */
+if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!tlSeen){ tlSeen=true; setTimeout(()=>TL&&TL.demo(),500); } } else if(TL) TL.pause(); }),{rootMargin:'-30% 0px -30% 0px'}).observe($('job')); else tlSeen=true;
 $('lb_x').onclick=()=>$('lb').classList.remove('on'); $('lb_p').onclick=()=>lbStep(-1); $('lb_n').onclick=()=>lbStep(1);
 $('lb').addEventListener('click',e=>{ if(e.target===$('lb')) $('lb').classList.remove('on'); });
 addEventListener('keydown',e=>{ if(!$('lb').classList.contains('on')) return; if(e.key==='Escape') $('lb').classList.remove('on'); if(e.key==='ArrowLeft') lbStep(-1); if(e.key==='ArrowRight') lbStep(1); });
