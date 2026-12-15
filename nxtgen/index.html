@@ -566,14 +566,14 @@ footer a{color:var(--ink)}
     <a href="#tools">Plan a project</a>
     <a href="#portal">Client portal</a>
     <a href="#ba">Before and after</a>
-    <a href="#reviews">Reviews</a>
+    <a href="/testimonials">Reviews</a>
     <a href="#work">Recent work</a>
     <a href="#start">Contact</a>
     <a class="studio" data-studio href="https://portal.nxt-gencontracting.com/studio/" target="_blank" rel="noopener"><span class="lg">Design studio</span><span class="sm">Studio</span></a>
     <a class="signin" href="https://portal.nxt-gencontracting.com/login" aria-label="Sign in to my project">Sign in<span class="xs"> to my project</span></a>
   </nav>
 </header>
-<nav class="tabs" id="tabs" aria-label="Sections of this page"><a href="#services">What we build</a><a href="#tools">Plan a project</a><a href="#portal">Client portal</a><a href="#ba">Before and after</a><a href="#reviews">Reviews</a><a href="#work">Recent work</a><a href="#start">Contact</a></nav>
+<nav class="tabs" id="tabs" aria-label="Sections of this page"><a href="#services">What we build</a><a href="#tools">Plan a project</a><a href="#portal">Client portal</a><a href="#ba">Before and after</a><a href="/testimonials" data-sec="reviews">Reviews</a><a href="#work">Recent work</a><a href="#start">Contact</a></nav>
 
 <main id="top">
 
@@ -1062,7 +1062,8 @@ function buildTick(){
   $('ping').classList.toggle('on',p>.93);
 }
 if('IntersectionObserver' in window) new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('lit'); o.disconnect(); } }),{threshold:.6}).observe($('trustf')); else $('trustf').classList.add('lit');
-const TABS=$('tabs'), tabOf={}; TABS.querySelectorAll('a').forEach(a=>tabOf[a.getAttribute('href').slice(1)]=a);
+const TABS=$('tabs'), tabOf={}; /* the Reviews tab opens the reviews page, and still lights up while the reviews section of this page is on screen */
+TABS.querySelectorAll('a').forEach(a=>tabOf[a.dataset.sec||a.getAttribute('href').slice(1)]=a);
 const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('.top').offsetHeight+'px'); hh(); addEventListener('resize',hh);
 if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const a=tabOf[e.target.id]; if(!a||a.classList.contains('on')) return;
     TABS.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a)); TABS.scrollTo({left:a.offsetLeft-(TABS.clientWidth-a.offsetWidth)/2,behavior:REDUCED?'auto':'smooth'}); }),{rootMargin:'-45% 0px -50% 0px'});
