@@ -18,7 +18,18 @@
       "permanent": true
     },
     {
-      "source": "/((?!nxtgen/|api/|robots\\.txt$|sitemap\\.xml$|\\.well-known/|_vercel/).+)",
+      "source": "/reviews",
+      "has": [
+        {
+          "type": "host",
+          "value": "nxt-gencontracting.com"
+        }
+      ],
+      "destination": "/testimonials",
+      "permanent": false
+    },
+    {
+      "source": "/((?!nxtgen/|api/|testimonials$|reviews$|robots\\.txt$|sitemap\\.xml$|\\.well-known/|_vercel/).+)",
       "has": [
         {
           "type": "host",

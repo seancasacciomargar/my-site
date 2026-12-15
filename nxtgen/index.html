@@ -464,6 +464,42 @@ footer a{color:var(--ink)}
 .rev figcaption b{color:var(--ink)}
 .part .rev{margin-top:18px}
 .revgroup{margin-top:34px;font-size:1.05rem}
+.morerev{margin-top:12px;font-size:.92rem}
+.morerev a,.proof .links a{color:var(--gold);font-weight:650;text-decoration:none}
+.morerev a:hover,.proof .links a:hover{text-decoration:underline}
+/* contact form: job type pills, the proof matched to them, and the design studio offer */
+.qt{margin-top:16px}
+.qt .lbl{font-weight:600;font-size:.93rem}
+.qt .chips{margin-top:8px}
+.qt .chips.qsub{margin-top:10px;padding-left:12px;border-left:3px solid var(--gold-solid)}
+.qt .chips.qsub[hidden]{display:none}
+.qt .chips.qsub .chip{min-height:40px;font-size:.89rem;padding:0 14px}
+.qt .hint{font-size:.84rem;color:var(--muted);margin-top:8px;min-height:1.4em}
+.cstudio{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:16px;padding:16px 18px;border-radius:14px;border:1.5px solid var(--gold-solid);background:color-mix(in srgb,var(--gold-solid) 12%,transparent)}
+.cstudio>div{flex:1 1 250px}
+.cstudio b{display:block;font-size:1.02rem}
+.cstudio p{font-size:.94rem;margin-top:4px}
+.cstudio small{display:block;color:var(--muted);font-size:.82rem;margin-top:6px}
+.proof{margin-top:20px;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);animation:proofin .35s ease}
+.proof[hidden]{display:none}
+#c_proof_side{position:sticky;top:76px}
+#c_proof_side .proof{margin-top:28px}
+.proof .eyebrow{font-variation-settings:var(--tight);font-weight:700;font-size:.95rem;color:var(--gold)}
+.proof h3{margin-top:2px}
+.proof h4{margin:16px 0 0;font-size:.88rem;font-weight:650;color:var(--muted)}
+.proof .pth{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.proof .pth.one{grid-template-columns:1fr}
+.proof .pth button{position:relative;display:block;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;background:var(--line)}
+.proof .pth.one button{aspect-ratio:16/9}
+.proof .pth img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.proof .pth button:hover img{transform:scale(1.04)}
+.proof .pth span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.74));color:#fff;font-size:.8rem;line-height:1.3;text-align:left}
+.proof .rev{margin-top:12px}
+.proof .rev blockquote{font-size:.96rem}
+.proof .links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
+.proof .links a{display:inline-flex;align-items:center;min-height:40px}
+@keyframes proofin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.proof{animation:none}}
 .revlist{columns:2;column-gap:clamp(28px,5vw,64px);margin-top:18px}
 .revlist .rev{break-inside:avoid;margin:0 0 30px;display:inline-block;width:100%}
 .revlist blockquote p+p{margin-top:.7em}
@@ -756,6 +792,7 @@ footer a{color:var(--ink)}
     <div class="revlist" id="revlist"></div>
     <div class="row" style="margin-top:28px">
       <a class="btn gold" href="https://g.page/r/CSR5E81CeHT-EBM" target="_blank" rel="noopener">Read every review on Google</a>
+      <a class="btn" href="/testimonials">Reviews and photos by job type</a>
       <a class="btn" href="https://g.page/r/CSR5E81CeHT-EBM/review" target="_blank" rel="noopener">Leave us a review</a>
     </div>
   </div>
@@ -810,6 +847,7 @@ footer a{color:var(--ink)}
         <a class="btn" href="sms:+16313167922?&body=Hi%2C%20I%20found%20NXT-GEN%20online%20and%20">Text us</a>
       </div>
       <p class="note" style="margin-top:18px">Prefer email? <a href="mailto:seanc@nxt-gencontracting.com">seanc@nxt-gencontracting.com</a></p>
+      <div id="c_proof_side"></div>
     </div>
     <form id="cform" novalidate>
       <div class="two">
@@ -818,6 +856,14 @@ footer a{color:var(--ink)}
       </div>
       <div class="field"><label for="c_town">Town</label><input id="c_town" autocomplete="address-level2" placeholder="Bellport, Sayville, Massapequa&hellip;"></div>
       <div class="field"><label for="c_msg">What do you want done?</label><textarea id="c_msg" rows="4" maxlength="2000"></textarea></div>
+      <div class="qt">
+        <span class="lbl" id="c_trades_l">What kind of project is it?</span>
+        <div class="chips" id="c_trades" role="group" aria-labelledby="c_trades_l"></div>
+        <div class="chips qsub" id="c_subs" role="group" aria-label="More about the project" hidden></div>
+        <p class="hint" id="c_hint" aria-live="polite"></p>
+      </div>
+      <div id="c_studio"></div>
+      <div id="c_proof_in"><aside class="proof" id="c_proof" aria-label="Reviews and photos matched to your project" hidden></aside></div>
       <div class="hp"><input id="c_web" tabindex="-1" autocomplete="off"></div>
       <div class="row" style="margin-top:16px"><button class="btn gold" id="c_send" type="submit">Send to our team</button></div>
       <div id="c_out" aria-live="polite"></div>
@@ -867,7 +913,9 @@ footer a{color:var(--ink)}
   <img id="lb_i" alt=""><p id="lb_c"></p>
 </div>
 
+<script src="/nxtgen/proof.js"></script>
 <script>
+/* Reviews, job photos and job types (REVIEWS, SHOTS, TRADES, PROOF and their helpers) come from /nxtgen/proof.js, shared with the reviews page. */
 const $=id=>document.getElementById(id);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMG='/nxtgen/img/';
@@ -1048,35 +1096,18 @@ const PARTS={
 $('houseExplore').innerHTML=houseSVG('he',true);
 const HE=$('he'); prepHouse(HE); paintHouse(HE,1);
 $('chips').innerHTML=[['roof','Roof'],['siding','Siding'],['windows','Windows and trim'],['entry','Front entry'],['addition','Additions'],['deck','Decks'],['outdoor','Pavers and landscaping'],['electric','EV chargers'],['basement','Basements']].map(c=>`<button class="chip ext" data-part="${c[0]}">${c[1]}</button>`).join('')+[['kitchen','Kitchen'],['bath','Bathroom'],['bedroom','Bedroom'],['floors','Floors'],['finish','Paint, lighting and trim'],['patio','Patios and concrete'],['restore','Damage and restoration'],['sale','Ready to sell']].map(c=>`<button class="chip" data-part="${c[0]}">${c[1]}</button>`).join('');
-/* Real reviews from our Google profile, quoted word for word (an ellipsis marks where a longer review is cut). Never edit the wording.
-   Each is shown next to the kind of job it was written about. */
-const GREV='https://g.page/r/CSR5E81CeHT-EBM';
-const STAR='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.36 5.86.67-4.34 3.98 1.17 5.79L10 14.5l-5.16 2.9 1.17-5.79L1.67 7.63l5.86-.67z"/></svg>';
-const REVIEWS={
-  ron:{who:'Ron S.',job:'kitchen renovation',q:"We couldn't be happier with our kitchen renovation! The construction crew was hardworking, respectful, and attentive to every detail. … Don't want to leave out that we came in at budget!!! No extra surprises"},
-  kim:{who:'Kimberly C.',job:'kitchen refresh',q:"He refreshed my kitchen cabinets with a new color, added a beautiful backsplash, and updated the fixtures, completely changing the look of my kitchen. His crew works insanely fast but is also very thorough, and the quality of their work really shows."},
-  nick:{who:'Nicholas C.',job:'getting a home ready to sell',q:"They took a property that needed a significant amount of work and completely transformed it into a clean, fresh, market-ready home. … they understood the goal of getting the property into the best possible condition to sell and they delivered exactly that."},
-  carla:{who:'Carla C.',job:'paint, flooring and carpet',q:"He did an amazing job painting, updating the flooring in my kitchen, and installing brand-new carpet in my basement. Everything came out beautiful, and I’m so happy with how everything turned out!"},
-  carla2:{who:'Carla C.',job:'paint, flooring and carpet',q:"I can be very indecisive when it comes to choosing colors and materials, and he took the time to show me so many different options without ever making me feel rushed or pressured."},
-  mike:{who:'Mike T.',job:'flood restoration',q:"NXT-Gen Contracting took on a complete restoration of my home after it suffered extensive flooding, and I cannot say enough good things about the work they did. … You would never know what the house looked like before."},
-  ron2:{who:'Ron S.',job:'kitchen renovation',q:"If you're looking for quality work, a fantastic crew, and an owner who truly stands behind his work, look no further."}};
-/* The reviews section: each Google review at more length. Paragraphs are word for word; an ellipsis paragraph marks where one was left out. */
-const REV_LONG=[
-  ['ron',["We couldn't be happier with our kitchen renovation! The construction crew was hardworking, respectful, and attentive to every detail. They took a lot of pride in their work, kept everything organized and super clean.","A special thank-you to Sean, the owner, who was wonderful to work with. He was responsive, accommodating, professional, and genuinely cared about making sure we were happy with the results. It's very obvious that customer satisfaction and quality workmanship are extremely important to him.","…","Don't want to leave out that we came in at budget!!! No extra surprises - should have stared with that lol!"]],
-  ['mike',["NXT-Gen Contracting took on a complete restoration of my home after it suffered extensive flooding, and I cannot say enough good things about the work they did. The house had to be completely gutted, right down to the studs and subfloor, and the entire project was coordinated from start to finish. They brought in licensed electricians, plumbers, and HVAC technicians, along with their own crews to handle the insulation, sheetrock, painting, and all the finishing work.","From the initial demolition to the final details, the entire process was handled with an incredible level of professionalism, coordination, and attention to detail. The quality of the workmanship truly exceeded my expectations. They went above and beyond, and the end result is absolutely beautiful. You would never know what the house looked like before."]],
-  ['nick',["I cannot recommend NXT-GEN Contracting enough! They did an absolutely unbelievable job preparing my mother’s home for sale, and the transformation was incredible.","…","They took a property that needed a significant amount of work and completely transformed it into a clean, fresh, market-ready home. Their attention to detail and quality of work were exceptional, and they handled everything professionally from start to finish.","What I appreciated most was that they understood the goal of getting the property into the best possible condition to sell and they delivered exactly that. The difference was night and day."]],
-  ['carla',["From start to finish, the entire experience was wonderful! He did an amazing job painting, updating the flooring in my kitchen, and installing brand-new carpet in my basement. Everything came out beautiful, and I’m so happy with how everything turned out!","What really stood out to me was his patience, professionalism, and willingness to go above and beyond. I can be very indecisive when it comes to choosing colors and materials, and he took the time to show me so many different options without ever making me feel rushed or pressured. He was incredibly understanding and always available to answer any questions I had, no matter the time of day."]],
-  ['kim',["He did such a great job at my mom’s house that I ended up hiring him to do work on mine too! He refreshed my kitchen cabinets with a new color, added a beautiful backsplash, and updated the fixtures, completely changing the look of my kitchen. His crew works insanely fast but is also very thorough, and the quality of their work really shows. He’s patient, easy to work with, and always willing to answer any questions. I’m so happy with everything he’s done and will keep him in mind for future projects!"]]];
 const revHTML=k=>{ const r=REVIEWS[k]; return r?`<figure class="rev"><span class="stars" role="img" aria-label="5 out of 5 stars">${STAR.repeat(5)}</span><blockquote>${esc(r.q)}</blockquote><figcaption><b>${r.who}</b>, ${r.job}. <a href="${GREV}" target="_blank" rel="noopener">Read the full review on Google</a></figcaption></figure>`:''; };
 /* which review goes with which service card, and with which kind of plan. Kinds with no matching review show a general line on a plan and nothing on a card. */
-const REV_PART={kitchen:'ron',floors:'carla',finish:'carla2',basement:'carla',restore:'mike',sale:'nick'};
+const REV_PART={kitchen:['ron','kim'],floors:['carla'],finish:['carla2'],basement:['carla'],restore:['mike'],sale:['nick']};
+/* the job type on the reviews page that each part of the house belongs to */
+const PART_TRADE={roof:'roofing',siding:'siding',windows:'flooring',kitchen:'kitchen',bath:'bathroom',bedroom:'flooring',floors:'flooring',finish:'flooring',deck:'exterior',outdoor:'exterior',patio:'exterior',entry:'other',addition:'other',electric:'other',basement:'other',restore:'other',sale:'other'};
 const REV_PLAN={kitchen:'ron',floors:'carla',paint:'carla2',basement:'carla',damage:'mike',sale:'nick'};
 $('revlist').innerHTML=REV_LONG.map(([k,ps])=>{ const r=REVIEWS[k]; return `<figure class="rev"><span class="stars" role="img" aria-label="5 out of 5 stars">${STAR.repeat(5)}</span><blockquote>${ps.map(t=>`<p>${esc(t)}</p>`).join('')}</blockquote><figcaption><b>${r.who}</b>, ${r.job}</figcaption></figure>`; }).join('');
 const INTRO={kitchen:'kitchen',bath:'bath',floors:'floor',bedroom:'floor',roof:'exterior',siding:'exterior',windows:'exterior',entry:'exterior',addition:'exterior'};
 function showPart(k){
   const p=PARTS[k]; if(!p) return;
   document.querySelectorAll('#services [data-part]').forEach(el=>el.classList.toggle('on',el.dataset.part===k));
-  $('part').innerHTML=`<img${p.tall?' class="tall"':''} src="${IMG+p.img}.jpg" alt="NXT-GEN project: ${esc(p.t)}" loading="lazy"><div class="in"><h3>${p.t}</h3><p style="color:var(--muted);margin-top:6px">${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul>${p.f?`<p class="fact">${p.f}</p>`:''}${revHTML(REV_PART[k])}<div class="row" style="margin-top:18px"><button class="btn gold sm" onclick="planFor('${k}')">Plan this project</button>${INTRO[k]?`<a class="btn sm" data-studio href="https://portal.nxt-gencontracting.com/studio/intro/?room=${INTRO[k]}&set=clip&from=website">See it come together</a>`:''}<a class="btn sm" href="sms:+16313167922?&body=${encodeURIComponent('Hi, I have a question about '+p.t.toLowerCase()+': ')}">Text us about it</a></div></div>`;
+  $('part').innerHTML=`<img${p.tall?' class="tall"':''} src="${IMG+p.img}.jpg" alt="NXT-GEN project: ${esc(p.t)}" loading="lazy"><div class="in"><h3>${p.t}</h3><p style="color:var(--muted);margin-top:6px">${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul>${p.f?`<p class="fact">${p.f}</p>`:''}${(REV_PART[k]||[]).map(revHTML).join('')}${PART_TRADE[k]?`<p class="morerev"><a href="/testimonials?category=${PART_TRADE[k]}">${REV_PART[k]?'More reviews and photos of this kind of job':'Photos and reviews for this kind of job'} &rarr;</a></p>`:''}<div class="row" style="margin-top:18px"><button class="btn gold sm" onclick="planFor('${k}')">Plan this project</button>${INTRO[k]?`<a class="btn sm" data-studio href="https://portal.nxt-gencontracting.com/studio/intro/?room=${INTRO[k]}&set=clip&from=website">See it come together</a>`:''}<a class="btn sm" href="sms:+16313167922?&body=${encodeURIComponent('Hi, I have a question about '+p.t.toLowerCase()+': ')}">Text us about it</a></div></div>`;
 }
 $('services').addEventListener('click',e=>{ const a=e.target.closest('#part [data-studio]'); if(a){ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); studioOpen(a); return; } const t=e.target.closest('[data-part]'); if(t) showPart(t.dataset.part); });
 $('services').addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('hot')){ e.preventDefault(); showPart(e.target.dataset.part); } });
@@ -1261,40 +1292,17 @@ if('IntersectionObserver' in window&&!REDUCED){ new IntersectionObserver(es=>es.
 })();
 
 
-/* ================= recent work ================= */
-const SHOTS=[
-  ['ext-shake-stone','Shake siding with a stone base and paver walk','Exterior'],['em-living','East Meadow: recessed lighting, paint and refinished hardwood','Interiors'],['kitchen-white','White shaker kitchen','Interiors'],['bath-shower-tub','Tile shower with glass and a soaking tub','Bathrooms'],
-  ['hunt-garage-a','Huntington: garage re-sided in shake to match the house','Exterior'],['gutter-guard','Gutter guards over new seamless gutters','Exterior'],['siding-blue','Blue vinyl siding with new white window trim','Exterior'],['pergola-frame','Pergola framing going up over a paver patio','Outdoor'],
-  ['ev-charger','EV charger installed beside the garage','Exterior'],['siding-split','Split-level: shake siding and roof','Exterior'],['bath-marble','Marble-look tile bathroom','Bathrooms'],['portico','New portico and front entry','Exterior'],
-  ['deck-stairs','Composite deck stairs with white risers and vinyl railings','Outdoor'],['deck-stairs-side','Second set of stairs on the same deck','Outdoor'],['sid-close','Huntington: new shake siding and window trim','Exterior'],['gutter-install','Gutter guards going on','Exterior'],['patio-pavers','Paver patio with plantings','Outdoor'],['bar','Basement bar with reclaimed beams','Interiors'],['cape-dormers','Cape exterior with dormers','Exterior'],
-  ['em-stairs','East Meadow: refinished floors and staircase','Interiors'],['deck','Composite deck with vinyl railings','Outdoor'],['stairs-oak','Stair treads, risers and handrail','Interiors'],['ext-colonial','Siding, stonework and roofing','Exterior'],
-  ['sj-floor','St. James: vinyl plank flooring','Interiors'],['shower-grey','Tile shower','Bathrooms'],['bedroom-warm','Bedroom flooring and paint','Interiors'],['siding-colonial','Colonial siding and trim','Exterior'],
-  ['em-room','East Meadow: new closets, paint and hardwood','Interiors'],['deck-wood','Wood deck with built-in benches','Outdoor'],['room-lights','Recessed lighting, paint and flooring','Interiors'],['bath-vanity','Double vanity','Bathrooms'],
-  ['em-bedroom','East Meadow: plank flooring and built-in shelves','Interiors'],['fence-vinyl','Vinyl privacy fence','Outdoor'],['paver-walk','Paver walkway going in','Outdoor'],['hardwood','Refinished hardwood','Interiors'],
-  ['bath-navy','Bathroom vanity, lighting and paint','Bathrooms'],['ext-hiranch-sign','Siding and exterior refresh','Exterior'],['deck-steps','Deck stairs and railing','Outdoor'],
-  ['bedroom-grey','Upstairs bedroom: flooring, paint and lighting','Interiors'],['bath-tile','Tiled shower and floor','Bathrooms'],['stairs','Oak stair treads','Interiors'],
-  ['office-floor','Plank flooring and paint','Interiors'],['closet','Built-in closet','Interiors'],['lower-level','Lower level: LVP flooring and paint','Interiors'],
-  ['ext-shake-close','Shake siding over brick','Exterior'],['patio-a','New concrete patio','Outdoor'],['roof-work','Roof replacement under way','Exterior'],['shed-log','Log-sided shed, built by our team','Outdoor'],['slab-a','Concrete slab, formed and poured','Outdoor'],['flip-aerial-1','Full house flip: new roof and siding, seen from above','Exterior'],['flip-aerial-2','The same flip from the street','Exterior'],['ext-beige-deck','The same flip from the back yard','Exterior'],['lvp-bedroom','LVP flooring','Interiors'],
-  ['room-hall','Paint, trim and refinished floors','Interiors'],['ext-cape-driveway','Cape exterior refresh','Exterior'],
-  /* 'Job' photos are shown only in the before-and-after section */
-  ['em-bsmt-a','East Meadow: finished basement','Interiors'],['deckst-a','New deck stairs','Outdoor'],['bed-hardwood','Bedroom hardwood, refinished','Interiors'],['oak-liv-a','Living room hardwood, refinished','Interiors'],['oak-base1','Refinished hardwood and new baseboard','Interiors'],['oak-up2','Upstairs hardwood, refinished','Interiors'],['entry-a2','Back entry: new door, flooring and grab bar','Interiors'],
-  ['em-closets','East Meadow, during: closets framed and walls patched','Job'],['em-bsmt-b','East Meadow, before: the basement stripped to the framing','Job'],
-  ['oak-liv-b','Before: gold carpet in the living room','Job'],['oak-bed-b','Before: blue carpet in the bedroom','Job'],['oak-d1','During: hardwood patched and filled','Job'],['oak-d2','During: sanded to bare wood','Job'],['oak-qr','After: AZEK quarter round at the base of the stairs','Job'],
-  ['cam-b','Before: the living room','Job'],['cam-a','After: cleaned, primed and painted','Job'],['cam-d','During: floors covered, walls primed','Job'],['cam-kit-b','Before: the kitchen','Job'],['cam-kit-b2','Before: the kitchen from the other side','Job'],['cam-kit-a','After: kitchen cabinets and walls repainted','Job'],
-  ['oak-dining-b','Before: tile in the dining room','Job'],
-  ['bathg-b','Before: stall shower and pedestal sink','Job'],['bathg-d1','During: down to the studs, new water lines in','Job'],['bathg-d2','During: shower tile going in','Job'],
-  ['deckst-b','Before: weathered deck stairs','Job'],
-  ['sid-strip1','Before: the old siding coming off','Job'],['sid-rot1','Rotted wood found behind the old siding','Job'],['sid-rot2','Rotted wood found behind the old siding','Job'],['sid-frame','During: the rotted wood cut away down to the framing','Job'],['sid-strip2','During: the side wall stripped','Job'],['hunt-wrap','During: the front wrapped in insulated house wrap','Job'],['hunt-wrap2','During: house wrap taped and fastened around the windows','Job'],['hunt-shake','During: new shake going on from pump-jack staging','Job'],['hunt-garage-wrap','During: the detached garage stripped and wrapped','Job'],
-  ['patio-b','Before: forms set and wire mesh laid','Job'],['slab-b','The slab from the other side','Job'],
-  ['entry-b','Before: the old back entry floor','Job'],['entry-d1','During: the opening cut back into the concrete','Job'],['entry-d2','During: floor levelled','Job'],['entry-d3','During: new newel post','Job'],['entry-a1','After: back entry with new flooring and railing','Job'],
-['sj-concrete','St. James, before: bare concrete','Job'],['sj-fireplace','St. James, before: the den with the old floor pulled up','Job']
-];
+/* ================= recent work (the photo list, SHOTS, is in proof.js) ================= */
 $('filters').innerHTML=['All','Exterior','Bathrooms','Interiors','Outdoor'].map((c,i)=>`<button class="chip${i?'':' on'}" data-cat="${c}">${c}</button>`).join('');
-const DIMS={"bar":[640,480],"bath-marble":[561,1100],"bath-navy":[640,850],"bath-shower-tub":[640,480],"bath-tile":[485,640],"bath-vanity":[640,480],"bed-hardwood":[640,748],"bedroom-grey":[640,725],"bedroom-warm":[640,848],"cape-dormers":[640,316],"closet":[640,480],"deck":[480,640],"deck-stairs":[480,640],"deck-stairs-side":[429,640],"deck-steps":[640,756],"deck-wood":[640,578],"deckst-a":[640,609],"em-bedroom":[640,469],"em-bsmt-a":[622,748],"em-living":[640,465],"em-room":[640,542],"em-stairs":[640,479],"entry-a2":[640,977],"ev-charger":[640,800],"ext-beige-deck":[640,422],"ext-cape-driveway":[527,640],"ext-colonial":[640,480],"ext-hiranch-sign":[572,640],"ext-shake-close":[482,640],"ext-shake-stone":[640,480],"fence-vinyl":[640,479],"flip-aerial-1":[640,480],"flip-aerial-2":[640,473],"hardwood":[640,480],"kitchen-white":[640,427],"lower-level":[640,471],"lvp-bedroom":[480,640],"oak-base1":[640,843],"oak-liv-a":[640,843],"oak-up2":[640,853],"office-floor":[532,1100],"patio-a":[550,640],"patio-pavers":[640,495],"paver-walk":[618,640],"portico":[484,640],"roof-work":[640,470],"room-hall":[640,475],"room-lights":[640,472],"shed-log":[640,455],"shower-grey":[633,1100],"sid-close":[482,640],"siding-colonial":[531,640],"siding-split":[640,576],"sj-floor":[619,1100],"slab-a":[573,640],"stairs":[480,640],"stairs-oak":[640,950],"hunt-garage-a":[640,853],"gutter-guard":[640,849],"siding-blue":[640,832],"pergola-frame":[640,570],"gutter-install":[640,853]};
 $('grid').innerHTML=SHOTS.map((s,i)=>s[2]==='Job'?'':`<button class="shot" data-i="${i}" data-cat="${s[2]}"><img src="${IMG+s[0]}-s.jpg" alt="${esc(s[1])}"${DIMS[s[0]]?` width="${DIMS[s[0]][0]}" height="${DIMS[s[0]][1]}"`:''} loading="lazy" decoding="async"><span>${esc(s[1])}</span></button>`).join('');
-$('filters').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+function workApply(b){ const set=b.dataset.trade?new Set(proofFor(b.dataset.trade,'').shots):null;
   document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.shot').forEach(x=>x.classList.toggle('hide',b.dataset.cat!=='All'&&x.dataset.cat!==b.dataset.cat)); });
+  document.querySelectorAll('.shot').forEach(x=>x.classList.toggle('hide',set?!set.has(+x.dataset.i):b.dataset.cat!=='All'&&x.dataset.cat!==b.dataset.cat)); }
+$('filters').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) workApply(b); });
+/* "View more kitchen photos" from the contact form: show only that job type's photos, under a chip of its own */
+function workShow(trade){ const t=tradeOf(trade); if(!t||!PROOF[trade]) return;
+  let b=$('filters').querySelector('[data-trade]'); if(!b){ b=document.createElement('button'); b.className='chip'; $('filters').appendChild(b); }
+  b.dataset.trade=trade; b.textContent=t.t; workApply(b); $('work').scrollIntoView(); }
 let LB=0, LBL=null;
 const lbVisible=()=>LBL||[...document.querySelectorAll('.shot:not(.hide)')].map(x=>+x.dataset.i);
 function lbShow(i,list){ if(list!==undefined) LBL=list; LB=i; $('lb_i').src=IMG+SHOTS[i][0]+'.jpg'; $('lb_i').alt=SHOTS[i][1]; $('lb_c').textContent=SHOTS[i][1]; $('lb').classList.add('on'); $('lb_x').focus(); }
@@ -1411,15 +1419,71 @@ $('lb_x').onclick=()=>$('lb').classList.remove('on'); $('lb_p').onclick=()=>lbSt
 $('lb').addEventListener('click',e=>{ if(e.target===$('lb')) $('lb').classList.remove('on'); });
 addEventListener('keydown',e=>{ if(!$('lb').classList.contains('on')) return; if(e.key==='Escape') $('lb').classList.remove('on'); if(e.key==='ArrowLeft') lbStep(-1); if(e.key==='ArrowRight') lbStep(1); });
 
-/* ================= contact form ================= */
+/* ================= contact form: job type pills, matched reviews and photos, design studio =================
+   The job type is picked up from what they type (tradeDetect, in proof.js) or tapped. A tapped pill always wins over a typed one. */
+const Q={trade:'',sub:'',manT:false,manS:false,mute:null,shown:null}, QK='nxq_draft';
+$('c_trades').innerHTML=TRADES.map(t=>`<button type="button" class="chip" data-t="${t.k}" aria-pressed="false">${esc(t.t)}</button>`).join('');
+function qSave(){ try{ const d={n:$('c_name').value,c:$('c_contact').value,w:$('c_town').value,m:$('c_msg').value,t:Q.trade,s:Q.sub,mt:Q.manT,ms:Q.manS,at:Date.now()};
+  if(d.n||d.c||d.w||d.m||d.t) localStorage.setItem(QK,JSON.stringify(d)); else localStorage.removeItem(QK); }catch(e){} }
+function qProof(){
+  const el=$('c_proof'), t=tradeOf(Q.trade), key=Q.trade+'/'+Q.sub; if(key===Q.shown) return; Q.shown=key;
+  const pf=t&&proofFor(Q.trade,Q.sub); if(!pf){ el.hidden=true; el.innerHTML=''; return; }
+  const sn=Q.sub&&Q.sub!=='other'?subName(t,Q.sub):'', loose=Q.trade==='other';
+  const subRev=!!(sn&&PROOF[Q.trade].sub&&PROOF[Q.trade].sub[Q.sub]&&PROOF[Q.trade].sub[Q.sub].rev);
+  const th=pf.shots.slice(0,pf.thumbs);
+  el.innerHTML=`<div class="eyebrow">${loose?'From our customers':'Matched to your project'}</div><h3>${loose?'What they say about us':esc(sn?t.t+': '+sn:t.t)}</h3>
+    ${th.length?`<h4>Our work: ${esc(sn&&pf.nsub>=th.length?sn:t.t)}</h4><div class="pth${th.length===1?' one':''}">${th.map(i=>`<button type="button" data-i="${i}" aria-label="Enlarge photo: ${esc(SHOTS[i][1])}"><img src="${IMG+SHOTS[i][0]}-s.jpg" alt="${esc(SHOTS[i][1])}" loading="lazy"><span>${esc(SHOTS[i][1])}</span></button>`).join('')}</div>`:''}
+    <h4>${pf.exact?'Reviews: '+esc(subRev?sn:t.t):'From our Google reviews'}</h4>${pf.rev.map(revHTML).join('')}
+    <div class="links"><a href="/testimonials${loose?'':'?category='+t.k}">${pf.exact?'See More '+esc(t.t)+' Reviews':'See all our reviews'} &rarr;</a>${th.length?`<a href="#work" data-work="${t.k}">View More ${esc(t.t)} Photos &rarr;</a>`:''}</div>`;
+  el.hidden=false;
+}
+function qRender(){
+  const t=tradeOf(Q.trade);
+  document.querySelectorAll('#c_trades .chip').forEach(b=>{ const on=b.dataset.t===Q.trade; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  const subs=$('c_subs'); subs.hidden=!(t&&t.subs.length);
+  subs.innerHTML=t?t.subs.map(x=>`<button type="button" class="chip${x[0]===Q.sub?' on':''}" data-s="${x[0]}" aria-pressed="${x[0]===Q.sub}">${esc(x[1])}</button>`).join(''):'';
+  $('c_hint').textContent=!t?'Tap one, or just describe the job above and we will pick it up.':Q.manT?'':'Picked up from what you wrote. Tap another if we got it wrong.';
+  const room=t&&t.studio&&STUDIO_ROOM[t.studio];
+  $('c_studio').innerHTML=room?`<div class="cstudio"><div><b>Want to visualize your project first?</b><p>Check out our interactive Design Studio to test colors, materials, and layouts before your estimate.</p><small>It opens right here on the page, and everything you typed stays in this form.</small></div><a class="btn gold" data-studio href="${room.u}" target="_blank" rel="noopener">Open the Design Studio</a></div>`:'';
+  qProof(); qSave();
+}
+/* typing: pick the job type from the words, unless they tapped one themselves */
+function qType(){ const x=$('c_msg').value;
+  if(Q.mute!==null){ if(x===Q.mute) return qSave(); Q.mute=null; }
+  if(!Q.manT){ const d=tradeDetect(x); if(d){ if(d.trade!==Q.trade){ Q.trade=d.trade; Q.sub=d.sub; Q.manS=false; } else if(!Q.manS) Q.sub=d.sub; } else { Q.trade=''; Q.sub=''; Q.manS=false; } }
+  else if(!Q.manS&&Q.trade) Q.sub=subDetect(Q.trade,x);
+  qRender(); }
+$('c_msg').addEventListener('input',qType);
+['c_name','c_contact','c_town'].forEach(id=>$(id).addEventListener('input',qSave));
+$('c_trades').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return;
+  if(b.dataset.t===Q.trade){ Q.trade=''; Q.sub=''; Q.manT=Q.manS=false; Q.mute=$('c_msg').value; }   /* tapping the lit pill clears it, and it stays clear until they type again */
+  else { Q.trade=b.dataset.t; Q.manT=true; Q.manS=false; Q.mute=null; Q.sub=subDetect(Q.trade,$('c_msg').value); }
+  qRender(); });
+$('c_subs').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; const on=b.dataset.s===Q.sub; Q.sub=on?'':b.dataset.s; Q.manS=!on; qRender(); });
+$('cform').addEventListener('click',e=>{
+  const a=e.target.closest('[data-studio]'); if(a){ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); qSave(); studioOpen(a); } });
+/* the matched proof sits beside the form on wide screens and inside it, above the send button, on phones */
+const qWide=matchMedia('(min-width:901px)'), qPlace=()=>(qWide.matches?$('c_proof_side'):$('c_proof_in')).appendChild($('c_proof'));
+qPlace(); qWide.addEventListener('change',qPlace);
+$('c_proof').addEventListener('click',e=>{
+  const ph=e.target.closest('button[data-i]'); if(ph){ lbShow(+ph.dataset.i,proofFor(Q.trade,Q.sub).shots); return; }
+  const w=e.target.closest('a[data-work]'); if(w){ e.preventDefault(); workShow(w.dataset.work); } });
+/* pick up where they left off: the form is kept on this device for three days, so a trip to the design studio or a reload loses nothing.
+   A link like /?trade=kitchen#start (from the reviews page) opens the form with that job type picked. */
+(function(){ let d=null; try{ d=JSON.parse(localStorage.getItem(QK)||'null'); }catch(e){}
+  if(d&&Date.now()-d.at<2592e5){ $('c_name').value=d.n||''; $('c_contact').value=d.c||''; $('c_town').value=d.w||''; $('c_msg').value=d.m||'';
+    if(tradeOf(d.t)){ Q.trade=d.t; Q.sub=d.s||''; Q.manT=!!d.mt; Q.manS=!!d.ms; } }
+  const tp=tradeFromParam(new URLSearchParams(location.search).get('trade'));
+  if(tp&&tp!==Q.trade){ Q.trade=tp; Q.sub=subDetect(tp,$('c_msg').value); Q.manT=true; Q.manS=false; } else if(tp) Q.manT=true;
+  qRender(); })();
 let C_T0=0; $('cform').addEventListener('focusin',()=>{ if(!C_T0) C_T0=Date.now(); });
 $('cform').addEventListener('submit',async e=>{
   e.preventDefault();
-  const v=id=>$(id).value.trim(), out=$('c_out'), c=contactParts(v('c_contact'));
+  const v=id=>$(id).value.trim(), out=$('c_out'), c=contactParts(v('c_contact')), t=tradeOf(Q.trade), sn=t?subName(t,Q.sub):'';
   if(!v('c_name')){ out.innerHTML='<p class="err">Add your name so we know who to call.</p>'; $('c_name').focus(); return; }
   if(!c.ok){ out.innerHTML='<p class="err">Add a phone number or email so we can reach you.</p>'; $('c_contact').focus(); return; }
-  const ok=await sendLead({name:v('c_name'),phone:c.phone,email:c.email,message:(v('c_town')?'Town: '+v('c_town')+'\n':'')+v('c_msg'),website:v('c_web'),t:Date.now()-(C_T0||Date.now())},out,$('c_send'),'Send to our team');
-  if(ok) $('c_msg').value='';
+  const ok=await sendLead({name:v('c_name'),phone:c.phone,email:c.email,message:((t?'Project type: '+t.t+(sn?', '+sn:'')+'\n':'')+(v('c_town')?'Town: '+v('c_town')+'\n':'')+v('c_msg')).slice(0,2000),website:v('c_web'),t:Date.now()-(C_T0||Date.now())},out,$('c_send'),'Send to our team');
+  if(ok){ $('c_msg').value=''; Q.trade=Q.sub=''; Q.manT=Q.manS=false; Q.mute=null; qRender(); try{ localStorage.removeItem(QK); }catch(_){ } }
 });
 
 /* ================= drag sliders (design concepts, before and after) ================= */
@@ -1441,6 +1505,11 @@ function studioClose(){ $('studio').classList.remove('on'); document.documentEle
 document.querySelectorAll('[data-studio]').forEach(a=>a.addEventListener('click',e=>{ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); studioOpen(a); }));
 $('studio_x').onclick=studioClose;
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('studio').classList.contains('on')) studioClose(); });
+
+/* ================= links that land on a section from another page (/#start, /?trade=kitchen#start from the reviews page) =================
+   The page above the section is still filling in when the browser first jumps, so it lands short. Jump again once it has settled. */
+(function(){ const id=location.hash.slice(1), el=id&&/^[a-z]+$/.test(id)&&$(id); if(!el) return;
+  const jump=()=>el.scrollIntoView({behavior:'instant'}); setTimeout(jump,350); setTimeout(()=>{ if(Math.abs(el.getBoundingClientRect().top)>innerHeight*.5&&scrollY>0) jump(); },1200); })();
 
 /* ================= links from signs and QR codes: ?go=photo opens on the planner ================= */
 (function(){ const go=new URLSearchParams(location.search).get('go'); if(go!=='photo'&&go!=='plan') return;
