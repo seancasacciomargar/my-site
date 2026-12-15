@@ -1,5 +1,5 @@
 {
-  "installCommand": "",
+  "installCommand": "echo No npm dependencies to install",
   "rewrites": [
     {
       "source": "/:page(record|stories|pending|value|reno|build|process|team|quiz|buyers|contact)",
