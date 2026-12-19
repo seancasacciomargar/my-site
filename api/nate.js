@@ -148,7 +148,8 @@ async function claude(system, messages, maxTokens, ms) {
 export function tidy(text) {
   let t = text.replace(/\*\*|__|`/g, "").replace(/^#+\s*/gm, "").replace(/^\s*[-•*]\s+/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   if (!t) return "";
-  if (/PLANNING RANGES|VALUE DATA|TYPICAL TIME ON SITE|HOW TO ANSWER|RULES\. Follow|WHO YOU ARE:|system prompt|my instructions (say|are|tell)/i.test(t)) return OFF_TOPIC;
+  // The section headings of Nate's own instructions are written in capitals; ordinary answers never contain them that way.
+  if (/PLANNING RANGES|VALUE DATA|TYPICAL TIME ON SITE|HOW TO ANSWER|RULES\. Follow|WHO YOU ARE:|WHAT THE VISITOR CAN DO|DESIGN STUDIO FIRST/.test(t) || /system prompt/i.test(t)) return OFF_TOPIC;
   if (!onlyPlanningFigures(t)) return NO_PRICE;
   return t.slice(0, 1800);
 }
