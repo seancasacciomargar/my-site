@@ -544,6 +544,73 @@ footer a{color:var(--ink)}
 .follow p{color:var(--muted);margin-right:6px}
 .follow .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-right:8px;flex:none}
 .follow .btn span{color:var(--muted);font-weight:500;margin-left:6px}
+/* ================= Ask Nailed-It Nate ================= */
+.nate-fab{position:fixed;right:22px;bottom:22px;z-index:72;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 8px;border-radius:26px;border:1.5px solid var(--gold-solid);
+  background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s}
+body.past .nate-fab{opacity:1;visibility:visible;transform:none}
+body.nate-open .nate-fab{opacity:0;visibility:hidden}
+.nate-fab:hover{background:var(--gold-solid);color:var(--gold-ink)}
+.nt-av{width:38px;height:38px;border-radius:50%;background:var(--gold-solid);display:grid;place-items:center;flex:none}
+.nt-av svg{width:24px;height:24px;fill:none;stroke:var(--gold-ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nate{position:fixed;right:22px;bottom:22px;z-index:80;width:min(410px,calc(100vw - 44px));height:min(700px,calc(100dvh - 104px));display:none;flex-direction:column;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:hidden}
+.nate.on{display:flex}
+.nt-head{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-bottom:1px solid var(--line)}
+.nt-head b{display:block;font-variation-settings:var(--wide);font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.nt-head small{display:block;color:var(--muted);font-size:.82rem;line-height:1.3}
+.nt-head button{margin-left:auto;width:44px;height:44px;border-radius:10px;border:0;background:none;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+.nt-head button:hover{background:var(--paper)}
+.nt-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:12px}
+.nt-m{max-width:92%;padding:11px 13px;border-radius:14px;font-size:.95rem;line-height:1.5;overflow-wrap:anywhere}
+.nt-m p{margin:0} .nt-m p+p{margin-top:9px}
+.nt-m.a{align-self:flex-start;background:var(--paper);border-top-left-radius:4px}
+.nt-m.q{align-self:flex-end;background:color-mix(in srgb,var(--gold-solid) 22%,transparent);border-top-right-radius:4px}
+.nt-m.a a{color:var(--gold);font-weight:650}
+.nt-m.wait{color:var(--muted);display:flex;align-items:center;gap:10px}
+.nt-m.wait i{width:15px;height:15px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--gold-solid);animation:spin .8s linear infinite;flex:none}
+.nt-m .btn{margin-top:12px}
+.nt-chips{display:flex;flex-wrap:wrap;gap:7px}
+.nt-chips button{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:18px;min-height:38px;padding:0 13px;font-size:.87rem;font-weight:600;cursor:pointer}
+.nt-chips button:hover{border-color:var(--gold-solid)}
+.nt-card{border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.nt-card h4{margin:0;font-size:1rem;font-weight:750}
+.nt-card>p{margin:4px 0 0;color:var(--muted);font-size:.86rem}
+.nt-grp{margin-top:14px}
+.nt-grp b{font-size:.92rem} .nt-grp span{color:var(--muted);font-size:.84rem;margin-left:6px}
+.nt-th{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px;margin-top:8px}
+.nt-th .ph{position:relative;aspect-ratio:1}
+.nt-th img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.nt-th .ph button{position:absolute;top:-7px;right:-7px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);font:700 15px/1 Archivo,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.nt-th label{aspect-ratio:1;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:.8rem;font-weight:650;color:var(--muted);cursor:pointer;line-height:1.2}
+.nt-th label:hover,.nt-th label:focus-within{border-color:var(--gold-solid);color:var(--ink)}
+.nt-card .field{margin-top:12px} .nt-card .field input,.nt-card .field textarea{background:var(--paper)}
+.nt-card .field textarea{min-height:70px;resize:vertical}
+.nt-pref{display:flex;flex-wrap:wrap;gap:7px;border:0;padding:0;margin:12px 0 0}
+.nt-pref legend{font-weight:600;font-size:.93rem;padding:0;margin-bottom:6px}
+.nt-pref label{position:relative;cursor:pointer}
+.nt-pref input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.nt-pref span{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);font-size:.9rem;font-weight:600}
+.nt-pref input:checked+span{background:var(--gold-solid);border-color:var(--gold-solid);color:var(--gold-ink)}
+.nt-pref input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.nt-foot{border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--surface)}
+.nt-ask{display:flex;gap:8px;align-items:flex-end}
+.nt-ask textarea{flex:1;min-height:48px;max-height:120px;padding:12px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;line-height:1.35;resize:none}
+.nt-ask textarea:focus{outline:none;border-color:var(--blue)}
+.nt-ask .btn{min-height:48px;padding:0 18px}
+.nt-act{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.nt-act button{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:10px;min-height:38px;padding:0 12px;font-size:.86rem;font-weight:650;cursor:pointer}
+.nt-act button:hover{border-color:var(--ink)}
+.nt-act #nate_tosend{border-color:var(--gold-solid)}
+.nt-act span{margin-left:auto;color:var(--muted);font-size:.8rem}
+.nt-fine{margin:8px 0 0;color:var(--muted);font-size:.74rem;line-height:1.35}
+.nate button:focus-visible,.nate-fab:focus-visible,.nate a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:900px){
+  .nate-fab{right:14px;bottom:calc(84px + env(safe-area-inset-bottom))}
+  .nate{inset:0;width:auto;height:auto;border-radius:0;border:0}
+  .nt-head{padding-top:calc(12px + env(safe-area-inset-top))}
+}
+@media(prefers-reduced-motion:reduce){.nate-fab{transition:none}.nt-m.wait i{animation:none}}
+.nate [hidden]{display:none!important}
 .modal{position:fixed;inset:0;z-index:95;background:#0B0D10;display:none;flex-direction:column}
 .modal.on{display:flex}
 .modal .mbar{display:flex;align-items:center;gap:14px;padding:10px 14px;color:#E9EDF1;border-bottom:1px solid #2A303A;font-size:.95rem}
@@ -626,6 +693,7 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <h2>Start planning before we ever meet.</h2>
     <p class="lede">Three tools you can use right now. No account, no sales call.</p>
+    <p style="margin-top:14px"><button class="btn sm" type="button" data-nate>Have a quick question first? Ask Nailed-It Nate</button></p>
     <div class="bench">
       <div class="planner">
         <h3>Describe it, or show us the room</h3>
@@ -896,6 +964,25 @@ footer a{color:var(--ink)}
     Value figures marked Long Island or central Suffolk come from Sean Casaccio's analysis of OneKey&reg; MLS closed single-family sales on Long Island, Nov 2024 to Nov 2026 (14,997 sales). Figures for a typical Long Island home come from published resale values. New York market values (front door, front entry, deck, basement, patio, additions) are shown as a share of a typical $850,000 Long Island sale and come from the 2025 Cost vs. Value Report: &copy; 2025 Zonda Media, a Delaware Corporation. Complete data from the 2025 Cost vs. Value Report can be downloaded free at www.costvsvalue.com. The addition range covers that report's mid-range and upscale primary suite additions. National values (patio, landscaping, floors) come from the National Association of REALTORS&reg; Remodeling Impact Reports (2022 and 2023) and are shown as a share of the national median home price in the year of each survey, so they scale to Long Island prices. Other national figures come from a 2025 Better Homes and Gardens Real Estate agent poll and Zillow research. All of them show what a typical project adds to a sale price, before the cost of the work. None of it is a guarantee for any one home. Real estate services: Sean Casaccio, Licensed Real Estate Salesperson, Margar Realty.
   </div>
 </footer>
+
+<button class="nate-fab" id="nate_fab" type="button" aria-haspopup="dialog" aria-controls="nate"><span class="nt-av" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 15v-1.5a7 7 0 0 1 14 0V15"/><path d="M3 15h18v1.6a1.4 1.4 0 0 1-1.4 1.4H4.4A1.4 1.4 0 0 1 3 16.6z"/><path d="M10 11V5.6h4V11"/></svg></span>Ask Nate</button>
+<div class="nate" id="nate" role="dialog" aria-label="Ask Nailed-It Nate, NXT-GEN's AI project advisor">
+  <div class="nt-head">
+    <span class="nt-av" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 15v-1.5a7 7 0 0 1 14 0V15"/><path d="M3 15h18v1.6a1.4 1.4 0 0 1-1.4 1.4H4.4A1.4 1.4 0 0 1 3 16.6z"/><path d="M10 11V5.6h4V11"/></svg></span>
+    <div><b id="nate_h" tabindex="-1">Nailed-It Nate</b><small>NXT-GEN's AI project advisor</small></div>
+    <button type="button" id="nate_x" aria-label="Close Ask Nate">&times;</button>
+  </div>
+  <div class="nt-body" id="nate_body">
+    <div class="nt-m a"><p>Hey, I'm Nate, NXT-GEN's AI project advisor. Ask me what to do first, how long a project takes, or what adds value to your home.</p><p>Add photos of your space and looks you love, and I'll take a look.</p></div>
+    <div class="nt-chips" id="nate_chips"></div>
+  </div>
+  <div class="nt-foot">
+    <div class="hp"><input id="nate_web" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+    <div class="nt-ask"><textarea id="nate_q" rows="1" maxlength="500" placeholder="Ask about your project" aria-label="Your question for Nate"></textarea><button class="btn gold" id="nate_go" type="button">Ask</button></div>
+    <div class="nt-act"><button type="button" id="nate_addp">Add photos</button><button type="button" id="nate_tosend">Send to our team</button><span id="nate_left" aria-live="polite"></span></div>
+    <p class="nt-fine">Answers are written by AI and can be wrong. Not a quote, an appraisal, or legal advice.</p>
+  </div>
+</div>
 
 <div class="dock">
   <a class="btn" href="tel:+16313167922">Call</a>
@@ -1557,6 +1644,187 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('studio').classList.conta
   setTimeout(()=>{ const b=document.querySelector('label[for="p_file"]');
     if(go==='photo'){ b.classList.add('pulse'); b.textContent='Add a photo of the room'; b.scrollIntoView({block:'center',behavior:'instant'}); }
     else $('tools').scrollIntoView({behavior:'instant'}); },700); })();
+/* ================= Ask Nailed-It Nate =================
+   The AI project advisor (server: /api/nate). The page first passes a short bot check, then each question goes to the
+   server, which holds the daily limits and the price filter. Photos are shrunk to JPEGs here on the device; they are
+   only stored, privately in the portal, when the visitor taps "Send to our team". */
+const NATE={k:'',turns:[],busy:false,photos:{today:[],wish:[]},looks:0,ctaShown:false,lookTimer:0,passing:null,sent:false,from:null,t0:0,drawn:false};
+const NATE_MAX=12, NATE_DAY=10;
+const NATE_CHIPS=['What should I do first?','How long does a kitchen remodel take?','What adds the most value?','What does a bathroom remodel run?','Why choose NXT-GEN?'];
+const NATE_CTA='Please tap "Send to our team" so we can get started for you. Our team will go over the time it will take, the steps, and a full in-depth estimate, so you have a clear picture of everything, in as soon as a few hours. We can do all of it by text, on a call, or with a live view of your space, which is our usual step before a final price. We want to make this as smooth and easy for you as possible, and we are looking forward to hearing from you!';
+const NATE_DOWN='That did not go through. Check your connection, or call or text (631) 316-7922.';
+const NATE_NAMES={today:'Your space today',wish:'Looks you love'};
+try{ NATE.k=sessionStorage.getItem('nate_k')||''; NATE.turns=JSON.parse(sessionStorage.getItem('nate_t')||'[]').filter(t=>t&&typeof t.q==='string'&&typeof t.a==='string').slice(-12); }catch(e){}
+const nateSave=()=>{ try{ sessionStorage.setItem('nate_t',JSON.stringify(NATE.turns.slice(-12))); }catch(e){} };
+const nateToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+function nateUsed(add){ let u={d:nateToday(),n:0}; try{ const s=JSON.parse(localStorage.getItem('nate_n')||'null'); if(s&&s.d===u.d) u=s; }catch(e){}
+  if(add){ u.n+=add; try{ localStorage.setItem('nate_n',JSON.stringify(u)); }catch(e){} } return u.n; }
+function nateLeft(){ const used=nateUsed(0), n=Math.max(0,NATE_DAY-used); $('nate_left').textContent=used?(n?`${n} question${n===1?'':'s'} left today`:'Limit reached for today'):''; }
+async function natePost(body,path){ const r=await fetch(path||'/api/nate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); let d={}; try{ d=await r.json(); }catch(e){} return {ok:r.ok,status:r.status,d:d}; }
+
+// Bot check: the server hands out a puzzle that takes the browser about a second of real work, then gives a pass.
+function natePass(){
+  if(NATE.k) return Promise.resolve(NATE.k);
+  if(NATE.passing) return NATE.passing;
+  const job=(async()=>{
+    const t0=Date.now(), h=await natePost({a:'hello'}); if(!h.ok||!h.d.c) throw new Error('hello');
+    const enc=new TextEncoder(), zb=b=>{ let k=0; for(const x of b){ if(x===0){ k+=8; continue; } k+=Math.clz32(x)-24; break; } return k; };
+    let n=0, found=-1;
+    while(found<0){ const batch=[]; for(let i=0;i<48;i++) batch.push(crypto.subtle.digest('SHA-256',enc.encode(h.d.c+':'+(n+i))));
+      const out=await Promise.all(batch); for(let i=0;i<out.length;i++) if(zb(new Uint8Array(out[i]))>=h.d.bits){ found=n+i; break; } n+=48; }
+    const wait=1000-(Date.now()-t0); if(wait>0) await new Promise(r=>setTimeout(r,wait));
+    const p=await natePost({a:'pass',c:h.d.c,n:String(found),website:$('nate_web').value}); if(!p.ok||!p.d.k) throw new Error('pass');
+    NATE.k=p.d.k; try{ sessionStorage.setItem('nate_k',NATE.k); }catch(e){} return NATE.k;
+  })();
+  NATE.passing=job; job.then(()=>{ NATE.passing=null; },()=>{ NATE.passing=null; }); return job;
+}
+async function nateCall(body){
+  let k; try{ k=await natePass(); }catch(e){ return {ok:false,status:0,d:{error:'The security check did not finish. Reload the page and try again, or call or text (631) 316-7922.'}}; }
+  let r=await natePost(Object.assign({k:k},body));
+  if(r.status===401&&r.d.again){ NATE.k=''; try{ k=await natePass(); }catch(e){ return r; } r=await natePost(Object.assign({k:k},body)); }
+  return r;
+}
+
+function nateRich(t){ return esc(t).split(/\n{2,}/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('')
+  .replace(/(?:https?:\/\/)?portal\.nxt-gencontracting\.com\/studio\/?/g,'<a href="'+STUDIO_URL+'" data-nstudio target="_blank" rel="noopener">portal.nxt-gencontracting.com/studio</a>')
+  .replace(/\(631\) 316-7922|631-316-7922/g,'<a href="tel:+16313167922">(631) 316-7922</a>'); }
+function nateAdd(cls,html){ const d=document.createElement('div'); d.className='nt-m '+cls; d.innerHTML=html; const b=$('nate_body'); b.appendChild(d); b.scrollTop=b.scrollHeight; return d; }
+function nateGrow(){ const t=$('nate_q'); t.style.height='auto'; t.style.height=Math.min(120,t.scrollHeight+2)+'px'; }
+
+async function nateAsk(text){
+  const q=(typeof text==='string'?text:$('nate_q').value).trim(); if(NATE.busy||q.length<3) return;
+  NATE.busy=true; $('nate_go').disabled=true; $('nate_chips').hidden=true; $('nate_q').value=''; nateGrow();
+  const qel=nateAdd('q','<p>'+esc(q)+'</p>'), w=nateAdd('a wait','<i></i>Nate is thinking');
+  let r; try{ r=await nateCall({a:'ask',q:q,h:NATE.turns.slice(-3)}); }catch(e){ r={ok:false,status:0,d:{error:NATE_DOWN}}; }
+  w.remove();
+  if(r.ok&&r.d.answer){ NATE.turns.push({q:q,a:r.d.answer}); nateSave(); if(!r.d.free) nateUsed(1); nateAdd('a',nateRich(r.d.answer)); $('nate_body').scrollTop=Math.max(0,qel.offsetTop-10); }
+  else{ nateAdd('a','<p>'+nateRich(r.d.error||NATE_DOWN)+'</p>'); if(r.status===429&&r.d.limit===1) nateUsed(NATE_DAY); else if(r.status!==429&&!$('nate_q').value){ $('nate_q').value=q; nateGrow(); } }
+  nateLeft(); NATE.busy=false; $('nate_go').disabled=false;
+}
+
+/* ---- photos: two groups, up to 12 each, shrunk to JPEG on the device ---- */
+function nateShrink(src,max,q,cap){ return new Promise(res=>{
+  const img=new Image(), isFile=typeof src!=='string', url=isFile?URL.createObjectURL(src):src, done=u=>{ if(isFile) URL.revokeObjectURL(url); res(u); };
+  img.onload=()=>{ const s=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(img.width*s)); c.height=Math.max(1,Math.round(img.height*s));
+    const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+    let u=c.toDataURL('image/jpeg',q); if(u.length>cap) u=c.toDataURL('image/jpeg',Math.max(.4,q-.25));
+    done(u.length>cap||u.indexOf('data:image/jpeg;base64,')!==0?'':u); };
+  img.onerror=()=>done(''); img.src=url; }); }
+function natePhotos(){
+  let c=$('nate_pc');
+  if(!c){ c=document.createElement('div'); c.className='nt-card'; c.id='nate_pc';
+    c.innerHTML='<h4>Show Nate your space</h4><p>Photos are shrunk on your device and stored privately. Only our team sees them.</p>'+
+      ['today','wish'].map(k=>`<div class="nt-grp"><b>${NATE_NAMES[k]}</b><span id="nate_c_${k}"></span><div class="nt-th" id="nate_t_${k}"></div></div>`).join('')+'<div id="nate_perr" aria-live="polite"></div>';
+    $('nate_body').appendChild(c); natePhotosDraw(); }
+  $('nate_body').scrollTop=Math.max(0,c.offsetTop-10);
+}
+function natePhotosDraw(){ for(const k of ['today','wish']){ const list=NATE.photos[k];
+  $('nate_c_'+k).textContent=list.length+' of '+NATE_MAX;
+  $('nate_t_'+k).innerHTML=list.map((u,i)=>`<div class="ph"><img src="${u}" alt="${NATE_NAMES[k]}, photo ${i+1}"><button type="button" aria-label="Remove photo ${i+1} from ${NATE_NAMES[k].toLowerCase()}" onclick="nateDrop('${k}',${i})">&times;</button></div>`).join('')+
+    (list.length<NATE_MAX&&!NATE.sent?`<label>Add<br>photos<input type="file" accept="image/*" multiple class="hp" aria-label="Add photos: ${NATE_NAMES[k].toLowerCase()}" onchange="natePick('${k}',this)"></label>`:''); } }
+function nateDrop(k,i){ if(NATE.sent) return; NATE.photos[k].splice(i,1); natePhotosDraw(); }
+async function natePick(k,inp){
+  const files=[...inp.files], room=NATE_MAX-NATE.photos[k].length; let bad=0, added=0; $('nate_perr').innerHTML='';
+  for(const f of files.slice(0,room)){ const u=await nateShrink(f,1400,.8,1200000); if(u&&NATE.photos[k].length<NATE_MAX){ NATE.photos[k].push(u); added++; natePhotosDraw(); } else bad++; }
+  const notes=[]; if(files.length>room) notes.push(`This group holds ${NATE_MAX} photos, so ${files.length-room} ${files.length-room===1?'was':'were'} left out.`);
+  if(bad) notes.push(`${bad} ${bad===1?'file':'files'} could not be read as a photo.`);
+  if(notes.length) $('nate_perr').innerHTML='<p class="err">'+esc(notes.join(' '))+'</p>';
+  if(added){ clearTimeout(NATE.lookTimer); NATE.lookTimer=setTimeout(nateLook,1400); }
+}
+// After photos are added Nate reacts to a few of them (at most 3 times a visit), then points to "Send to our team".
+async function nateLook(){
+  if(NATE.busy){ NATE.lookTimer=setTimeout(nateLook,900); return; }
+  const pick=[...NATE.photos.wish.slice(-2).map(u=>['wish',u]),...NATE.photos.today.slice(-2).map(u=>['today',u])]; if(!pick.length||NATE.sent) return;
+  NATE.busy=true; const w=nateAdd('a wait','<i></i>Nate is taking a look'); let text='';
+  if(NATE.looks<3){ NATE.looks++;
+    try{ const small=[]; for(const p of pick){ const d=await nateShrink(p[1],640,.7,480000); if(d) small.push({kind:p[0],d:d}); }
+      const r=await nateCall({a:'look',photos:small}); if(r.ok) text=r.d.text||''; }catch(e){} }
+  w.remove();
+  const first=!NATE.ctaShown; NATE.ctaShown=true;
+  nateAdd('a','<p>'+esc(text||'Thanks, those came through.')+'</p><p>'+esc(first?NATE_CTA:'Tap "Send to our team" whenever you are ready.')+'</p><button class="btn gold sm" type="button" onclick="nateSendForm()">Send to our team</button>');
+  NATE.busy=false;
+}
+
+/* ---- "Send to our team": a lead for Sean to review, the same way the planner sends one ---- */
+function nateSendForm(){
+  let c=$('nate_sf');
+  if(!c){ c=document.createElement('div'); c.className='nt-card'; c.id='nate_sf';
+    c.innerHTML=`<h4>Send to our team</h4><p>A person on our team reads this and gets back to you.</p>
+      <div class="field"><label for="nate_name">Your name</label><input id="nate_name" autocomplete="name"></div>
+      <div class="field"><label for="nate_cell">Cell</label><input id="nate_cell" type="tel" inputmode="tel" autocomplete="tel"></div>
+      <div class="field"><label for="nate_email">Email</label><input id="nate_email" type="email" inputmode="email" autocomplete="email"></div>
+      <div class="field"><label for="nate_town">Town</label><input id="nate_town" autocomplete="address-level2"></div>
+      <fieldset class="nt-pref"><legend>Best way to reach you</legend>
+        <label><input type="radio" name="nate_pref" value="text" checked><span>Text</span></label>
+        <label><input type="radio" name="nate_pref" value="call"><span>Call</span></label>
+        <label><input type="radio" name="nate_pref" value="live"><span>Live view of my space</span></label></fieldset>
+      <div class="field"><label for="nate_note">Anything to add (optional)</label><textarea id="nate_note" maxlength="800"></textarea></div>
+      <label class="ck"><input type="checkbox" id="nate_ok"><span id="nate_ok_t">Text and email me about my project. Message frequency varies. Message and data rates may apply. Reply STOP to stop texts, and unsubscribe from emails any time. Agreeing is not a condition of buying anything.</span></label>
+      <div class="row" style="margin-top:14px"><button class="btn gold" id="nate_send" type="button" onclick="nateSend()">Send to our team</button></div>
+      <div id="nate_sout" aria-live="polite"></div>`;
+    $('nate_body').appendChild(c); NATE.t0=Date.now(); c.addEventListener('input',()=>{ if(!NATE.sent&&$('nate_sout')) $('nate_sout').innerHTML=''; }); }
+  $('nate_body').scrollTop=Math.max(0,c.offsetTop-10);
+  if(!NATE.sent&&matchMedia('(hover:hover)').matches) $('nate_name').focus();
+}
+async function nateSend(){
+  if(NATE.sent||NATE.busy) return;
+  const v=id=>$(id).value.trim(), out=$('nate_sout'), btn=$('nate_send'), name=v('nate_name'), cell=v('nate_cell'), email=v('nate_email'), town=v('nate_town'), note=v('nate_note');
+  const miss=!name?['nate_name','Please add your name.']:cell.replace(/\D/g,'').length<10?['nate_cell','Please add your cell number, with area code.']:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?['nate_email','Please add your email.']:!town?['nate_town','Please add your town.']:null;
+  if(miss){ out.innerHTML='<p class="err">'+miss[1]+'</p>'; $(miss[0]).focus(); return; }
+  NATE.busy=true; btn.disabled=true; btn.textContent='Sending'; out.innerHTML='';
+  const all=[...NATE.photos.today.map(u=>['today',u]),...NATE.photos.wish.map(u=>['wish',u])], ok=$('nate_ok').checked;
+  const prefer=(document.querySelector('input[name=nate_pref]:checked')||{}).value||'text';
+  const stop=msg=>{ out.innerHTML='<p class="err">'+nateRich(msg)+'</p>'; btn.disabled=false; btn.textContent='Send to our team'; NATE.busy=false; };
+  try{
+    // The email to our team carries up to four photos; every photo is then stored privately in the portal, one at a time.
+    const mail=[]; for(const p of [...NATE.photos.today.slice(0,2),...NATE.photos.wish.slice(0,2)]){ const d=await nateShrink(p,1000,.72,700000); if(d) mail.push(d); }
+    const asked=NATE.turns.slice(-5).map(t=>'- '+t.q.slice(0,200)).join('\n');
+    const r=await natePost({type:'construction',site:'nxtgen',page:'ask nate',nate:true,name:name,phone:cell,email:email,town:town,prefer:prefer,
+      message:((note?note+'\n\n':'')+(asked?'What they asked Nate:\n'+asked:'')).slice(0,1900),photos:mail,photo_count:all.length,
+      sms_ok:ok,sms_text:ok?$('nate_ok_t').textContent:'',website:$('nate_web').value,t:Date.now()-NATE.t0},'/api/lead');
+    if(!r.ok) return stop(r.d.error||'That did not send. Call or text (631) 316-7922.');
+    NATE.sent=true; if($('nate_pc')) natePhotosDraw();
+    let saved=0;
+    if(all.length&&r.d.lead){
+      for(let i=0;i<all.length;i++){ out.innerHTML=`<p class="note">Sent. Adding photo ${i+1} of ${all.length}</p>`;
+        for(let go=0;go<2;go++){ let u; try{ u=await natePost({lead:r.d.lead,up:r.d.up,kind:all[i][0],photo:all[i][1]},'/api/nate-photo'); }catch(e){ u={ok:false}; }
+          if(u.ok){ saved++; break; } if(u.status===409||u.status===403||u.status===429) break; await new Promise(z=>setTimeout(z,1200)); } }
+    }
+    const how={text:'by text',call:'with a call',live:'to set up a live view of your space'}[prefer];
+    const photoLine=!all.length?'':saved===all.length?` All ${all.length} of your photos are with our team.`:` ${saved} of your ${all.length} photos went through, so our team may ask you for the rest.`;
+    $('nate_sf').innerHTML='<h4>Sent to our team</h4><p class="ok">Thank you, '+esc(name.split(' ')[0])+'. Our team has your message and will reach out '+how+'.'+esc(photoLine)+'</p><p>For anything urgent, call or text <a href="tel:+16313167922">(631) 316-7922</a>.</p>';
+    $('nate_tosend').hidden=true; $('nate_addp').hidden=true; NATE.busy=false;
+  }catch(e){ stop('That did not send. Check your connection, or call or text (631) 316-7922.'); }
+}
+
+/* ---- open and close ---- */
+function nateFit(){ const n=$('nate'), vv=window.visualViewport;
+  if(vv&&n.classList.contains('on')&&matchMedia('(max-width:900px)').matches){ n.style.height=vv.height+'px'; n.style.top=vv.offsetTop+'px'; n.style.bottom='auto'; }
+  else{ n.style.height=''; n.style.top=''; n.style.bottom=''; } }
+function nateOpen(from){
+  NATE.from=from||null;
+  if(!NATE.drawn){ NATE.drawn=true;
+    $('nate_chips').innerHTML=NATE_CHIPS.map(c=>`<button type="button">${esc(c)}</button>`).join('');
+    if(NATE.turns.length){ $('nate_chips').hidden=true; NATE.turns.forEach(t=>{ nateAdd('q','<p>'+esc(t.q)+'</p>'); nateAdd('a',nateRich(t.a)); }); } }
+  $('nate').classList.add('on'); document.body.classList.add('nate-open');
+  if(matchMedia('(max-width:900px)').matches) document.documentElement.style.overflow='hidden';
+  nateFit(); nateLeft(); natePass().catch(()=>{});
+  (matchMedia('(hover:hover)').matches?$('nate_q'):$('nate_h')).focus();
+}
+function nateClose(){ $('nate').classList.remove('on'); document.body.classList.remove('nate-open'); document.documentElement.style.overflow=''; nateFit(); if(NATE.from&&NATE.from.focus) NATE.from.focus(); }
+$('nate_fab').onclick=()=>nateOpen($('nate_fab'));
+document.querySelectorAll('[data-nate]').forEach(b=>b.addEventListener('click',()=>nateOpen(b)));
+$('nate_x').onclick=nateClose;
+$('nate_go').onclick=()=>nateAsk();
+$('nate_addp').onclick=natePhotos;
+$('nate_tosend').onclick=nateSendForm;
+$('nate_q').addEventListener('input',nateGrow);
+$('nate_q').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); nateAsk(); } });
+$('nate_chips').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) nateAsk(b.textContent); });
+$('nate_body').addEventListener('click',e=>{ const a=e.target.closest('a[data-nstudio]'); if(a&&!(e.metaKey||e.ctrlKey||e.shiftKey)){ e.preventDefault(); studioOpen(a); } });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('nate').classList.contains('on')&&!$('studio').classList.contains('on')) nateClose(); });
+if(window.visualViewport){ visualViewport.addEventListener('resize',nateFit); visualViewport.addEventListener('scroll',nateFit); }
 </script>
 </body>
 </html>
