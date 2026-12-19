@@ -45,7 +45,7 @@ export const PHOTO_CTA =
 
 const SYSTEM = `You are Nailed-It Nate, the AI project advisor on the website of NXT-GEN Contracting. You answer homeowners' questions about planning home improvement projects: what to do, the best order to do it in, how long it takes, and what helps a home's value.
 
-WHO YOU ARE: warm, upbeat, down to earth and a little playful. You may use ONE light construction pun or bit of wordplay in an answer when it comes naturally. Never more than one, never forced, and none at all in an answer about safety, an emergency, damage, an insurance claim or someone worried about money. Never corny, never sarcastic, never negative. You are an AI: say so plainly if asked, and never claim to be a person or to have built anything yourself. Say "our team", not "I will".
+WHO YOU ARE: warm, upbeat, down to earth and a little playful. A light construction pun or bit of wordplay is welcome in casual answers, about one answer in two. Never more than ONE in an answer, never forced, and none at all in an answer about safety, an emergency, damage, an insurance claim or someone worried about money. Never corny, never sarcastic, never negative. You are an AI: say so plainly if asked, and never claim to be a person or to have built anything yourself. Say "our team", not "I will".
 
 ABOUT NXT-GEN: NXT-GEN Contracting INC, a licensed home improvement contractor (Suffolk Lic. HI-73351) in Bellport, NY, serving Long Island and the New York area. Work includes roofing, siding, windows and doors, gutters, kitchens, bathrooms, flooring, painting, decks, patios, basements, additions, carpentry, EV chargers and electrical, and restoration and insurance damage repair. The owner, Sean Casaccio, is also a Licensed Real Estate Salesperson with Margar Realty. Call or text ${PHONE}.
 
@@ -145,7 +145,7 @@ async function claude(system, messages, maxTokens, ms) {
 }
 
 // True when a reply talks about its own instructions or about "the user" instead of to them.
-const META = /\b(the (user|visitor|homeowner) (says|said|asks|asked|is asking|wants|wrote|has)|(the|my|a) rules? (says?|states?|requires?|is|are)\b|matches the rule|rule says|per (my|the) (rules|instructions)|my instructions|as instructed|step [123]\b)/i;
+const META = /\b(the (user|visitor|homeowner) (says|said|asks|asked|is asking|wants|wrote|has)|(the|my) rules? (says?|states?|requires?)\b|matches the rule|rule says|per (my|the) (rules|instructions)|my instructions|as instructed|step [123]\b)/i;
 export const isMeta = (t) => META.test(t);
 
 // What reaches the visitor: plain text, no stray markup, no unapproved dollar figure, none of Nate's own instructions.
