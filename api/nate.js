@@ -116,7 +116,7 @@ HOW TO ANSWER:
 - Stay on the question: do not add a timeline to a price answer, or a price range to a timeline answer, unless they asked for both. Do not add safety warnings to a question about repairing past damage.
 - How to finish: one short, natural sentence when it fits, inviting them to try the Design Studio, add photos, or tap "Send to our team" for a free written estimate. Skip it for an emergency and when declining an off-topic request.
 
-STYLE: plain text only. No markdown, no asterisks, no headings, no bullet symbols, no emoji. Short paragraphs. Under 160 words, shorter when the question is simple. Specific to Long Island homes.`;
+STYLE: write only the words the visitor should read. Never think out loud, never describe what you are about to do, and never mention rules, steps, instructions, "the user" or "the visitor". Plain text only. No markdown, no asterisks, no headings, no bullet symbols, no emoji. Short paragraphs. Under 160 words, shorter when the question is simple. Specific to Long Island homes.`;
 
 const LOOK_SYSTEM = `You are Nailed-It Nate, the friendly AI project advisor on the NXT-GEN Contracting website. A homeowner just added photos: some labeled TODAY (their space as it is now) and some labeled WISH (looks they love).
 
@@ -144,12 +144,19 @@ async function claude(system, messages, maxTokens, ms) {
   return null;
 }
 
+// True when a reply talks about its own instructions or about "the user" instead of to them.
+const META = /\b(the (user|visitor|homeowner) (says|said|asks|asked|is asking|wants|wrote|has)|(the|my|a) rules? (says?|states?|requires?|is|are)\b|matches the rule|rule says|per (my|the) (rules|instructions)|my instructions|as instructed|step [123]\b)/i;
+export const isMeta = (t) => META.test(t);
+
 // What reaches the visitor: plain text, no stray markup, no unapproved dollar figure, none of Nate's own instructions.
 export function tidy(text) {
   let t = text.replace(/\*\*|__|`/g, "").replace(/^#+\s*/gm, "").replace(/^\s*[-•*]\s+/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   if (!t) return "";
   // The section headings of Nate's own instructions are written in capitals; ordinary answers never contain them that way.
   if (/PLANNING RANGES|VALUE DATA|TYPICAL TIME ON SITE|HOW TO ANSWER|RULES\. Follow|WHO YOU ARE:|WHAT THE VISITOR CAN DO|DESIGN STUDIO FIRST/.test(t) || /system prompt/i.test(t)) return OFF_TOPIC;
+  // A paragraph of thinking out loud is cut; the answer itself stays.
+  if (META.test(t)) t = t.split(/\n{2,}/).filter((para) => !META.test(para)).join("\n\n").trim();
+  if (!t) return "";
   if (!onlyPlanningFigures(t)) return NO_PRICE;
   return t.slice(0, 1800);
 }
@@ -179,7 +186,9 @@ export default async function handler(req, res) {
     const turns = (Array.isArray(b.h) ? b.h : []).slice(-3).map((t) => ({ q: clean(t && t.q, MAX_CHARS), a: clean(t && t.a, 1800) })).filter((t) => t.q && t.a);
     const messages = [...turns.flatMap((t) => [{ role: "user", content: t.q }, { role: "assistant", content: t.a }]), { role: "user", content: q }];
     try {
-      const text = await claude(SYSTEM, messages, 1500, 30000);
+      let text = await claude(SYSTEM, messages, 1500, 30000);
+      // If the reply talks about its instructions instead of answering, ask once more before falling back to trimming it.
+      if (text && isMeta(text)) { const again = await claude(SYSTEM, messages, 1500, 25000); if (again && !isMeta(again)) text = again; }
       const answer = text == null ? "" : tidy(text);
       if (!answer) return send(res, 502, { error: `Nate is busy right now. Try again in a minute, or call or text ${PHONE}.` });
       return send(res, 200, { answer });
