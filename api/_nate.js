@@ -39,15 +39,17 @@ export function solved(c, answer) {
   return zeroBits(crypto.createHash("sha256").update(c + ":" + answer).digest()) >= BITS;
 }
 
-// A pass lasts 6 hours and belongs to one visitor (by address). The page quietly gets a new one when it runs out.
-export function newPass(req) {
-  const body = Date.now() + 21600000 + "." + ipHash(req);
+// A pass lasts 6 hours. It is not tied to the visitor's address, because phones change address as they move between
+// Wi-Fi and cell service; instead each pass carries its own id and gets its own daily question count (see _guard.js).
+export function newPass() {
+  const body = Date.now() + 21600000 + "." + crypto.randomBytes(8).toString("hex");
   return body + "." + sign("pass|" + body);
 }
-export function passOk(req, k) {
-  if (typeof k !== "string" || k.length > 120) return false;
+// Returns the pass's id, or "" when the pass is made up or has run out.
+export function passId(k) {
+  if (typeof k !== "string" || k.length > 120) return "";
   const parts = k.split(".");
-  return parts.length === 3 && same(parts[2], sign("pass|" + parts[0] + "." + parts[1])) && Number(parts[0]) > Date.now() && parts[1] === ipHash(req);
+  return parts.length === 3 && same(parts[2], sign("pass|" + parts[0] + "." + parts[1])) && Number(parts[0]) > Date.now() && /^[0-9a-f]{16}$/.test(parts[1]) ? parts[1] : "";
 }
 
 // After "Send to our team" saves a lead, the page gets a 30-minute ticket to add that lead's photos, and nothing else.

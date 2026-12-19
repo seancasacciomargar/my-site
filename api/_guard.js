@@ -35,7 +35,9 @@ function visitorKey(req, pool) {
 }
 
 // Returns true when the request was refused and a response has already been sent.
-export async function blocked(req, res, pool, cost = 1) {
+// "passKey" (Ask Nate only) is the id of the visitor's bot-check pass. It gets the same daily share as an address,
+// so a phone that keeps changing address is still held to its share.
+export async function blocked(req, res, pool, cost = 1, passKey = "") {
   // Other websites may not call these tools from their pages.
   let host = "";
   try { host = new URL(req.headers.origin || req.headers.referer || "").hostname; } catch (e) {}
@@ -56,6 +58,22 @@ export async function blocked(req, res, pool, cost = 1) {
   };
   if (!url || !key || !secret || !p) return down();
   let code = 0;
+  if (passKey && p.perVisitor) {
+    try {
+      const r = await fetch(url + "/rest/v1/rpc/usage_take", {
+        method: "POST",
+        headers: { apikey: key, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_secret: secret, p_key: pool + ":passes", p_day_limit: 1000000, p_month_limit: null, p_cost: cost, p_ip_key: "ip:pass:" + passKey + ":" + pool, p_ip_limit: p.perVisitor }),
+        signal: AbortSignal.timeout(2500),
+      });
+      if (!r.ok) return down();
+      if (Number(await r.json()) === 1) {
+        res.setHeader("Cache-Control", "no-store");
+        res.status(429).json({ error: (p.msg && p.msg[1]) || MESSAGES[1], limit: 1 });
+        return true;
+      }
+    } catch (e) { return down(); }
+  }
   try {
     const r = await fetch(url + "/rest/v1/rpc/usage_take", {
       method: "POST",

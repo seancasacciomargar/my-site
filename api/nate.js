@@ -14,7 +14,7 @@
 // Needs ANTHROPIC_API_KEY, USAGE_SECRET, PLANNER_DB_URL and PLANNER_DB_KEY in Vercel.
 
 import { blocked } from "./_guard.js";
-import { ready, newChallenge, solved, newPass, passOk } from "./_nate.js";
+import { ready, newChallenge, solved, newPass, passId } from "./_nate.js";
 
 const MAX_CHARS = 500;
 const PHONE = "(631) 316-7922";
@@ -161,9 +161,10 @@ export default async function handler(req, res) {
   if (b.a === "pass") {
     // The hidden field is a trap for form-filling bots: a person never sees or fills it.
     if (b.website || !solved(b.c, String(b.n))) return send(res, 403, { error: "Check failed" });
-    return send(res, 200, { k: newPass(req) });
+    return send(res, 200, { k: newPass() });
   }
-  if (!passOk(req, b.k)) return send(res, 401, { error: "Pass needed", again: true });
+  const pid = passId(b.k);
+  if (!pid) return send(res, 401, { error: "Pass needed", again: true });
 
   if (b.a === "ask") {
     const raw = typeof b.q === "string" ? b.q : "";
@@ -172,7 +173,7 @@ export default async function handler(req, res) {
     if (q.length < 3) return send(res, 400, { error: "Type a question first." });
     // A gas smell gets the same fixed answer every time, without waiting on the AI and even past the daily limit.
     if (/\b(smell(s|ing)?( of| like)? (the )?gas|gas (smell|leak|odor)|leaking gas|carbon monoxide (alarm|detector) (is |keeps )?(going|beeping|sounding))\b/i.test(q)) return send(res, 200, { answer: EMERGENCY, free: true });
-    if (await blocked(req, res, "nate")) return;
+    if (await blocked(req, res, "nate", 1, pid)) return;
     const turns = (Array.isArray(b.h) ? b.h : []).slice(-3).map((t) => ({ q: clean(t && t.q, MAX_CHARS), a: clean(t && t.a, 1800) })).filter((t) => t.q && t.a);
     const messages = [...turns.flatMap((t) => [{ role: "user", content: t.q }, { role: "assistant", content: t.a }]), { role: "user", content: q }];
     try {
@@ -193,7 +194,7 @@ export default async function handler(req, res) {
       return m ? { kind: p.kind === "today" ? "today" : "wish", b64: m[1] } : null;
     }).filter(Boolean);
     if (!photos.length) return send(res, 200, { text: "", cta: PHOTO_CTA });
-    if (await blocked(req, res, "natelook")) return;
+    if (await blocked(req, res, "natelook", 1, pid)) return;
     const content = [];
     for (const ph of photos) {
       content.push({ type: "text", text: ph.kind === "today" ? "TODAY photo:" : "WISH photo:" });
