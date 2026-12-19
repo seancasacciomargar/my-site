@@ -15,6 +15,11 @@ export const POOLS = {
   ai: { day: 200, month: null, perVisitor: 30 },
   planner: { day: 120, month: null, perVisitor: 8 },
   lead: { day: 80, month: null, perVisitor: 10 },
+  // Ask Nailed-It Nate: 10 questions a visitor a day, 300 for everyone (Sean's limits). "strict" means a question is
+  // refused, not allowed, when the counter cannot be reached, so an outage can never turn into open AI spending.
+  nate: { day: 300, month: null, perVisitor: 10, strict: true, msg: { 1: "That is today's limit for questions. Tap \"Send to our team\" or call or text (631) 316-7922 and a person will pick it up from here.", 2: "Nate has answered all the questions he can today. Call or text (631) 316-7922 and our team will help you directly." } },
+  natelook: { day: 100, month: null, perVisitor: 3, strict: true },
+  nateup: { day: 1200, month: null, perVisitor: 60 },
 };
 
 const MESSAGES = {
@@ -42,7 +47,14 @@ export async function blocked(req, res, pool, cost = 1) {
 
   const url = process.env.PLANNER_DB_URL, key = process.env.PLANNER_DB_KEY, secret = process.env.USAGE_SECRET;
   const p = POOLS[pool];
-  if (!url || !key || !secret || !p) return false;
+  // A strict pool refuses when the counter is not set up on the live site or cannot be reached.
+  const down = () => {
+    if (!p || !p.strict || !process.env.VERCEL) return false;
+    res.setHeader("Cache-Control", "no-store");
+    res.status(503).json({ error: "This is not available right now. Call or text (631) 316-7922 and our team will help you directly." });
+    return true;
+  };
+  if (!url || !key || !secret || !p) return down();
   let code = 0;
   try {
     const r = await fetch(url + "/rest/v1/rpc/usage_take", {
@@ -54,11 +66,11 @@ export async function blocked(req, res, pool, cost = 1) {
       }),
       signal: AbortSignal.timeout(2500),
     });
-    if (!r.ok) return false;
+    if (!r.ok) return down();
     code = Number(await r.json()) || 0;
-  } catch (e) { return false; }
+  } catch (e) { return down(); }
   if (!code) return false;
   res.setHeader("Cache-Control", "no-store");
-  res.status(429).json({ error: MESSAGES[code] || MESSAGES[2] });
+  res.status(429).json({ error: (p.msg && p.msg[code]) || MESSAGES[code] || MESSAGES[2], limit: code });
   return true;
 }
