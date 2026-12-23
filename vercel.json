@@ -29,7 +29,7 @@
       "permanent": false
     },
     {
-      "source": "/((?!nxtgen/|api/|testimonials$|reviews$|robots\\.txt$|sitemap\\.xml$|\\.well-known/|_vercel/).+)",
+      "source": "/((?!nxtgen/|api/|testimonials$|reviews$|flooring$|robots\\.txt$|sitemap\\.xml$|\\.well-known/|_vercel/).+)",
       "has": [
         {
           "type": "host",
